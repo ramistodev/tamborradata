@@ -17,7 +17,7 @@ export function SectionLayout({
   return (
     <section
       aria-label={title}
-      className={`w-full flex flex-col justify-center items-center py-10 ${secondaryBg ? 'bg-bg-secondary border-y border-border' : ''}`}
+      className={`w-full flex flex-col justify-center items-center py-10 ${secondaryBg ? 'bg-bg-secondary border-y border-border' : ''} ${className ?? ''}`}
     >
       <div className="w-full max-w-6xl flex flex-col gap-4 px-4 sm:px-6">
         <SectionTitle index={index} title={title} />
