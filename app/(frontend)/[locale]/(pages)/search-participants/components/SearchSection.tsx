@@ -1,8 +1,7 @@
 'use client';
-import { useId, useMemo, useRef } from 'react';
+import { useMemo } from 'react';
 import { useTranslations } from 'next-intl';
 import type { SchoolListResult } from '../../../../../types/api/schools.types';
-import { useParticipantsQuery } from '../../../hooks/query/useParticipantsQuery';
 import { useSearchForm } from '../hooks/useSearchForm';
 import { SearchForm } from './SearchForm';
 import { SearchAnnouncer } from './results/SearchAnnouncer';
