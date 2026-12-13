@@ -17,6 +17,8 @@ const eslintConfig = defineConfig([
     'coverage/**',
     'playwright-report/**',
     'test-results/**',
+    '.github/**',
+    '.agents/**',
   ]),
   {
     // eslint-plugin-react@7 autodetects the React version through an API ESLint 10 removed
