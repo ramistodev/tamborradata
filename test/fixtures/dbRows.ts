@@ -33,8 +33,8 @@ export function makePublishedPeriodRow(overrides: Record<string, unknown> = {}) 
     published_run_id: 'run-2024',
     kind: 'year',
     public_slug: '2024',
+    created_at: '2025-01-20T10:00:00.000Z',
     last_published_at: '2025-02-01T10:00:00.000Z',
-    updated_at: '2025-02-01T10:00:00.000Z',
     ...overrides,
   };
 }
