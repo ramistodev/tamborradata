@@ -1,5 +1,6 @@
 import { useFormatter, useTranslations } from 'next-intl';
 import type { OverviewResponse } from '../../../../../types/api/overview.types';
+import { Icons } from '../../../components/Icons';
 import { FAQs } from '../../../components/ui';
 import { buildLandingFaqs } from './faqs';
 
@@ -14,13 +15,8 @@ export function FAQSection({ overview }: { overview: OverviewResponse | null }) 
         <h2 className="text-4xl font-extrabold tracking-tight text-balance sm:text-5xl lg:text-6xl">
           {t('title')}
         </h2>
-        {/* Decorative: an outlined question mark behind the heading */}
-        <span
-          aria-hidden="true"
-          className="hidden font-title text-[14rem] leading-none font-extrabold text-transparent select-none [-webkit-text-stroke:1px_var(--border-strong)] lg:block"
-        >
-          ?
-        </span>
+        {/* Decorative: a line-drawn question mark under the heading */}
+        <Icons.QuestionMarkOutline className="hidden h-56 w-auto text-border-strong select-none lg:block" />
       </div>
 
       <FAQs items={buildLandingFaqs(tItems, format, overview)} />

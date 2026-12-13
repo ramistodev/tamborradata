@@ -1,4 +1,3 @@
-import { useTranslations } from 'next-intl';
 import type { PeriodResponse } from '../../../../../../types/api/period.types';
 import type { EditorialTemplate } from '../../../../../../types/api/statistics.types';
 import { CLOSING_CHAPTER_ID } from '../utils/chapters';

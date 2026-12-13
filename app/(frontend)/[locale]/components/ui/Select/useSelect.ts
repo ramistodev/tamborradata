@@ -69,7 +69,9 @@ export function useSelect({
   const [isOpen, setIsOpen] = useState(false);
   const [query, setQuery] = useState('');
   const [activeIndex, setActiveIndex] = useState(-1);
-  const typeahead = useRef<{ buffer: string; timer?: ReturnType<typeof setTimeout> }>({ buffer: '' });
+  const typeahead = useRef<{ buffer: string; timer?: ReturnType<typeof setTimeout> }>({
+    buffer: '',
+  });
 
   useEffect(() => () => clearTimeout(typeahead.current.timer), []);
 
@@ -159,7 +161,6 @@ export function useSelect({
     listRef.current
       ?.querySelector<HTMLElement>(`[id="${optionId(activeIndex)}"]`)
       ?.scrollIntoView({ block: 'nearest' });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isOpen, activeIndex]);
 
   function handleQueryChange(nextQuery: string) {
@@ -248,7 +249,8 @@ export function useSelect({
         close(isSearchInput);
         break;
       default: {
-        const isCharacter = event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
+        const isCharacter =
+          event.key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey;
         if (!isCharacter) break;
         if (!searchable) {
           handleTypeahead(event.key);

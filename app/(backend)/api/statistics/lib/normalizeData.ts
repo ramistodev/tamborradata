@@ -11,7 +11,6 @@ import {
   AllSchoolsById,
 } from '../types';
 import { resolveSchool } from './resolveSchoolId';
-import { CursorPage } from './pagination';
 
 type NormalizedStatisticData = StatisticRank[] | StatisticSeriesPoint[] | StatisticValue[];
 

@@ -52,8 +52,8 @@ describe('FAQSection', () => {
   });
 
   it('hides the decorative question mark from assistive technology', () => {
-    renderWithIntl(<FAQSection overview={makeOverviewResponse()} />);
+    const { container } = renderWithIntl(<FAQSection overview={makeOverviewResponse()} />);
 
-    expect(screen.getByText('?')).toHaveAttribute('aria-hidden', 'true');
+    expect(container.querySelector('svg[viewBox="8 5.5 8 13"]')).toHaveAttribute('aria-hidden', 'true');
   });
 });

@@ -4,7 +4,7 @@ import { useEffect, useRef } from 'react';
 import { useTranslations } from 'next-intl';
 import { Link } from '../../i18n/navigation';
 import { Icons } from '../components/Icons';
-import { Button, buttonStyles } from '../components/ui';
+import { Button } from '../components/ui';
 
 /**
  * Fallback of every page under `(pages)` (landing, search, statistics) when something unexpected

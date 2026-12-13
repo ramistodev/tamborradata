@@ -17,5 +17,8 @@ export const webSiteId = `${siteUrl}#website`;
 export const licenseUrl = 'https://creativecommons.org/licenses/by-sa/4.0/';
 
 export const contactEmail = 'contact@tamborradata.com';
+export const authorEmail = 'julen@tamborradata.com';
 export const repositoryUrl = 'https://github.com/ramistodev/tamborradata';
 export const buyMeACoffeeUrl = 'https://buymeacoffee.com/tamborradata';
+export const instagramUrl = 'https://www.instagram.com/tamborradata';
+export const tiktokUrl = 'https://www.tiktok.com/@tamborradata';

@@ -247,6 +247,76 @@ export const Icons = {
     </svg>
   ),
 
+  // Large decorative hollow question mark. The thick glyph is one shape (a stroked path plus a
+  // square dot) and the mask cuts a slightly thinner copy out of it, leaving a ~1px outline with
+  // no inner overlapping contours (a text-stroked "?" in a variable font draws those).
+  // Meant to be shown at h-56 (the outline thickness is 1px at that height). Size it with `className`.
+  QuestionMarkOutline: ({ className = 'h-56 w-auto' }: { className?: string }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="8 5.5 8 13"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <mask id="question-mark-outline" maskUnits="userSpaceOnUse" x="8" y="5.5" width="8" height="13">
+        <g stroke="white" fill="white">
+          <path
+            fill="none"
+            strokeWidth={1.7}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75"
+          />
+          <rect x="11.15" y="16.4" width="1.7" height="1.7" rx="0.5" stroke="none" />
+        </g>
+        <g stroke="black" fill="black">
+          <path
+            fill="none"
+            strokeWidth={1.58}
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M9.879 7.519c1.171-1.025 3.071-1.025 4.242 0 1.172 1.025 1.172 2.687 0 3.712-.203.179-.43.326-.67.442-.745.361-1.45.999-1.45 1.827v.75"
+          />
+          <rect x="11.21" y="16.46" width="1.58" height="1.58" rx="0.44" stroke="none" />
+        </g>
+      </mask>
+      <rect x="8" y="5.5" width="8" height="13" fill="currentColor" mask="url(#question-mark-outline)" />
+    </svg>
+  ),
+
+  // Outline glyphs in the stroke style of the set. Size them with `className` (default size-6).
+  InstagramIcon: ({ className = 'size-6' }: { className?: string }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.8}
+      stroke="currentColor"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <circle cx="17.5" cy="6.5" r="0.6" fill="currentColor" />
+    </svg>
+  ),
+
+  TikTokIcon: ({ className = 'size-6' }: { className?: string }) => (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 24 24"
+      strokeWidth={1.8}
+      stroke="currentColor"
+      aria-hidden="true"
+      className={`shrink-0 ${className}`}
+    >
+      <path strokeLinecap="round" strokeLinejoin="round" d="M14 3v11a4 4 0 1 1-4-4" />
+      <path strokeLinecap="round" strokeLinejoin="round" d="M14 3c.4 2.8 2.2 4.6 5 5" />
+    </svg>
+  ),
+
   // Size it with `className` (default size-6).
   MailIcon: ({ className = 'size-6' }: { className?: string }) => (
     <svg

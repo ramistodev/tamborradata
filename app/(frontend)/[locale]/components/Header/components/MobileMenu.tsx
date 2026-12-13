@@ -7,7 +7,7 @@ import { PeriodResponse } from '../../../../../types/api/period.types';
 import { useMobileMenu } from '../hooks/useMobileMenu';
 import { sortPeriods } from '../../../lib/sortPeriods';
 import { LanguageSwitcher } from './LanguageSwitcher';
-
+import Image from 'next/image';
 export function MobileMenu({ periods }: { periods: PeriodResponse[] }) {
   const t = useTranslations('Header');
   const pathname = usePathname();
@@ -31,13 +31,14 @@ export function MobileMenu({ periods }: { periods: PeriodResponse[] }) {
   return (
     <>
       {/* Bar: brand in the middle, hamburger on the right */}
-      <div className="relative flex h-(--header-h) items-center justify-center px-6">
+      <div className="relative flex h-(--header-h) items-center justify-between px-4">
         <Link
           href="/"
           aria-current={isHome ? 'page' : undefined}
-          className={`font-mono text-base font-semibold transition-colors ${isHome ? 'text-accent cursor-default' : 'hover:text-accent'}`}
+          className={`flex items-center gap-2 font-mono text-base font-semibold transition-colors ${isHome ? 'text-accent cursor-default' : 'hover:text-accent'}`}
         >
-          Tamborradata
+          <Image src="/logo-48x32.webp" alt="" width={48} height={32} className="h-6 w-auto" />
+          <span>Tamborradata</span>
         </Link>
 
         <button
@@ -47,7 +48,7 @@ export function MobileMenu({ periods }: { periods: PeriodResponse[] }) {
           aria-controls="mobile-nav"
           aria-expanded={menuOpen}
           onClick={openMenu}
-          className="absolute top-1/2 right-4 -translate-y-1/2 cursor-pointer rounded-md border border-border p-2 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          className="cursor-pointer rounded-md border border-border p-2 transition-colors hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
         >
           <Icons.HamburgerIcon />
         </button>

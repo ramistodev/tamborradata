@@ -1,5 +1,5 @@
 'use client';
-import { useFormatter, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import type { RankCategory } from '@/app/types/api/statistics.types';
 import { categoryRendererKey } from '../../../../../../../types/statistics';
 import { RANK_PAGE_SIZE, useRank } from '../../hooks/useRank';
