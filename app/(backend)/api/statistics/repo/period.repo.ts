@@ -7,7 +7,7 @@ import { PublishedPeriod } from '../types';
 export async function getPublishedPeriod(publicSlug: string): Promise<PublishedPeriod> {
   const { data: period, error: periodError } = await supabaseClient
     .from(tables.statsPeriods)
-    .select('id, published_run_id, kind, public_slug, last_published_at, updated_at')
+    .select('id, published_run_id, kind, public_slug, created_at, last_published_at')
     .eq('public_slug', publicSlug)
     .eq('is_ready', true)
     .not('published_run_id', 'is', null)
@@ -32,8 +32,10 @@ export async function getPublishedPeriod(publicSlug: string): Promise<PublishedP
     metaData: {
       period: period.public_slug,
       periodKind: period.kind,
-      publishedAt: period.last_published_at,
-      updatedAt: period.updated_at,
+      // First publication = when the period was created; every later publish updates it.
+      // updated_at is not used: data triggers touch it without publishing anything.
+      publishedAt: period.created_at,
+      updatedAt: period.last_published_at,
     },
   };
 }

@@ -15,7 +15,7 @@ const notFound = new NotFoundError('No published period was found for the given 
 
 describe('getPublishedPeriod', () => {
   describe('published period', () => {
-    it('maps the row to the published period', async () => {
+    it('maps the row to the published period: published on creation, updated on the last publish', async () => {
       supabase.queueFrom('stats_periods', ok(makePublishedPeriodRow()));
 
       const result = await getPublishedPeriod('2024');
@@ -26,7 +26,7 @@ describe('getPublishedPeriod', () => {
         metaData: {
           period: '2024',
           periodKind: 'year',
-          publishedAt: '2025-02-01T10:00:00.000Z',
+          publishedAt: '2025-01-20T10:00:00.000Z',
           updatedAt: '2025-02-01T10:00:00.000Z',
         },
       });
@@ -41,7 +41,7 @@ describe('getPublishedPeriod', () => {
       const query = supabase.lastQuery('stats_periods');
       expect(supabase.methods(query)).toEqual(['select', 'eq', 'eq', 'not', 'single']);
       expect(supabase.argsOf(query, 'select')).toEqual([
-        ['id, published_run_id, kind, public_slug, last_published_at, updated_at'],
+        ['id, published_run_id, kind, public_slug, created_at, last_published_at'],
       ]);
       expect(supabase.argsOf(query, 'eq')).toEqual([
         ['public_slug', '2024'],
