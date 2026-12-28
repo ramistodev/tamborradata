@@ -46,13 +46,11 @@ export function useCenteredCard(cards: StoryCard[]) {
   function select(id: CardId) {
     target.current = id === selectedId ? null : id;
     setSelectedId(id);
-    listRef.current
-      ?.querySelector(`[data-card="${id}"]`)
-      ?.scrollIntoView({
-        inline: 'center',
-        block: 'nearest',
-        behavior: reducedMotion ? 'auto' : 'smooth',
-      });
+    listRef.current?.querySelector(`[data-card="${id}"]`)?.scrollIntoView({
+      inline: 'center',
+      block: 'nearest',
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
   }
 
   return { listRef, selected: cards.find(({ id }) => id === selectedId) ?? cards[0], select };
