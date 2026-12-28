@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { screen } from '@testing-library/react';
 import { createTranslator } from 'next-intl';
 import { SearchResults } from '@/app/(frontend)/[locale]/(pages)/search-participants/components/results/SearchResults';
@@ -31,6 +31,19 @@ function props(overrides: Partial<Props> = {}): Props {
 function heading(name: string) {
   return screen.queryByRole('heading', { level: 3, name });
 }
+
+vi.mock('@/app/(frontend)/[locale]/(pages)/search-participants/(story)/story-fonts', () => ({
+  anybody: { variable: 'anybody', style: { fontFamily: 'Any' } },
+}));
+
+beforeEach(() => {
+  // Without motion the banner is just drawn
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('reduce'),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+});
 
 describe('SearchResults', () => {
   it('shows the prompt when there is no search', () => {
@@ -108,6 +121,17 @@ describe('SearchResults', () => {
       expect(screen.getAllByRole('article')).toHaveLength(2);
       expect(screen.getByRole('article', { name: 'Ane Garcia Lopez' })).toBeInTheDocument();
       expect(screen.getByRole('article', { name: 'Ane Garcia' })).toBeInTheDocument();
+    });
+
+    it('offers the story of each record under the results', async () => {
+      renderWithIntl(<SearchResults {...props({ records })} />);
+
+      const { first, second } = m.Search.story.banner;
+      const banners = await screen.findAllByRole('button', { name: new RegExp(`^${first} ${second}`) });
+      expect(banners.map((banner) => banner.getAttribute('aria-label'))).toEqual([
+        `${first} ${second}, Ane Garcia Lopez`,
+        `${first} ${second}, Ane Garcia`,
+      ]);
     });
 
     it('calls onClear from the summary button', async () => {

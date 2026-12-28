@@ -17,6 +17,7 @@ Todas las respuestas son JSON. Los tipos de respuesta viven en `app/types/api/`.
 - [GET /api/statistics/[period]/categories/[category]](#get-apistatisticsperiodcategoriescategory)
 - [GET /api/schools](#get-apischools)
 - [POST /api/participants](#post-apiparticipants)
+- [POST /api/participants/story/[locale]](#post-apiparticipantsstorylocale)
 - [GET /api/ping](#get-apiping)
 - [Errores](#-errores)
 
@@ -33,6 +34,7 @@ Todas las respuestas son JSON. Los tipos de respuesta viven en `app/types/api/`.
 | `GET /api/statistics/[period]/categories/[category]`  | Detalle paginado de una categoría                    | 1 h (sin paginar)       |
 | `GET /api/schools`                                    | Colegios, con filtro opcional por nombre             | No                      |
 | `POST /api/participants`                              | Búsqueda de un participante                          | No                      |
+| `POST /api/participants/story/[locale]`               | Historia personal de un participante                 | No                      |
 | `GET /api/ping`                                       | Comprobación de que la API responde                  | No                      |
 
 ---
@@ -275,6 +277,22 @@ Al superarlo responde `429` con la cabecera `Retry-After` (segundos). El límite
 **Errores**: `400` (cuerpo no es JSON o no es un objeto, campos que no son `string`, vacíos, demasiado largos o con menos de 3 palabras); `429`; `500`.
 
 **Caché**: no.
+
+---
+
+## POST /api/participants/story/[locale]
+
+Historia personal de un participante. `locale` es `es`, `eu` o `en`, y todos los textos llegan traducidos.
+
+**Body (JSON)**: `nameKey` y `schoolKey`, tal como los devuelve `POST /api/participants`. Ambos son obligatorios, de 120 caracteres como máximo.
+
+**Respuesta `200`** (`StoryResponse`, en `app/types/api/story.types.ts`): `person`, `scenes` (en orden, cada una con su `content`) y `cards` (tarjetas descargables, dos con todos los datos de la persona y el resto centradas en uno). Las preguntas varían entre peticiones.
+
+**Límite de peticiones**: las mismas reglas que `POST /api/participants`, con un contador aparte. Agotar uno no afecta al otro.
+
+**Errores**: `400` (idioma, cuerpo o campos no válidos); `404` (no existe esa persona en ese colegio); `429`; `500`.
+
+**Caché**: `no-store`.
 
 ---
 

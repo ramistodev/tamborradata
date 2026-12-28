@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { usePrefersReducedMotion } from './usePrefersReducedMotion';
+import { usePrefersReducedMotion } from '../../hooks/usePrefersReducedMotion';
 
 /** From 0 to 1 in `duration` ms once `active`. With reduced motion requested it is 1 right away. */
 export function useAnimatedProgress({ active, duration }: { active: boolean; duration: number }) {

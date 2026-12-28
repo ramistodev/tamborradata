@@ -101,7 +101,7 @@ Hay dos capas, ambas de **1 hora**:
 
 ## Rate limit estacional
 
-La búsqueda de participantes (`POST /api/participants`) tiene un límite por IP que cambia alrededor de la Tamborrada (20 de enero). Config en `app/(backend)/lib/ratelimit/config.ts`:
+La búsqueda de participantes (`POST /api/participants`) y la historia (`POST /api/participants/story/[locale]`) tienen cada una su propio límite por IP, con contadores separados, que cambia alrededor de la Tamborrada (20 de enero). Config en `app/(backend)/lib/ratelimit/config.ts`:
 
 | Periodo                          | Máximo | Ventana    |
 | -------------------------------- | ------ | ---------- |

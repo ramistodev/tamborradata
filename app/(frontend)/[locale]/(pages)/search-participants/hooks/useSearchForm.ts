@@ -1,8 +1,8 @@
 import { useId, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { MIN_PARTICIPANT_WORDS } from '../../../../../types/api/participants.types';
-import { useParticipantsQuery } from '../../../hooks/query/useParticipantsQuery';
 import { RateLimitedError } from '../../../lib/errors';
+import { useParticipantsQuery } from '../../../hooks/query/useParticipantsQuery';
 
 export type SearchParams = {
   participant: string;

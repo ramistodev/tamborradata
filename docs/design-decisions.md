@@ -378,7 +378,7 @@ El proyecto usa Supabase (PostgreSQL) con **Row Level Security** como capa de pr
 ### **Protecciones adicionales en la API**
 
 - `proxy.ts` responde `403` a peticiones a `/api/*` cuyo `Accept` incluye `text/html` (en producción), para que la API no se pueda abrir como página.
-- `POST /api/participants` tiene rate limit por IP (`app/(backend)/lib/ratelimit`), con la IP enmascarada mediante HMAC. Ver [API](./api.md).
+- `POST /api/participants` y `POST /api/participants/story/[locale]` tienen rate limit por IP, cada uno con su contador (`app/(backend)/lib/ratelimit`), con la IP enmascarada mediante HMAC. Ver [API](./api.md).
 
 ---
 

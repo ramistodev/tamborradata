@@ -3,7 +3,10 @@ import type { OverviewResponse } from '../../../../../types/api/overview.types';
 import type { FAQItem } from '../../../components/ui';
 
 type GlobalPeriod = NonNullable<OverviewResponse['globalPeriod']>;
-type PeriodOverview = Pick<GlobalPeriod, 'startYear' | 'endYear' | 'editionsCount' | 'missingYears'>;
+type PeriodOverview = Pick<
+  GlobalPeriod,
+  'startYear' | 'endYear' | 'editionsCount' | 'missingYears'
+>;
 
 type FaqTranslator = ReturnType<typeof useTranslations<'Search.faq.items'>>;
 type FaqFormatter = ReturnType<typeof useFormatter>;

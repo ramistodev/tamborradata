@@ -3,3 +3,10 @@ export class RateLimitedError extends Error {
     super('Rate limited');
   }
 }
+
+/** Asking again would not help: the server does not have it. */
+export class NotFoundError extends Error {
+  constructor() {
+    super('Not found');
+  }
+}

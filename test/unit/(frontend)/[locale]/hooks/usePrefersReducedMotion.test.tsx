@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { usePrefersReducedMotion } from '@/app/(frontend)/[locale]/(landing)/hooks/usePrefersReducedMotion';
+import { usePrefersReducedMotion } from '@/app/(frontend)/[locale]/hooks/usePrefersReducedMotion';
 import { installMatchMedia } from '@/test/helpers/matchMedia';
 
 const QUERY = '(prefers-reduced-motion: reduce)';

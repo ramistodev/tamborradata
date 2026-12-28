@@ -1,5 +1,7 @@
 import type { ParticipantsResponse } from '../../../../../../types/api/participants.types';
+import { useTranslations } from 'next-intl';
 import type { SearchParams } from '../../hooks/useSearchForm';
+import { StoryEntry } from '../../(story)/components/StoryEntry';
 import { NoResults } from '../status/NoResults';
 import { ParticipantCard } from './ParticipantCard';
 import { ResultsSkeleton } from './ResultsSkeleton';
@@ -28,6 +30,8 @@ export function SearchResults({
   onRetry,
   onClear,
 }: SearchResultsProps) {
+  const t = useTranslations('Search.results');
+
   if (!search) return <SearchPrompt />;
   if (isFetching) return <ResultsSkeleton />;
   // Before `isError`: a rate-limited search is an error too, and has its own message
@@ -53,6 +57,10 @@ export function SearchResults({
           <ParticipantCard key={record.nameKey} record={record} />
         ))}
       </div>
+      <p className="max-w-3xl text-pretty">{t('grouping')}</p>
+      {records.map((record) => (
+        <StoryEntry key={record.nameKey} record={record} isOnlyOne={records.length === 1} />
+      ))}
     </div>
   );
 }
