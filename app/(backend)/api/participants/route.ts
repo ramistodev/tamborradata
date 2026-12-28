@@ -1,18 +1,10 @@
 import 'server-only';
 import { checkParams } from './dtos/participants.schema';
 import { participantsService } from './services/participants.service';
-import { RateLimitError, ValidationError } from '../../lib/errors';
+import { RateLimitError } from '../../lib/errors';
+import { readJsonBody } from '../../lib/readJsonBody';
 import { handleError, res } from '../../lib/response';
 import { checkRateLimit } from '../../lib/ratelimit/rateLimiter';
-
-/** A fixed message on purpose: the parser's own error quotes part of the body, which holds a name. */
-async function readJsonBody(req: Request): Promise<unknown> {
-  try {
-    return await req.json();
-  } catch {
-    throw new ValidationError('The request body must be valid JSON');
-  }
-}
 
 /** Handles POST requests to `/api/participants`. */
 export async function POST(req: Request) {

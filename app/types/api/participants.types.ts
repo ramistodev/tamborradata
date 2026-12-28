@@ -4,7 +4,7 @@ import { School } from './statistics.types';
 export const MAX_PARTICIPANT_LENGTH = 120;
 export const MIN_PARTICIPANT_WORDS = 3;
 
-export interface ParticipantsParams {
+export interface ParticipantsBody {
   participant: string;
   schoolKey: string;
 }
