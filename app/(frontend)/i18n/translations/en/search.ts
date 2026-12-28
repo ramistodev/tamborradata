@@ -105,8 +105,10 @@ export default {
       text: 'Each one shows something different. Pick one and download it or share it.',
       download: 'Download',
       share: 'Share',
+      hold: 'Hold your finger on the image to save it to your photos or share it.',
       notices: {
         copied: 'Image copied. You can now paste it anywhere.',
+        saveImage: 'Choose “Save Image” and you will have it in your photos.',
         shareFailed: 'This browser cannot share the card. Try downloading it.',
         downloadFailed: 'It could not be downloaded. Try again.',
       },

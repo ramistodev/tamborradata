@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
+import { HeldImage } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/card/HeldImage';
 import { StoryDialog } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/StoryDialog';
 import { useStoryQuery } from '@/app/(frontend)/[locale]/hooks/query/useStoryQuery';
 import { NotFoundError, RateLimitedError } from '@/app/(frontend)/[locale]/lib/errors';
@@ -51,5 +52,22 @@ describe('StoryDialog', () => {
 
     expect(screen.getByText(message)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: t.retry })).toBeInTheDocument();
+  });
+
+  it('stays open when something inside it is closed', () => {
+    const onClose = vi.fn();
+    const inner = vi.fn();
+    renderWithIntl(
+      <dialog aria-label="story" onClose={onClose}>
+        <HeldImage src="data:image/png;base64," alt="card" onClose={inner} />
+      </dialog>
+    );
+
+    fireEvent(
+      screen.getByRole('dialog', { name: 'card', hidden: true }),
+      new Event('close', { bubbles: false })
+    );
+    expect(inner).toHaveBeenCalledOnce();
+    expect(onClose).not.toHaveBeenCalled();
   });
 });

@@ -9,6 +9,7 @@ import {
   storyContentTypes,
   type StoryResponse,
 } from '@/app/types/api/story.types';
+import { installDialogStubs } from '@/test/helpers/dialog';
 import { messagesByLocale } from '@/test/helpers/messages';
 import { renderWithIntl, setupUser } from '@/test/helpers/renderWithIntl';
 
@@ -53,6 +54,7 @@ const story: StoryResponse = {
   cards: [
     {
       id: cardIds.name,
+      signature: { name: 'Ane Garcia', detail: 'Santo, 2018' },
       headline: 'Ane ha sonado 3 veces',
       note: null,
       sticker: null,
@@ -61,6 +63,7 @@ const story: StoryResponse = {
     },
     {
       id: cardIds.surnames,
+      signature: { name: 'Ane Garcia', detail: 'Santo, 2018' },
       headline: 'Garcia ha sonado 9 veces',
       note: null,
       sticker: null,
@@ -246,6 +249,41 @@ describe('StoryPlayer', () => {
       await vi.waitFor(() => expect(share).toHaveBeenCalledOnce());
       expect(share.mock.lastCall![0].files[0].name).toBe('tamborradata-name.png');
       expect(screen.queryByText(t.card.notices.shareFailed)).not.toBeInTheDocument();
+    });
+
+    it('saves it with the menu on an iPhone, as its downloads do not reach the photos', async () => {
+      const user = setupUser();
+      let close = () => {};
+      const share = vi.fn(() => new Promise<void>((resolve) => (close = resolve)));
+      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+      Object.assign(navigator, { canShare: () => true, share });
+      renderCards();
+
+      await user.click(screen.getByRole('button', { name: t.card.download }));
+      expect(await screen.findByText(t.card.notices.saveImage)).toBeInTheDocument();
+      expect(share).toHaveBeenCalledOnce();
+      expect(click).not.toHaveBeenCalled();
+
+      await act(async () => close());
+      expect(screen.queryByText(t.card.notices.saveImage)).not.toBeInTheDocument();
+    });
+
+    it('shows the image to be held on an iPhone without the menu', async () => {
+      installDialogStubs();
+      const user = setupUser();
+      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+      Object.assign(navigator, { canShare: undefined });
+      renderCards();
+
+      await user.click(screen.getByRole('button', { name: t.card.download }));
+      expect(await screen.findByText(t.card.hold)).toBeInTheDocument();
+      expect(screen.getByRole('img', { name: story.cards[0].headline })).toHaveAttribute(
+        'src',
+        expect.stringMatching(/^data:image/)
+      );
+      expect(click).not.toHaveBeenCalled();
     });
 
     it('says it when the browser cannot share', async () => {

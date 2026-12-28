@@ -2,11 +2,12 @@ import { useTranslations } from 'next-intl';
 import type { StoryCard } from '@/app/types/api/story.types';
 import { Button } from '../../../../../components/ui';
 import { useCardActions } from '../../hooks/useCardActions';
+import { HeldImage } from './HeldImage';
 
 /** What the chosen card gives away, and what can be done with it. */
 export function CardActions({ card }: { card: StoryCard }) {
   const t = useTranslations('Search.story.card');
-  const { notice, download, share } = useCardActions(card);
+  const { notice, heldImage, closeHeldImage, download, share } = useCardActions(card);
 
   return (
     <div data-enter className="flex flex-col items-center gap-3 text-center">
@@ -20,6 +21,7 @@ export function CardActions({ card }: { card: StoryCard }) {
           {t('share')}
         </Button>
       </div>
+      {heldImage && <HeldImage src={heldImage} alt={card.headline} onClose={closeHeldImage} />}
     </div>
   );
 }

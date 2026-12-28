@@ -104,8 +104,10 @@ const search = {
       text: 'Cada una enseña algo distinto. Elige una y descárgala o compártela.',
       download: 'Descargar',
       share: 'Compartir',
+      hold: 'Mantén el dedo sobre la imagen para guardarla en tus fotos o compartirla.',
       notices: {
         copied: 'Imagen copiada. Ya puedes pegarla donde quieras.',
+        saveImage: 'Elige «Guardar imagen» y la tendrás en tus fotos.',
         shareFailed: 'Este navegador no deja compartir la tarjeta. Prueba a descargarla.',
         downloadFailed: 'No se ha podido descargar. Inténtalo de nuevo.',
       },

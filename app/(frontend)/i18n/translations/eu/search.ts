@@ -105,8 +105,10 @@ export default {
       text: 'Bakoitzak gauza desberdin bat erakusten du. Aukeratu bat, eta deskargatu edo partekatu.',
       download: 'Deskargatu',
       share: 'Partekatu',
+      hold: 'Eduki hatza irudiaren gainean zure argazkietan gordetzeko edo partekatzeko.',
       notices: {
         copied: 'Irudia kopiatu da. Nahi duzun lekuan itsats dezakezu.',
+        saveImage: 'Aukeratu irudia gordetzeko aukera, eta zure argazkietan izango duzu.',
         shareFailed: 'Nabigatzaile honek ezin du txartela partekatu. Saiatu deskargatzen.',
         downloadFailed: 'Ezin izan da deskargatu. Saiatu berriro.',
       },
