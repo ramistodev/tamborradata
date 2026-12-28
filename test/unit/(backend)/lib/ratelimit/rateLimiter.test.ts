@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { rateLimitScopes, type RateLimitScope } from '@/app/(backend)/lib/ratelimit/config';
 import { importFresh } from '@/test/helpers/freshImport';
 import { logMock } from '@/test/helpers/loggerMock';
 
@@ -11,7 +12,8 @@ async function load(now = NOW) {
   vi.useFakeTimers({ now: new Date(now) });
   const { checkRateLimit } = await importFresh(() => import('@/app/(backend)/lib/ratelimit/rateLimiter'));
 
-  return checkRateLimit;
+  return (requestHeaders: Headers, scope: RateLimitScope = rateLimitScopes.search) =>
+    checkRateLimit(requestHeaders, scope);
 }
 
 function exhaust(check: Awaited<ReturnType<typeof load>>, ip: string, calls = 30) {
@@ -100,6 +102,19 @@ describe('checkRateLimit', () => {
 
       expect(check(headers('203.0.113.2'))).toEqual({ allow: true });
       expect(check(headers('203.0.113.1')).allow).toBe(false);
+    });
+  });
+
+  describe('independent scopes', () => {
+    it('does not share counters between the search and the story', async () => {
+      const check = await load();
+      exhaust(check, '203.0.113.7');
+
+      expect(check(headers('203.0.113.7')).allow).toBe(false);
+      for (let i = 0; i < 30; i++) {
+        expect(check(headers('203.0.113.7'), rateLimitScopes.story)).toEqual({ allow: true });
+      }
+      expect(check(headers('203.0.113.7'), rateLimitScopes.story).allow).toBe(false);
     });
   });
 

@@ -43,6 +43,7 @@ describe('POST /api/participants', () => {
       await POST(request);
 
       expect(vi.mocked(checkRateLimit).mock.calls[0][0]).toBe(request.headers);
+      expect(vi.mocked(checkRateLimit).mock.calls[0][1]).toBe('search');
     });
   });
 

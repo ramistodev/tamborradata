@@ -2,7 +2,7 @@ import 'server-only';
 import { createHmac } from 'node:crypto';
 import { hashSecret, isDev } from '../../core/config/env';
 import { log } from '../../core/logger';
-import { getRateLimitRule } from './config';
+import { getRateLimitRule, type RateLimitScope } from './config';
 
 export type RateLimitReturn = { allow: true } | { allow: false; retryAfterSeconds: number };
 
@@ -38,7 +38,11 @@ function warnMissingIp() {
   log("[rate-limit] No 'x-forwarded-for' header: requests are not being limited", 'error');
 }
 
-export function checkRateLimit(headers: Request['headers']): RateLimitReturn {
+/** Counts the request of the client in the given scope and tells if it is within its limit. */
+export function checkRateLimit(
+  headers: Request['headers'],
+  scope: RateLimitScope
+): RateLimitReturn {
   if (isDev) return { allow: true };
 
   const ipAddress = headers.get('x-forwarded-for');
@@ -50,11 +54,11 @@ export function checkRateLimit(headers: Request['headers']): RateLimitReturn {
     return { allow: true };
   }
 
-  const { max, windowSeconds } = getRateLimitRule();
+  const { max, windowSeconds } = getRateLimitRule(scope);
   const now = Date.now();
   sweepExpired(now);
 
-  const key = maskIp(ipAddress);
+  const key = `${scope}:${maskIp(ipAddress)}`;
   const entry = hits.get(key);
 
   if (!entry || entry.resetAt <= now) {
