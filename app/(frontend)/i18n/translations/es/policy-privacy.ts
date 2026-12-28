@@ -75,9 +75,13 @@ const privacyPolicy = {
       i2: '<strong>Qué se compara.</strong> El texto se pasa a minúsculas y sin tildes, y se compara con los participantes de ese colegio. Se admiten coincidencias exactas y compatibles (por ejemplo, sin el segundo nombre o sin el segundo apellido), pero nunca sin el primer apellido.',
       i3: '<strong>Qué se filtra.</strong> Solo se tienen en cuenta los registros cuya separación de nombre y apellidos ha podido resolverse con fiabilidad.',
       i4: '<strong>Qué se muestra.</strong> El nombre tal como se publicó, el colegio y los años en los que aparece, cada uno con enlace a la página donde se publicó. Las coincidencias exactas se muestran primero y después las más recientes.',
-      i5: '<strong>Qué no se hace.</strong> No se generan comparaciones ni puntuaciones sobre personas concretas.',
+      i5: '<strong>Qué no se hace.</strong> No se compara a una persona con otra ni se puntúa a nadie.',
+      story:
+        '<strong>Tamborradata Story.</strong> Desde un resultado del buscador se puede abrir una historia sobre ese participante. Junta su nombre, sus apellidos, su colegio y los años en los que aparece con las estadísticas ya publicadas, por ejemplo cómo de común ha sido su nombre en cada edición, qué puesto ocupa un apellido o en cuántos colegios aparece el nombre. Los puestos son del nombre, del apellido o del colegio, nunca de la persona. La historia se prepara cada vez que alguien la abre y no la guardamos.',
+      cards:
+        '<strong>Tarjetas para descargar o compartir.</strong> Al final de la historia se puede elegir una tarjeta, que según el diseño incluye el nombre, los apellidos, el colegio o los años. La imagen se crea en tu navegador y no se envía a Tamborradata. Una vez descargada o compartida deja de estar bajo nuestro control, así que piénsalo antes de difundir la de otra persona, sobre todo si es menor de edad.',
       privacy:
-        '<strong>Qué pasa con lo que buscas.</strong> El nombre se envía al servidor en el cuerpo de la petición, no en la dirección de la página, y nuestro código no lo guarda ni lo registra. Para limitar el abuso, restringimos el número de búsquedas por dirección IP: usamos una huella cifrada de la IP que se conserva solo en la memoria del servidor, no la IP en claro. El proveedor de alojamiento puede registrar datos técnicos de las peticiones, como se explica en la sección de proveedores y terceros.',
+        '<strong>Qué pasa con lo que buscas.</strong> Tanto al buscar como al abrir una historia, el nombre se envía al servidor en el cuerpo de la petición, no en la dirección de la página, y nuestro código no lo guarda ni lo registra. Para limitar el abuso, restringimos por separado el número de búsquedas y de historias por dirección IP: usamos una huella cifrada de la IP que se conserva solo en la memoria del servidor, no la IP en claro. El proveedor de alojamiento puede registrar datos técnicos de las peticiones, como se explica en la sección de proveedores y terceros.',
     },
     minors: {
       title: 'Menores de edad',
@@ -91,7 +95,7 @@ const privacyPolicy = {
       i1: '<strong>Cookie de idioma.</strong> La web puede guardar una cookie llamada <code>NEXT_LOCALE</code> con el idioma elegido (español, euskera o inglés). Es técnica, necesaria para recordar tu preferencia, de sesión y no contiene datos personales.',
       i2: '<strong>Analítica de visitas.</strong> Usamos Vercel Analytics para conocer de forma agregada qué páginas se visitan. Según la documentación del proveedor, no emplea cookies ni te sigue entre sitios web distintos.',
       i3: '<strong>Rendimiento.</strong> Usamos Vercel Speed Insights para medir la velocidad de carga de las páginas (métricas técnicas como el tiempo de carga, el tipo de dispositivo o el navegador).',
-      p2: 'No guardamos tus búsquedas en el navegador más allá de la memoria de la pestaña abierta, que se borra al cerrarla.',
+      p2: 'No guardamos tus búsquedas en el navegador más allá de la memoria de la pestaña abierta, que se borra al cerrarla. Si respondes a las preguntas de una historia, tus respuestas se guardan en esa misma pestaña, junto al nombre y el colegio de la historia, para que no se pierdan al recargar la página. No se envían a Tamborradata y se borran al cerrar la pestaña.',
     },
     thirdParties: {
       title: 'Proveedores y terceros',

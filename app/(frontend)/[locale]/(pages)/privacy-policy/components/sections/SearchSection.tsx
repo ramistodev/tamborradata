@@ -14,6 +14,8 @@ export function SearchSection() {
         <li>{t.rich('i4', rich)}</li>
         <li>{t.rich('i5', rich)}</li>
       </Ul>
+      <P>{t.rich('story', rich)}</P>
+      <P>{t.rich('cards', rich)}</P>
       <P>{t.rich('privacy', rich)}</P>
     </>
   );

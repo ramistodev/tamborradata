@@ -77,9 +77,13 @@ const privacyPolicy = {
       i2: '<strong>What is compared.</strong> The text is converted to lowercase without accents and compared with the participants of that school. Exact and compatible matches are accepted (for example, without the second first name or the second surname), but never without the first surname.',
       i3: '<strong>What is filtered.</strong> Only records whose split into first name and surnames could be resolved reliably are taken into account.',
       i4: '<strong>What is shown.</strong> The name as it was published, the school and the years in which it appears, each with a link to the page where it was published. Exact matches are shown first and then the most recent ones.',
-      i5: '<strong>What is not done.</strong> No comparisons or scores are generated about specific people.',
+      i5: '<strong>What is not done.</strong> No person is compared with another and nobody is given a score.',
+      story:
+        '<strong>Tamborradata Story.</strong> From a search result you can open a story about that participant. It brings together their first name, surnames, school and the years in which they appear with the statistics already published, for example how common their first name was in each edition, the position of a surname or how many schools the first name appears in. The positions belong to the first name, the surname or the school, never to the person. The story is prepared every time someone opens it and we do not store it.',
+      cards:
+        '<strong>Cards to download or share.</strong> At the end of the story you can choose a card, which depending on its design includes the first name, the surnames, the school or the years. The image is created in your browser and is not sent to Tamborradata. Once downloaded or shared it is out of our control, so think twice before spreading the card of someone else, especially if they are a minor.',
       privacy:
-        '<strong>What happens to what you search.</strong> The name is sent to the server in the body of the request, not in the page address, and our code does not store or log it. To limit abuse, we restrict the number of searches per IP address: we use an encrypted fingerprint of the IP that is kept only in the server memory, not the plain IP. The hosting provider may log technical data about requests, as explained in the providers and third parties section.',
+        '<strong>What happens to what you search.</strong> Both when searching and when opening a story, the name is sent to the server in the body of the request, not in the page address, and our code does not store or log it. To limit abuse, we restrict the number of searches and the number of stories per IP address, each separately: we use an encrypted fingerprint of the IP that is kept only in the server memory, not the plain IP. The hosting provider may log technical data about requests, as explained in the providers and third parties section.',
     },
     minors: {
       title: 'Minors',
@@ -93,7 +97,7 @@ const privacyPolicy = {
       i1: '<strong>Language cookie.</strong> The website may store a cookie called <code>NEXT_LOCALE</code> with the chosen language (Spanish, Basque or English). It is technical, needed to remember your preference, lasts for the session and contains no personal data.',
       i2: '<strong>Visit analytics.</strong> We use Vercel Analytics to know, in aggregate, which pages are visited. According to the provider documentation, it does not use cookies and does not track you across different websites.',
       i3: '<strong>Performance.</strong> We use Vercel Speed Insights to measure page loading speed (technical metrics such as load time, device type or browser).',
-      p2: 'We do not store your searches in the browser beyond the memory of the open tab, which is cleared when you close it.',
+      p2: 'We do not store your searches in the browser beyond the memory of the open tab, which is cleared when you close it. If you answer the questions of a story, your answers are kept in that same tab, together with the name and school of the story, so that they are not lost when the page is reloaded. They are not sent to Tamborradata and are cleared when you close the tab.',
     },
     thirdParties: {
       title: 'Providers and third parties',

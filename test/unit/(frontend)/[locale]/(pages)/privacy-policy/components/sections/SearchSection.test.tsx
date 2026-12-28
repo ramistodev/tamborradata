@@ -8,7 +8,7 @@ describe('SearchSection', () => {
     it('renders the expected number of paragraphs and list items', () => {
       const { container } = renderWithIntl(<SearchSection />, { locale });
 
-      expect(container.querySelectorAll('p')).toHaveLength(2);
+      expect(container.querySelectorAll('p')).toHaveLength(4);
       expect(container.querySelectorAll('li')).toHaveLength(5);
     });
 

@@ -77,9 +77,13 @@ const privacyPolicy = {
       i2: '<strong>Zer konparatzen den.</strong> Testua minuskulara eta azenturik gabe pasatzen da, eta ikastetxe horretako parte-hartzaileekin konparatzen da. Bat-etortze zehatzak eta bateragarriak onartzen dira (adibidez, bigarren izenik gabe edo bigarren abizenik gabe), baina inoiz ez lehen abizenik gabe.',
       i3: '<strong>Zer iragazten den.</strong> Izenaren eta abizenen banaketa fidagarritasunez ebatzi ahal izan den erregistroak soilik hartzen dira kontuan.',
       i4: '<strong>Zer erakusten den.</strong> Izena argitaratu zen bezala, ikastetxea eta agertzen den urteak, bakoitza argitaratu zen orrirako estekarekin. Bat-etortze zehatzak lehenengo erakusten dira, eta gero berrienak.',
-      i5: '<strong>Zer ez den egiten.</strong> Ez da pertsona zehatzen gaineko konparaziorik edo puntuaziorik sortzen.',
+      i5: '<strong>Zer ez den egiten.</strong> Ez da pertsona bat beste batekin konparatzen, eta ez zaio inori puntuaziorik ematen.',
+      story:
+        '<strong>Tamborradata Story.</strong> Bilatzaileko emaitza batetik parte-hartzaile horri buruzko istorio bat ireki daiteke. Haren izena, abizenak, ikastetxea eta agertzen den urteak lehendik argitaratutako estatistikekin batzen ditu, adibidez izena edizio bakoitzean zein ohikoa izan den, abizen batek zein postu duen edo izena zenbat ikastetxetan agertzen den. Postuak izenarenak, abizenarenak edo ikastetxearenak dira, inoiz ez pertsonarenak. Istorioa norbaitek irekitzen duen bakoitzean prestatzen da, eta ez dugu gordetzen.',
+      cards:
+        '<strong>Deskargatzeko edo partekatzeko txartelak.</strong> Istorioaren amaieran txartel bat aukera daiteke, eta diseinuaren arabera izena, abizenak, ikastetxea edo urteak agertzen dira bertan. Irudia zure nabigatzailean sortzen da, eta ez da Tamborradatara bidaltzen. Behin deskargatuta edo partekatuta ez dago gure kontrolpean, beraz pentsatu ondo beste norbaiten txartela zabaldu aurretik, batez ere adin txikikoa bada.',
       privacy:
-        '<strong>Bilatzen duzunarekin zer gertatzen den.</strong> Izena zerbitzarira bidaltzen da eskaeraren gorputzean, ez orriaren helbidean, eta gure kodeak ez du gordetzen ez erregistratzen. Gehiegikeria mugatzeko, IP helbide bakoitzeko bilaketa kopurua mugatzen dugu: IParen hatz-marka zifratu bat erabiltzen dugu, zerbitzariaren memorian soilik gordetzen dena, ez IP argia. Ostatu-hornitzaileak eskaeren datu teknikoak erregistratu ditzake, hornitzaileen eta hirugarrenen atalean azaltzen den bezala.',
+        '<strong>Bilatzen duzunarekin zer gertatzen den.</strong> Bai bilatzean bai istorio bat irekitzean, izena zerbitzarira bidaltzen da eskaeraren gorputzean, ez orriaren helbidean, eta gure kodeak ez du gordetzen ez erregistratzen. Gehiegikeria mugatzeko, IP helbide bakoitzeko bilaketa kopurua eta istorio kopurua mugatzen ditugu, bakoitza bere aldetik: IParen hatz-marka zifratu bat erabiltzen dugu, zerbitzariaren memorian soilik gordetzen dena, ez IP argia. Ostatu-hornitzaileak eskaeren datu teknikoak erregistratu ditzake, hornitzaileen eta hirugarrenen atalean azaltzen den bezala.',
     },
     minors: {
       title: 'Adin txikikoak',
@@ -93,7 +97,7 @@ const privacyPolicy = {
       i1: '<strong>Hizkuntzaren cookiea.</strong> Webguneak <code>NEXT_LOCALE</code> izeneko cookie bat gorde dezake aukeratutako hizkuntzarekin (gaztelania, euskara edo ingelesa). Teknikoa da, zure lehentasuna gogoratzeko beharrezkoa, saiokoa, eta ez du datu pertsonalik.',
       i2: '<strong>Bisiten analitika.</strong> Vercel Analytics erabiltzen dugu zein orri bisitatzen diren modu agregatuan jakiteko. Hornitzailearen dokumentazioaren arabera, ez ditu cookieak erabiltzen eta ez zaitu webgune desberdinen artean jarraitzen.',
       i3: '<strong>Errendimendua.</strong> Vercel Speed Insights erabiltzen dugu orrien karga-abiadura neurtzeko (metrika teknikoak, adibidez karga-denbora, gailu mota edo nabigatzailea).',
-      p2: 'Ez ditugu zure bilaketak nabigatzailean gordetzen, irekitako fitxaren memoriatik harago, fitxa ixtean ezabatzen dena.',
+      p2: 'Ez ditugu zure bilaketak nabigatzailean gordetzen, irekitako fitxaren memoriatik harago, fitxa ixtean ezabatzen dena. Istorio bateko galderei erantzuten badiezu, zure erantzunak fitxa horretan bertan gordetzen dira, istorioaren izenarekin eta ikastetxearekin batera, orria berriz kargatzean gal ez daitezen. Ez dira Tamborradatara bidaltzen, eta fitxa ixtean ezabatzen dira.',
     },
     thirdParties: {
       title: 'Hornitzaileak eta hirugarrenak',
