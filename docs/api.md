@@ -286,7 +286,7 @@ Historia personal de un participante. `locale` es `es`, `eu` o `en`, y todos los
 
 **Body (JSON)**: `nameKey` y `schoolKey`, tal como los devuelve `POST /api/participants`. Ambos son obligatorios, de 120 caracteres como máximo.
 
-**Respuesta `200`** (`StoryResponse`, en `app/types/api/story.types.ts`): `person`, `scenes` (en orden, cada una con su `content`) y `cards` (tarjetas descargables, la primera solo con el nombre). Las preguntas varían entre peticiones.
+**Respuesta `200`** (`StoryResponse`, en `app/types/api/story.types.ts`): `person`, `scenes` (en orden, cada una con su `content`) y `cards` (tarjetas descargables, dos con todos los datos de la persona y el resto centradas en uno). Las preguntas varían entre peticiones.
 
 **Límite de peticiones**: las mismas reglas que `POST /api/participants`, con un contador aparte. Agotar uno no afecta al otro.
 

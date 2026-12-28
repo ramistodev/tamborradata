@@ -64,13 +64,13 @@ export type CardId = (typeof cardIds)[keyof typeof cardIds];
 export const cardArtTypes = {
   /** A drum from above, with a stick for each edition. */
   drum: 'drum',
-  /** The line of a name through the editions, with a flag on the highest one. */
+  /** The line of a name through the editions, with the ones of the person marked. */
   skyline: 'skyline',
-  /** The schools with the name the most times, each one with its drum. */
+  /** The schools with the name the most times and the person's, each one with its drum. */
   drums: 'drums',
   /** One or two surnames, face to face. */
   duel: 'duel',
-  /** A year written with everyone who took part in it. */
+  /** A year written with everyone who took part in it, with the person's school marked. */
   year: 'year',
   /** Everyone from the school, on the skin of a drum. */
   crowd: 'crowd',
@@ -90,7 +90,7 @@ export interface StoryBody {
 export interface StoryResponse {
   person: StoryPerson;
   scenes: StoryScene[];
-  /** Ready to download, the first one with nothing but the name. */
+  /** Ready to download. Two say everything about the person and the rest are about one thing. */
   cards: StoryCard[];
 }
 
@@ -251,11 +251,20 @@ export interface DrawInput {
 
 export interface StoryCard {
   id: CardId;
+  /** Whose card it is. `null` when the drawing already says it. */
+  signature: CardSignature | null;
   headline: string;
   note: string | null;
   sticker: CardSticker | null;
   facts: CardFact[];
   art: CardArt;
+}
+
+export interface CardSignature {
+  /** With the surnames on the cards that say everything. */
+  name: string;
+  /** The school, the years or both. `null` when the headline already says it. */
+  detail: string | null;
 }
 
 export interface CardSticker {
@@ -288,7 +297,8 @@ export interface SkylinePoint {
   /** `null` means there is no data, never zero. */
   value: number | null;
   isPartial: boolean;
-  isPeak: boolean;
+  /** One of the person's editions. */
+  isMine: boolean;
 }
 
 export interface DrumsArt {
@@ -301,6 +311,8 @@ export interface DrumsArt {
 export interface DrumsRow {
   label: string;
   value: number;
+  /** The school of the person. */
+  isMine: boolean;
 }
 
 export interface DuelArt extends Continuation {
@@ -314,7 +326,7 @@ export interface DuelSide {
   /** Its best edition. `null` for a rare one. */
   best: string | null;
   count: number;
-  /** `null` when the surname is so rare that its editions would give away the ones of the person. */
+  /** `null` when it is so rare that there is a drum for each time instead. */
   points: CardPoint[] | null;
 }
 
@@ -322,6 +334,9 @@ export interface YearArt {
   type: typeof cardArtTypes.year;
   year: number;
   total: number;
+  /** The ones from the person's school. */
+  school: number;
+  /** The ones from the school that share the name. */
   highlighted: number;
 }
 
@@ -341,6 +356,6 @@ export interface PosterArt extends Continuation {
 export interface CardPoint {
   value: number;
   isPartial: boolean;
-  /** Year of the edition, only when it is one of the person's and the card shows them. */
+  /** Year of the edition, only when it is one of the person's. */
   mine: string | null;
 }

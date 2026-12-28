@@ -2,13 +2,12 @@ import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber, formatYears } from '../lib/format';
 import { hasMeaningfulRank } from '../lib/rules';
-import { getEditionsAround, getEditionsNote, joinNotes } from './cardEditions';
+import { getCardEditions, getEditionsNote, getMyYear, joinNotes } from './cardEditions';
 
 /** The whole name, the school and the editions of the person among the rest. */
 export const completeCard: CardBuilder = (context) => {
   const { person, nameTotal, surnames, locale, t } = context;
-  const middleYear = person.years[Math.floor(person.years.length / 2)];
-  const { items, hasBefore, hasAfter } = getEditionsAround(context, middleYear);
+  const { items, hasBefore, hasAfter } = getCardEditions(context);
   const facts = [{ label: person.name, ...nameTotal }, ...surnames].flatMap(
     ({ label, count, rank }) =>
       rank !== null && hasMeaningfulRank(count)
@@ -18,6 +17,7 @@ export const completeCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.complete,
+    signature: null,
     headline: `${person.school.canonicalName}, ${formatYears(person.years, locale)}`,
     note: joinNotes(getEditionsNote(context, items), facts.length > 0 ? t('card.positions') : null),
     sticker: null,
@@ -27,10 +27,10 @@ export const completeCard: CardBuilder = (context) => {
       lines: [person.name, ...person.surnames.map(({ label }) => label)],
       hasBefore,
       hasAfter,
-      points: items.map(({ count, isPartial, isMine, year }) => ({
-        value: count,
-        isPartial,
-        mine: isMine ? String(year) : null,
+      points: items.map((edition) => ({
+        value: edition.count,
+        isPartial: edition.isPartial,
+        mine: getMyYear(edition),
       })),
     },
   };

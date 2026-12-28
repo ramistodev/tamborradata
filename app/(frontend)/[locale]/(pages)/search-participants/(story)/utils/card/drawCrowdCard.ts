@@ -9,12 +9,15 @@ import {
   TURN,
 } from './constants';
 import { drawFacts } from './drawFacts';
+import { drawSignature } from './drawSignature';
 import { drawSticker, fillCircle } from './shapes';
 import { drawNote, drawTitle } from './text';
 import { easeOut, phase, spring } from './timing';
 import type { CardPainting } from './types';
 
-const DRUM_Y = 520;
+const DRUM_Y = 620;
+/** The drum leaves room for the signature. */
+const SCALE = 0.84;
 const DRUM_RADIUS = 430;
 const SKIN_RADIUS = 372;
 const LUGS = 16;
@@ -24,7 +27,7 @@ const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** Everyone the school took, on the skin of a drum, with the ones that share the name. */
 export function drawCrowdCard({ context, content, art, frame }: CardPainting<CrowdArt>) {
-  const { headline, note, sticker, facts, fonts } = content;
+  const { signature, headline, note, sticker, facts, fonts } = content;
   const { progress, beat } = frame;
   const { total, highlighted } = art;
 
@@ -33,7 +36,7 @@ export function drawCrowdCard({ context, content, art, frame }: CardPainting<Cro
 
   context.save();
   context.translate(CENTER_X, DRUM_Y);
-  const size = spring(phase(progress, 0, 0.3));
+  const size = SCALE * spring(phase(progress, 0, 0.3));
   context.scale(size, size);
   fillCircle(context, 0, 0, DRUM_RADIUS, cardColors.navy);
   context.fillStyle = cardColors.light;
@@ -77,11 +80,13 @@ export function drawCrowdCard({ context, content, art, frame }: CardPainting<Cro
   });
   context.restore();
 
+  drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
+
   context.fillStyle = cardColors.navy;
   const end = drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1020,
+    y: 1040,
     width: CONTENT_WIDTH,
     size: 106,
     maxLines: 3,

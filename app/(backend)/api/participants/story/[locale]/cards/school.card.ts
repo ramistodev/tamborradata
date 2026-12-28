@@ -4,19 +4,21 @@ import { findSchool } from '../lib/buildSchoolPresence';
 import { formatNumber } from '../lib/format';
 import { hasMeaningfulSchoolRank } from '../lib/rules';
 
-/** One edition of the person with the school, without saying which one. */
-export const schoolCard: CardBuilder = ({ person, schoolEditions, nameSchools, locale, t }) => {
+/** Everyone the school took to an edition of the person. */
+export const schoolCard: CardBuilder = (context) => {
+  const { person, schoolEditions, nameSchools, locale, t } = context;
   const edition = schoolEditions.at(-1);
   if (!edition) return null;
 
   const { name, school } = person;
   const { participants, sameName } = edition;
   const presence = findSchool(nameSchools, person.schoolId);
-  // With a few of them, the figures would be the ones of the person
+  // With a few of them, a position says little
   const isKnown = presence && presence.rank !== null && hasMeaningfulSchoolRank(presence.count);
 
   return {
     id: cardIds.school,
+    signature: { name: person.name, detail: null },
     headline: t('card.crowd', { count: sameName.count, name, school: school.canonicalName }),
     note: t('card.crowdNote', { total: participants }),
     sticker: isKnown

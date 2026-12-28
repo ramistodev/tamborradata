@@ -135,37 +135,41 @@ export default {
   },
   card: {
     position: 'Number',
-    sounded:
-      '{label} has been heard {count, plural, one {once} other {{count, number, grouped} times}} at the Tamborrada',
-    drumNote: 'Each stick is an edition. The longer it is, the more {label} there were.',
     times: '{count, plural, one {Once} other {{count, number, grouped} times}}',
     timesAndRank: '{count, number, grouped} times, number {rank}',
-    more: '{difference, number, grouped} more {winner} than {loser}',
-    tie: '{first} and {second} are tied',
     crowd:
       '{count, plural, one {Nobody else was called {name} at {school}} other {There were {count, number, grouped} of us called {name} at {school}}}',
     crowdNote:
       'Each dot is one of the {total, number, grouped} people who took part with the school in the same edition.',
     bestEdition: 'The most {name} year',
     schoolsReached: 'Schools it has appeared in',
-    peak: 'The most {name} year was {year}',
     peakNote: 'The higher the line, the more common the name {name} was.',
-    thatYear: '{name} that year',
-    shareOfNames: 'Of all the names',
-    oneIn: 'Participants called {name}',
-    topSchool: '{name} is heard the most at {school}',
-    topSchools: 'The schools with the most {name}',
-    moreSchools:
-      '{count, plural, one {And it has appeared in one more school.} other {And it has appeared in # more schools.}}',
     total: '{name} in total',
     best: 'Its best year was {year}, with {count}',
     most: 'At most, {count} in one edition',
-    edition:
-      '{count, plural, one {In {year} nobody else was called {name}} other {In {year} there were {count, number, grouped} of us called {name}}}',
-    editionNote: 'The year is written with a dot for each participant.',
     participants: 'Participants',
-    positionOf: 'Position of {label}',
     editionsWith: 'Editions with a {name}',
     positions: 'Our positions among the most repeated ones.',
+    editions: '{count} editions',
+    myYears: 'I was there in {years}',
+    myEditions: 'I was there in {count} editions between {first} and {last}',
+    nameIn: '{name} in {year}',
+    positionIn: 'Position in {year}',
+    mySchool: 'My school is number {position} for {name}',
+    mySchoolFirst: 'No school has had more {name} than mine',
+    schoolsNote: 'In each drum, how many times {name} has appeared with that school.',
+    inMySchool: '{name} at my school',
+    mySchoolEdition:
+      '{count, plural, one {In {year} there were {total, number, grouped} of us from {school}, and nobody else was called {name}} other {In {year} there were {total, number, grouped} of us from {school}, and {count, number, grouped} were called {name}}}',
+    editionNote:
+      'Each dot is a participant. In white, my school. In yellow, everyone called {name} in it.',
+    iAm: 'I’m {name} {surname}',
+    iAmBoth: 'I’m {name}, {first} and {second}',
+    barsNote: 'Each bar is an edition. In yellow, my years.',
+    soundedMine:
+      '{name} has been heard {count, number, grouped} times, and {mine, plural, one {one is mine} other {# are mine}}',
+    onlyMine:
+      '{count, plural, one {{name} has been heard once, and it is mine} other {{name} has been heard # times, and all of them are mine}}',
+    drumNote: 'Each stick is an edition. The yellow ones are mine.',
   },
 } satisfies StoryMessages;

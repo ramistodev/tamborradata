@@ -10,14 +10,11 @@ import {
 } from './constants';
 import { getEdgeAlpha } from './edges';
 import { fillCircle } from './shapes';
-import { drawNote, drawTitle, fitTitle, revealLine, setTextFont } from './text';
+import { drawNote, fitTitle, revealLine, setTextFont } from './text';
 import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const BAND_HEIGHT = 150;
-/** A single surname has the whole sentence in the band, in two lines. */
-const ALONE_BAND_HEIGHT = 250;
-const ALONE_SIZE = 84;
+const BAND_HEIGHT = 180;
 const NAME_SIZE = 230;
 
 interface SideLayout {
@@ -34,13 +31,12 @@ interface SideLayout {
   background: string;
 }
 
-/** The surnames face to face, with their editions growing from the band between them. */
+/** The surnames face to face, with their editions growing from the band of the person between them. */
 export function drawDuelCard({ context, content, art, frame }: CardPainting<DuelArt>) {
   const { headline, note, fonts } = content;
   const { progress } = frame;
   const isAlone = art.sides.length === 1;
-  const bandY = isAlone ? 1460 : 890;
-  const bandHeight = isAlone ? ALONE_BAND_HEIGHT : BAND_HEIGHT;
+  const bandY = isAlone ? 1460 : 865;
   const max = Math.max(1, ...art.sides.flatMap(({ points }) => points ?? []).map((p) => p.value));
 
   const layouts: SideLayout[] = [
@@ -55,11 +51,11 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
       background: cardColors.sky,
     },
     {
-      base: bandY + bandHeight,
+      base: bandY + BAND_HEIGHT,
       direction: 1,
       height: 330,
-      nameY: 1570,
-      detailY: 1642,
+      nameY: 1540,
+      detailY: 1606,
       text: cardColors.white,
       bar: cardColors.light,
       background: cardColors.navy,
@@ -79,31 +75,18 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
   });
 
   context.fillStyle = cardColors.mine;
-  context.fillRect(0, bandY, CARD_WIDTH * phase(progress, 0, 0.25), bandHeight);
+  context.fillRect(0, bandY, CARD_WIDTH * phase(progress, 0, 0.25), BAND_HEIGHT);
   context.fillStyle = cardColors.navy;
   context.textAlign = 'center';
-  const ratio = phase(progress, 0.65, 0.9);
-  if (isAlone) {
-    drawTitle(context, {
-      text: headline,
-      x: CENTER_X,
-      y: bandY + bandHeight / 2 - ALONE_SIZE,
-      width: CONTENT_WIDTH,
-      size: ALONE_SIZE,
-      maxLines: 2,
-      family: fonts.title,
-      ratio,
-    });
-  } else {
-    const size = fitTitle(context, headline, 76, fonts.title, CONTENT_WIDTH);
-    revealLine(context, headline, CENTER_X, bandY + bandHeight / 2 + size * 0.34, size, ratio);
-  }
+  const size = fitTitle(context, headline, 92, fonts.title, CONTENT_WIDTH);
+  const middle = bandY + BAND_HEIGHT / 2 + size * 0.34;
+  revealLine(context, headline, CENTER_X, middle, size, phase(progress, 0.1, 0.4));
   context.textAlign = 'left';
   if (note) {
     context.fillStyle = cardColors.sky;
     drawNote(context, note, {
       x: MARGIN,
-      y: 1716,
+      y: isAlone ? 1706 : 1684,
       width: CONTENT_WIDTH,
       family: fonts.text,
       ratio: phase(progress, 0.75, 1),
@@ -140,7 +123,7 @@ function drawBars(
   const step = CONTENT_WIDTH / points.length;
   const width = step * 0.66;
 
-  points.forEach(({ value, isPartial }, index) => {
+  points.forEach(({ value, isPartial, mine }, index) => {
     const ratio = spring(staggered(progress, [0.2, 0.8], index, points.length));
     // The hit goes through the bars as a wave
     const wave = 1 + beat * 0.07 * Math.sin((index / points.length) * TURN);
@@ -151,7 +134,7 @@ function drawBars(
 
     context.save();
     context.globalAlpha = (isPartial ? 0.45 : 1) * getEdgeAlpha(index, points.length, continuation);
-    context.fillStyle = bar;
+    context.fillStyle = mine ? cardColors.mine : bar;
     context.beginPath();
     context.roundRect(
       x,

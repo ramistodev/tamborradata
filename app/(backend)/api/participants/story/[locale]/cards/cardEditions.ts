@@ -4,16 +4,19 @@ import { takeWindow } from '../lib/takeWindow';
 /** Editions that can be told apart in the drawing of a card. */
 const CARD_EDITIONS = 16;
 
-export const getEditionsAround = ({ editions }: StoryContext, year: number) =>
-  takeWindow(
+/** The ones around the person's. */
+export const getCardEditions = ({ editions, person: { years } }: StoryContext) => {
+  const middleYear = years[Math.floor(years.length / 2)];
+
+  return takeWindow(
     editions,
     CARD_EDITIONS,
-    editions.findIndex((edition) => edition.year === year)
+    editions.findIndex(({ year }) => year === middleYear)
   );
+};
 
-/** The latest ones, which do not depend on the person, so they give nothing away. */
-export const getLatestEditions = ({ editions }: StoryContext) =>
-  takeWindow(editions, CARD_EDITIONS, editions.length);
+export const getMyYear = ({ isMine, year }: NameEdition): string | null =>
+  isMine ? String(year) : null;
 
 /** Says how many editions there are when the drawing only has a part of them. */
 export const getEditionsNote = (

@@ -9,20 +9,21 @@ import {
   TURN,
 } from './constants';
 import { drawFacts } from './drawFacts';
+import { drawSignature } from './drawSignature';
 import { getEdgeAlpha } from './edges';
-import { drawStick, drawSticker, fillCircle } from './shapes';
+import { drawStick, fillCircle } from './shapes';
 import { drawNote, drawTitle, fitTitle } from './text';
 import { easeOut, phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const DRUM_Y = 545;
-const DRUM_RADIUS = 260;
+const DRUM_Y = 645;
+const DRUM_RADIUS = 245;
 const SHORTEST = 30;
-const LONGEST = 175;
+const LONGEST = 145;
 
 /** The drum of a name: from above, with a stick for each edition as long as the name was heard. */
 export function drawDrumCard({ context, content, art, frame }: CardPainting<DrumArt>) {
-  const { headline, note, sticker, facts, fonts } = content;
+  const { signature, headline, note, facts, fonts } = content;
   const { progress, beat } = frame;
   const { points } = art;
   const max = Math.max(1, ...points.map(({ value }) => value));
@@ -52,8 +53,8 @@ export function drawDrumCard({ context, content, art, frame }: CardPainting<Drum
     drawStick(context, point, {
       from: DRUM_RADIUS - 40,
       to: DRUM_RADIUS - 40 + (length + 40) * ratio + beat * 16,
-      width: 11,
-      color: cardColors.white,
+      width: point.mine ? 16 : 11,
+      color: point.mine ? cardColors.mine : cardColors.white,
       background: cardColors.blue,
     });
     context.restore();
@@ -77,11 +78,13 @@ export function drawDrumCard({ context, content, art, frame }: CardPainting<Drum
   context.fillText(art.name, 0, nameSize * 0.36);
   context.restore();
 
+  drawSignature(context, signature, { fonts, color: cardColors.white, progress });
+
   context.fillStyle = cardColors.white;
   const end = drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1050,
+    y: 1070,
     width: CONTENT_WIDTH,
     size: 108,
     maxLines: 3,
@@ -98,8 +101,4 @@ export function drawDrumCard({ context, content, art, frame }: CardPainting<Drum
     });
   }
   drawFacts(context, facts, { fonts, color: cardColors.white, progress });
-  if (sticker) {
-    const scale = spring(phase(progress, 0.8, 1));
-    drawSticker(context, sticker, { x: 950, y: 150, scale, fonts });
-  }
 }

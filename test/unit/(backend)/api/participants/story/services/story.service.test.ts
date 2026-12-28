@@ -276,10 +276,11 @@ describe('storyService', () => {
     });
   });
 
-  it('gives away on each card only what it is about', async () => {
+  it('makes every card of the person and nobody else', async () => {
     mockProfile(twoEditions);
     const { cards } = await storyService(params, seeded(1));
-    const textOf = (id: CardId) => JSON.stringify(cardOf(cards, id));
+    const { signature, art } = cardOf(cards, 'complete');
+
     expect(cards.map(({ id }) => id)).toEqual([
       'evolution',
       'schools',
@@ -287,43 +288,69 @@ describe('storyService', () => {
       'edition',
       'complete',
     ]);
-    expect(textOf('evolution')).not.toMatch(/Ramos|Arruti|Santo/);
-    expect(textOf('schools')).not.toMatch(/Ramos|Arruti|20\d\d/);
-    expect(textOf('surnames')).not.toMatch(/Julen/);
-    expect(textOf('edition')).not.toMatch(/Ramos|Arruti|Santo|2019/);
-    expect(textOf('complete')).toMatch(/Santo, 2018 y 2019.*Julen.*Ramos.*Arruti/);
+    expect(cardOf(cards, 'edition').signature).toEqual({
+      name: 'Julen Ramos Arruti',
+      detail: 'Santo, 2018 y 2019',
+    });
+    // The poster already is the whole name
+    expect(signature).toBeNull();
+    expect(art).toMatchObject({ lines: ['Julen', 'Ramos', 'Arruti'] });
   });
 
-  it('makes every card out of its own data', async () => {
+  it('has three cards about one thing each', async () => {
     mockProfile(twoEditions);
     const { cards } = await storyService(params, seeded(1));
+    const evolution = JSON.stringify(cardOf(cards, 'evolution'));
+    const surnames = JSON.stringify(cardOf(cards, 'surnames'));
+
+    expect(evolution).toMatch(/Julen/);
+    expect(evolution).not.toMatch(/Ramos|Arruti|Santo/);
+    expect(surnames).not.toMatch(/Santo/);
+    expect(cardOf(cards, 'schools').signature).toEqual({ name: 'Julen', detail: 'Santo' });
+    expect(JSON.stringify(cardOf(cards, 'schools'))).not.toMatch(/Ramos|Arruti|20\d\d/);
+  });
+
+  it('marks what belongs to the person on every card', async () => {
+    mockProfile(twoEditions);
+    const { cards } = await storyService(params, seeded(1));
+    const evolution = cardOf(cards, 'evolution');
+    const schools = cardOf(cards, 'schools');
     const surnames = cardOf(cards, 'surnames');
     const complete = cardOf(cards, 'complete');
 
-    expect(cardOf(cards, 'schools')).toMatchObject({
-      headline: 'Donde más suena Julen es en Amara',
-      note: 'Y ha salido en otro colegio más.',
-      facts: [{ value: '6/7' }, { value: '763' }],
-    });
+    if (evolution.art.type !== cardArtTypes.skyline) throw new Error('Not a skyline');
+    expect(evolution.headline).toBe('Salí en 2018 y 2019');
+    expect(evolution.art.points.filter(({ isMine }) => isMine).map(({ year }) => year)).toEqual([
+      2018, 2019,
+    ]);
+
+    if (schools.art.type !== cardArtTypes.drums) throw new Error('Not the schools');
+    expect(schools.headline).toMatch(/^Mi colegio es el número \d en Julen$/);
+    expect(schools.art.rows.filter(({ isMine }) => isMine)).toMatchObject([
+      { label: 'Santo', value: 12 },
+    ]);
+
     expect(cardOf(cards, 'edition')).toMatchObject({
-      headline: 'En 2018 éramos 52 Julen',
-      art: { type: 'year', year: 2018, highlighted: 52 },
+      headline: 'En 2018 salimos 215 con Santo, y 4 éramos Julen',
+      art: { type: 'year', year: 2018, highlighted: 4 },
     });
+
+    if (surnames.art.type !== cardArtTypes.duel) throw new Error('Not a duel');
+    expect(surnames.headline).toBe('Soy Julen, Ramos y Arruti');
+    expect(surnames.art.sides).toMatchObject([
+      { label: 'Ramos', detail: '277 veces, puesto 34' },
+      { label: 'Arruti', detail: '205 veces, puesto 51' },
+    ]);
+    expect(surnames.art.sides[0].points?.filter(({ mine }) => mine)).toEqual([
+      { value: 18, isPartial: false, mine: '2018' },
+      { value: 22, isPartial: false, mine: '2019' },
+    ]);
+
     expect(complete.facts).toEqual([
       { label: 'Julen', value: '18' },
       { label: 'Ramos', value: '34' },
       { label: 'Arruti', value: '51' },
     ]);
-
-    expect(surnames).toMatchObject({
-      headline: '72 Ramos más que Arruti',
-      art: {
-        sides: [
-          { label: 'Ramos', detail: '277 veces, puesto 34' },
-          { label: 'Arruti', detail: '205 veces, puesto 51' },
-        ],
-      },
-    });
     if (complete.art.type !== cardArtTypes.poster) throw new Error('Not a poster');
     expect(complete.art.points.filter(({ mine }) => mine)).toEqual([
       { value: 52, isPartial: false, mine: '2018' },
@@ -331,21 +358,11 @@ describe('storyService', () => {
     ]);
   });
 
-  it('counts a surname edition by edition, in their order', async () => {
-    mockProfile(twoEditions);
-    const { cards } = await storyService(params, seeded(1));
-    const { art } = cardOf(cards, 'surnames');
-
-    if (art.type !== cardArtTypes.duel) throw new Error('Not a duel');
-    // 2018 and 2019 are the ninth and the tenth editions with data
-    expect(art.sides[0].points?.map(({ value }) => value).slice(8, 10)).toEqual([18, 22]);
-  });
-
-  it('does not give away the editions of a rare name or surname on their cards', async () => {
+  it('has other cards for a rare name', async () => {
     mockProfile(rareName);
     const { cards } = await storyService(params, seeded(1));
-    const name = cardOf(cards, 'name');
     const surnames = cardOf(cards, 'surnames');
+
     // The name and the school take the place of the evolution and the schools
     expect(cards.map(({ id }) => id)).toEqual([
       'name',
@@ -354,11 +371,11 @@ describe('storyService', () => {
       'school',
       'complete',
     ]);
-
-    if (name.art.type !== cardArtTypes.drum) throw new Error('Not a drum');
-    expect(new Set(name.art.points.map(({ value }) => value)).size).toBe(1);
-    expect(name).toMatchObject({ sticker: null, note: null, facts: [] });
-    expect(JSON.stringify(name)).not.toMatch(/2012|Lanceros|Olalde/);
+    expect(cardOf(cards, 'name')).toMatchObject({
+      headline: 'Zuriñe ha sonado una vez, y es la mía',
+      signature: { name: 'Zuriñe', detail: null },
+      sticker: null,
+    });
     expect(surnames.art).toMatchObject({ sides: [{ label: 'Olalde', points: null }] });
   });
 

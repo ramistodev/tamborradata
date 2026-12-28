@@ -2,32 +2,53 @@ import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber, toBasqueYear } from '../lib/format';
 import { hasMeaningfulRank } from '../lib/rules';
+import { buildFullSignature } from './signature';
 
-/** One of the person's editions, with everyone who took part in it. It does not say the school. */
-export const editionCard: CardBuilder = ({ person, focus, locale, t }) => {
-  const { name } = person;
+/** One of the person's editions: the school among everyone, and who shared the name in it. */
+export const editionCard: CardBuilder = (context) => {
+  const { person, focus, schoolEditions, locale, t } = context;
+  const { name, school } = person;
   const { year, count, participants, rank } = focus;
+  const mine = schoolEditions.find((edition) => edition.year === year);
   // The statistics were published without the person
-  if (count === 0) return null;
+  if (!mine || count === 0) return null;
 
-  const hasRank = rank !== null && hasMeaningfulRank(count);
+  const yearLabel = String(year);
 
   return {
     id: cardIds.edition,
-    headline: t('card.edition', { count, name, year: String(year), yearOf: toBasqueYear(year) }),
-    note: t('card.editionNote'),
+    signature: buildFullSignature(context),
+    headline: t('card.mySchoolEdition', {
+      total: mine.participants,
+      count: mine.sameName.count,
+      name,
+      school: school.canonicalName,
+      year: yearLabel,
+      yearOf: toBasqueYear(year),
+    }),
+    note: t('card.editionNote', { name }),
     sticker: null,
     facts: [
       { label: t('card.participants'), value: formatNumber(participants, locale) },
-      // How many people for each one with the name
       {
-        label: t('card.oneIn', { name }),
-        value: `1/${formatNumber(Math.round(participants / count), locale)}`,
+        label: t('card.nameIn', { name, year: yearLabel }),
+        value: formatNumber(count, locale),
       },
-      ...(hasRank
-        ? [{ label: t('card.positionOf', { label: name }), value: formatNumber(rank, locale) }]
+      ...(rank !== null && hasMeaningfulRank(count)
+        ? [
+            {
+              label: t('card.positionIn', { year: yearLabel }),
+              value: formatNumber(rank, locale),
+            },
+          ]
         : []),
     ],
-    art: { type: cardArtTypes.year, year, total: participants, highlighted: count },
+    art: {
+      type: cardArtTypes.year,
+      year,
+      total: participants,
+      school: mine.participants,
+      highlighted: mine.sameName.count,
+    },
   };
 };

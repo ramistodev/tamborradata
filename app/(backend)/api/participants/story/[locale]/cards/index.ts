@@ -24,12 +24,12 @@ const builders: CardBuilder[] = [
   schoolCard,
 ];
 
-/** From only the name to everything. */
+/** From the name to everything. */
 const order: CardId[] = Object.values(cardIds);
 
 /**
- * The downloadable cards. Each one gives away something more than the name (the surnames, the school
- * or everything) and says nothing about the rest, so choosing a card is choosing what to share.
+ * The downloadable cards. The edition and the complete one say everything about the person. Each of
+ * the others is about one thing: the years, the school or the surnames.
  */
 export const buildCards = (context: StoryContext): StoryCard[] =>
   builders
