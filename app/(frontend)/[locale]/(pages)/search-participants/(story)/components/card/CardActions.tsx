@@ -2,26 +2,25 @@ import { useTranslations } from 'next-intl';
 import type { StoryCard } from '@/app/types/api/story.types';
 import { Button } from '../../../../../components/ui';
 import { useCardActions } from '../../hooks/useCardActions';
-import { HeldImage } from './HeldImage';
+import { isMobile } from '../../utils/device';
+import { OpenedCardDialog } from './OpenedCardDialog';
 
-/** What the chosen card gives away, and what can be done with it. */
+/** What the chosen card is about, and the button to take it. */
 export function CardActions({ card }: { card: StoryCard }) {
   const t = useTranslations('Search.story.card');
-  const { notice, heldImage, closeHeldImage, download, share } = useCardActions(card);
+  const { hasFailed, opened, closeOpened, takeCard } = useCardActions(card);
 
   return (
     <div data-enter className="flex flex-col items-center gap-3 text-center">
       {/* The notice takes the place of the name, so nothing moves */}
       <p aria-live="polite" className="grid min-h-10 place-items-center text-sm text-balance">
-        {notice ? t(`notices.${notice}`) : t(card.id)}
+        {t(hasFailed ? 'failed' : card.id)}
       </p>
-      <div className="grid w-full max-w-xs grid-cols-2 gap-3">
-        <Button onClick={download}>{t('download')}</Button>
-        <Button variant="ghost" onClick={share}>
-          {t('share')}
-        </Button>
-      </div>
-      {heldImage && <HeldImage src={heldImage} alt={card.headline} onClose={closeHeldImage} />}
+      {/* The story only exists in the browser, so the device is already known */}
+      <Button onClick={takeCard} className="w-full max-w-xs">
+        {t(isMobile() ? 'share' : 'download')}
+      </Button>
+      {opened && <OpenedCardDialog {...opened} alt={card.headline} onClose={closeOpened} />}
     </div>
   );
 }

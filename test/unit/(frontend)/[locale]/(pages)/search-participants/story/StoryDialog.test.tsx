@@ -1,6 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, screen } from '@testing-library/react';
-import { HeldImage } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/card/HeldImage';
+import { OpenedCardDialog } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/card/OpenedCardDialog';
 import { StoryDialog } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/StoryDialog';
 import { useStoryQuery } from '@/app/(frontend)/[locale]/hooks/query/useStoryQuery';
 import { NotFoundError, RateLimitedError } from '@/app/(frontend)/[locale]/lib/errors';
@@ -59,7 +59,12 @@ describe('StoryDialog', () => {
     const inner = vi.fn();
     renderWithIntl(
       <dialog aria-label="story" onClose={onClose}>
-        <HeldImage src="data:image/png;base64," alt="card" onClose={inner} />
+        <OpenedCardDialog
+          file={new File([], 'card.png')}
+          src="data:image/png;base64,"
+          alt="card"
+          onClose={inner}
+        />
       </dialog>
     );
 

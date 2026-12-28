@@ -239,61 +239,105 @@ describe('StoryPlayer', () => {
       await vi.waitFor(() => expect(downloads).toEqual(['tamborradata-surnames.png']));
     });
 
-    it('shares the chosen one, and closing the menu is not a failure', async () => {
+    const setDevice = (userAgent: string) =>
+      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
+    const spyOnDownloads = () =>
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
+
+    it('opens the menu of an iPhone, which also saves the image', async () => {
       const user = setupUser();
+      const downloads = spyOnDownloads();
       const share = vi.fn().mockRejectedValue(new DOMException('closed', 'AbortError'));
+      setDevice('iPhone');
       Object.assign(navigator, { canShare: () => true, share });
       renderCards();
 
+      expect(screen.queryByRole('button', { name: t.card.download })).not.toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: t.card.share }));
       await vi.waitFor(() => expect(share).toHaveBeenCalledOnce());
       expect(share.mock.lastCall![0].files[0].name).toBe('tamborradata-name.png');
-      expect(screen.queryByText(t.card.notices.shareFailed)).not.toBeInTheDocument();
+      // Closing the menu is not a failure
+      expect(screen.queryByText(t.card.failed)).not.toBeInTheDocument();
+      expect(downloads).not.toHaveBeenCalled();
     });
 
-    it('saves it with the menu on an iPhone, as its downloads do not reach the photos', async () => {
+    it('lets choose between saving and sharing on Android', async () => {
+      installDialogStubs();
       const user = setupUser();
-      let close = () => {};
-      const share = vi.fn(() => new Promise<void>((resolve) => (close = resolve)));
-      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+      const downloads = spyOnDownloads();
+      const share = vi.fn().mockResolvedValue(undefined);
+      vi.stubGlobal(
+        'URL',
+        class extends URL {
+          static createObjectURL = () => 'blob:card';
+          static revokeObjectURL = () => {};
+        }
+      );
+      setDevice('Android');
+      Object.assign(navigator, { canShare: () => true, share });
+      renderCards();
+      const open = async () => {
+        await user.click(screen.getByRole('button', { name: t.card.share }));
+        return within(await screen.findByRole('dialog'));
+      };
+
+      await user.click((await open()).getByRole('button', { name: t.card.save }));
+      expect(downloads).toHaveBeenCalledOnce();
+      expect(share).not.toHaveBeenCalled();
+      expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+      await user.click((await open()).getByRole('button', { name: t.card.share }));
+      expect(share).toHaveBeenCalledOnce();
+      expect(downloads).toHaveBeenCalledOnce();
+      await vi.waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument());
+    });
+
+    it('does not open the menu on a computer, even if it has one', async () => {
+      const user = setupUser();
+      const downloads = spyOnDownloads();
+      const share = vi.fn();
+      vi.stubGlobal(
+        'URL',
+        class extends URL {
+          static createObjectURL = () => 'blob:card';
+          static revokeObjectURL = () => {};
+        }
+      );
       Object.assign(navigator, { canShare: () => true, share });
       renderCards();
 
+      expect(screen.queryByRole('button', { name: t.card.share })).not.toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: t.card.download }));
-      expect(await screen.findByText(t.card.notices.saveImage)).toBeInTheDocument();
-      expect(share).toHaveBeenCalledOnce();
-      expect(click).not.toHaveBeenCalled();
-
-      await act(async () => close());
-      expect(screen.queryByText(t.card.notices.saveImage)).not.toBeInTheDocument();
+      await vi.waitFor(() => expect(downloads).toHaveBeenCalledOnce());
+      expect(share).not.toHaveBeenCalled();
     });
 
     it('shows the image to be held on an iPhone without the menu', async () => {
       installDialogStubs();
       const user = setupUser();
-      const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {});
-      vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue('Mozilla/5.0 (iPhone)');
+      const downloads = spyOnDownloads();
+      setDevice('iPhone');
       Object.assign(navigator, { canShare: undefined });
       renderCards();
 
-      await user.click(screen.getByRole('button', { name: t.card.download }));
+      await user.click(screen.getByRole('button', { name: t.card.share }));
       expect(await screen.findByText(t.card.hold)).toBeInTheDocument();
       expect(screen.getByRole('img', { name: story.cards[0].headline })).toHaveAttribute(
         'src',
         expect.stringMatching(/^data:image/)
       );
-      expect(click).not.toHaveBeenCalled();
+      expect(downloads).not.toHaveBeenCalled();
     });
 
-    it('says it when the browser cannot share', async () => {
+    it('says it when the card cannot be prepared', async () => {
       const user = setupUser();
-      Object.assign(navigator, { canShare: undefined });
-      vi.stubGlobal('ClipboardItem', undefined);
+      vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) =>
+        callback(null)
+      );
       renderCards();
 
-      await user.click(screen.getByRole('button', { name: t.card.share }));
-      expect(await screen.findByText(t.card.notices.shareFailed)).toBeInTheDocument();
+      await user.click(screen.getByRole('button', { name: t.card.download }));
+      expect(await screen.findByText(t.card.failed)).toBeInTheDocument();
     });
   });
 
