@@ -1,0 +1,283 @@
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, fireEvent, screen, within } from '@testing-library/react';
+import { StoryPlayer } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/components/StoryPlayer';
+import { drawCard } from '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/utils/card/drawCard';
+import {
+  cardArtTypes,
+  cardIds,
+  questionInputTypes,
+  storyContentTypes,
+  type StoryResponse,
+} from '@/app/types/api/story.types';
+import { messagesByLocale } from '@/test/helpers/messages';
+import { renderWithIntl, setupUser } from '@/test/helpers/renderWithIntl';
+
+vi.mock(
+  '@/app/(frontend)/[locale]/(pages)/search-participants/(story)/utils/card/drawCard',
+  async (original) => ({ ...(await original<object>()), drawCard: vi.fn() })
+);
+
+vi.mock('@/app/(frontend)/[locale]/config/fonts', () => ({
+  spaceGrotesk: { style: { fontFamily: 'Space' } },
+}));
+vi.mock('@/app/(frontend)/[locale]/(pages)/search-participants/(story)/story-fonts', () => ({
+  anybody: { variable: 'anybody', style: { fontFamily: 'Any' } },
+}));
+
+const t = messagesByLocale.es.Search.story;
+
+const story: StoryResponse = {
+  person: {
+    name: 'Ane',
+    surnames: ['Garcia'],
+    school: { canonicalName: 'Ikastola Test', schoolKey: 'test' },
+    years: [2019],
+  },
+  scenes: [
+    { id: 'intro', title: 'Hola, Ane', text: null, content: { type: storyContentTypes.message } },
+    {
+      id: 'question',
+      title: '¿Qué puesto?',
+      text: null,
+      content: {
+        type: storyContentTypes.question,
+        answer: '4',
+        feedback: { correct: 'Acertaste', almost: null, wrong: 'Era el 4' },
+        input: {
+          type: questionInputTypes.options,
+          options: ['4', '9', '15'].map((value) => ({ value, label: value })),
+        },
+      },
+    },
+  ],
+  cards: [
+    {
+      id: cardIds.name,
+      headline: 'Ane ha sonado 3 veces',
+      note: null,
+      sticker: null,
+      facts: [],
+      art: { type: cardArtTypes.drum, name: 'Ane', points: [], hasBefore: false, hasAfter: false },
+    },
+    {
+      id: cardIds.surnames,
+      headline: 'Garcia ha sonado 9 veces',
+      note: null,
+      sticker: null,
+      facts: [],
+      art: { type: cardArtTypes.duel, sides: [], hasBefore: false, hasAfter: false },
+    },
+  ],
+};
+
+beforeEach(() => {
+  window.sessionStorage.clear();
+  // Without motion every step is immediate
+  vi.stubGlobal('matchMedia', (query: string) => ({
+    matches: query.includes('reduce'),
+    addEventListener: () => {},
+    removeEventListener: () => {},
+  }));
+  vi.spyOn(HTMLCanvasElement.prototype, 'getContext').mockReturnValue({
+    setTransform: vi.fn(),
+  } as never);
+  Object.defineProperty(document, 'fonts', {
+    configurable: true,
+    value: { load: () => Promise.resolve([]) },
+  });
+});
+
+describe('StoryPlayer', () => {
+  it('asks, locks the first answer and keeps it when going back', async () => {
+    const user = setupUser();
+    renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+
+    expect(screen.getByRole('heading', { name: 'Hola, Ane' })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: t.next }));
+    expect(screen.getByRole('button', { name: t.skip })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '9' }));
+    expect(screen.getByText('Era el 4')).toBeInTheDocument();
+    // The rest of the options are now a part of the screen like any other
+    await user.click(screen.getByRole('button', { name: '4' }));
+    expect(screen.getByRole('heading', { name: t.card.title })).toBeInTheDocument();
+    await user.click(screen.getByRole('button', { name: t.back }));
+    expect(screen.getByText('Era el 4')).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: t.back }));
+    await user.click(screen.getByRole('button', { name: t.next }));
+    expect(screen.getByText('Era el 4')).toBeInTheDocument();
+  });
+
+  it('moves with the arrows and lets skip a question', async () => {
+    const user = setupUser();
+    renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+
+    // Nothing has the focus, as after a scene with the focused button goes away
+    await user.keyboard('{ArrowRight}{ArrowRight}');
+    expect(screen.getByRole('heading', { name: t.card.title })).toBeInTheDocument();
+    await user.keyboard('{ArrowLeft}');
+    expect(screen.getByRole('heading', { name: '¿Qué puesto?' })).toBeInTheDocument();
+  });
+
+  it('goes on by touching anywhere, but not in a question without an answer', async () => {
+    const user = setupUser();
+    renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+
+    await user.click(screen.getByRole('heading', { name: 'Hola, Ane' }));
+    const question = screen.getByRole('heading', { name: '¿Qué puesto?' });
+    await user.click(question);
+    expect(question).toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: '9' }));
+    expect(question).toBeInTheDocument();
+    await user.click(question);
+    expect(screen.getByRole('heading', { name: t.card.title })).toBeInTheDocument();
+  });
+
+  it('goes on by itself three seconds after an answer, but not when coming back', () => {
+    vi.useFakeTimers();
+    renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+    const wait = (time: number) => act(() => vi.advanceTimersByTime(time));
+
+    fireEvent.click(screen.getByRole('button', { name: t.next }));
+    wait(10_000);
+    fireEvent.click(screen.getByRole('button', { name: '4' }));
+    wait(2900);
+    expect(screen.getByText('Acertaste')).toBeInTheDocument();
+    wait(200);
+    expect(screen.getByRole('heading', { name: t.card.title })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: t.back }));
+    wait(10_000);
+    expect(screen.getByText('Acertaste')).toBeInTheDocument();
+    vi.useRealTimers();
+  });
+
+  it('remembers the answers when the story is opened again, only for the same question', async () => {
+    const user = setupUser();
+    const { unmount } = renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: t.next }));
+    await user.click(screen.getByRole('button', { name: '9' }));
+    unmount();
+
+    const again = renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: t.next }));
+    expect(screen.getByText('Era el 4')).toBeInTheDocument();
+    again.unmount();
+
+    const [intro, question] = story.scenes;
+    const other = { ...story, scenes: [intro, { ...question, title: '¿Y en 2020?' }] };
+    renderWithIntl(<StoryPlayer story={other} onClose={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: t.next }));
+    expect(screen.queryByText('Era el 4')).not.toBeInTheDocument();
+  });
+
+  it('answers the versus from any of its halves', async () => {
+    const user = setupUser();
+    const versus: StoryResponse['scenes'][number] = {
+      id: 'versus',
+      title: '¿Cuál se repite más?',
+      text: null,
+      content: {
+        type: storyContentTypes.question,
+        answer: 'lasa',
+        feedback: { correct: 'Acertaste', almost: null, wrong: 'Es Lasa' },
+        input: {
+          type: questionInputTypes.versus,
+          options: [
+            { value: 'lasa', label: 'Lasa' },
+            { value: 'garcia', label: 'Garcia' },
+          ],
+        },
+      },
+    };
+    renderWithIntl(<StoryPlayer story={{ ...story, scenes: [versus] }} onClose={vi.fn()} />);
+
+    await user.click(screen.getByRole('button', { name: 'Garcia' }));
+    expect(screen.getByText('Es Lasa')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t.next })).toBeInTheDocument();
+  });
+
+  describe('cards', () => {
+    const [, surnames] = story.cards;
+    const renderCards = () =>
+      renderWithIntl(<StoryPlayer story={{ ...story, scenes: [] }} onClose={vi.fn()} />);
+
+    beforeEach(() => {
+      vi.spyOn(HTMLCanvasElement.prototype, 'toBlob').mockImplementation((callback) =>
+        callback(new Blob(['card'], { type: 'image/png' }))
+      );
+    });
+
+    it('draws all of them and downloads only the chosen one', async () => {
+      const user = setupUser();
+      const downloads: string[] = [];
+      vi.stubGlobal(
+        'URL',
+        class extends URL {
+          static createObjectURL = () => 'blob:card';
+          static revokeObjectURL = () => {};
+        }
+      );
+      vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(function (
+        this: HTMLAnchorElement
+      ) {
+        downloads.push(this.download);
+      });
+      renderCards();
+      await vi.waitFor(() => expect(drawCard).toHaveBeenCalledTimes(2));
+
+      await user.click(screen.getByRole('button', { name: new RegExp(surnames.headline) }));
+      expect(screen.getByRole('button', { pressed: true })).toHaveAccessibleName(
+        new RegExp(surnames.headline)
+      );
+      await user.click(screen.getByRole('button', { name: t.card.download }));
+      await vi.waitFor(() => expect(downloads).toEqual(['tamborradata-surnames.png']));
+    });
+
+    it('shares the chosen one, and closing the menu is not a failure', async () => {
+      const user = setupUser();
+      const share = vi.fn().mockRejectedValue(new DOMException('closed', 'AbortError'));
+      Object.assign(navigator, { canShare: () => true, share });
+      renderCards();
+
+      await user.click(screen.getByRole('button', { name: t.card.share }));
+      await vi.waitFor(() => expect(share).toHaveBeenCalledOnce());
+      expect(share.mock.lastCall![0].files[0].name).toBe('tamborradata-name.png');
+      expect(screen.queryByText(t.card.notices.shareFailed)).not.toBeInTheDocument();
+    });
+
+    it('says it when the browser cannot share', async () => {
+      const user = setupUser();
+      Object.assign(navigator, { canShare: undefined });
+      vi.stubGlobal('ClipboardItem', undefined);
+      renderCards();
+
+      await user.click(screen.getByRole('button', { name: t.card.share }));
+      expect(await screen.findByText(t.card.notices.shareFailed)).toBeInTheDocument();
+    });
+  });
+
+  it('starts from zero, without the answers', async () => {
+    const user = setupUser();
+    renderWithIntl(<StoryPlayer story={story} onClose={vi.fn()} />);
+    await user.click(screen.getByRole('button', { name: t.next }));
+    await user.click(screen.getByRole('button', { name: '9' }));
+    await user.click(screen.getByRole('button', { name: t.next }));
+
+    await user.click(screen.getByRole('button', { name: t.restart }));
+    await user.click(screen.getByRole('button', { name: t.next }));
+    expect(screen.queryByText('Era el 4')).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: t.skip })).toBeInTheDocument();
+  });
+
+  it('closes from its button', async () => {
+    const onClose = vi.fn();
+    const user = setupUser();
+    const { container } = renderWithIntl(<StoryPlayer story={story} onClose={onClose} />);
+
+    await user.click(within(container).getByRole('button', { name: t.close }));
+    expect(onClose).toHaveBeenCalledOnce();
+  });
+});

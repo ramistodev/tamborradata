@@ -3,6 +3,13 @@
 /* ─── Animations ─────────────────────────────────────────────────────────── */
 @theme {
   --animate-drop-in: drop-in 0.16s ease-out;
+  --animate-hint: hint 1.4s ease-in-out infinite;
+
+  @keyframes hint {
+    50% {
+      scale: 1.08;
+    }
+  }
 
   @keyframes drop-in {
     from {
@@ -55,6 +62,23 @@
   --font-title: var(--ff-title);
   --font-sans: var(--ff-sans);
   --font-mono: var(--ff-mono);
+  /* Only inside Tamborradata Story: its container defines the variable of next/font */
+  --font-anybody: var(--font-anybody-face), 'Arial Black', sans-serif;
+}
+
+/* Titles, big numbers, names and years of Tamborradata Story. GSAP animates both axes, so they are
+   always written together and in the same order. */
+@utility story-display {
+  /* Important because the global rule of the headings is out of the layers and would win */
+  @apply font-anybody!;
+  font-weight: 850;
+  font-variation-settings:
+    'wdth' 100,
+    'wght' 850;
+  /* The `text-*` sizes read it, so they do not bring their own line height */
+  --tw-leading: 0.92;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
 }
 
 :root {

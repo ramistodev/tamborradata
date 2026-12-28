@@ -36,6 +36,8 @@ export default {
     submit: 'Bilatu',
   },
   results: {
+    grouping:
+      'Urteak izen-abizen eta ikastetxe beraren arabera taldekatzen ditugu. Ezin dugu ziurtatu beti pertsona bera denik.',
     title: 'Bilaketaren emaitzak',
     loading: 'Bilatzen…',
     announce:
@@ -55,6 +57,66 @@ export default {
       viewSource: 'Ikusi iturria',
       viewSourceAriaLabel: 'Ikusi iturria ({year}, {host}), fitxa berri batean irekitzen da',
       noSource: 'Iturririk gabe',
+    },
+  },
+  story: {
+    banner: {
+      first: 'Ikusi zure',
+      second: 'historia',
+      text: 'Danborradan egindako bidea, datuekin kontatuta.',
+    },
+    label: 'Zure historia Haur Danborradan',
+    loading: 'Zure historia prestatzen…',
+    notReady:
+      'Zure historia ez dago prest oraindik. Itzuli zure edizioko datuak argitaratzen ditugunean.',
+    error: 'Ezin izan da historia prestatu. Saiatu berriro.',
+    rateLimited: 'Eskaera asko egin dituzu denbora gutxian. Itxaron pixka bat eta saiatu berriro.',
+    retry: 'Saiatu berriro',
+    close: 'Itxi',
+    progress: 'Historiaren aurrerapena',
+    next: 'Jarraitu',
+    back: 'Aurreko eszena',
+    skip: 'Saltatu',
+    restart: 'Hasi berriro',
+    check: 'Egiaztatu',
+    yourAnswer: 'Zure erantzuna',
+    hints: {
+      tap: 'Sakatu hemen',
+      slide: 'Irristatu',
+      draw: 'Marraztu hemen',
+      choose: 'Aukeratu bat',
+    },
+    hit: 'Jo danborra',
+    hits: '{count, plural, one {Kolpe #} other {# kolpe}}',
+    undo: 'Kendu bat',
+    yourLine: 'Zure marrazkia',
+    realLine: 'Benetako bilakaera',
+    noData: 'Daturik ez',
+    partial: 'Datu osatugabeak',
+    mine: 'Parte hartu zenuen',
+    opening: {
+      total: 'parte-hartze Haur Danborradan, {from} eta {to} artean. Puntu bakoitza bat da.',
+      mine: '{count, plural, =1 {Bat zurea da.} =2 {Bi zureak dira.} =3 {Hiru zureak dira.} other {# zureak dira.}}',
+      tap: 'Ukitu',
+      waiting: 'Une bat…',
+    },
+    card: {
+      title: 'Aukeratu zure txartela',
+      text: 'Bakoitzak gauza desberdin bat erakusten du. Aukeratu bat, eta deskargatu edo partekatu.',
+      download: 'Deskargatu',
+      share: 'Partekatu',
+      notices: {
+        copied: 'Irudia kopiatu da. Nahi duzun lekuan itsats dezakezu.',
+        shareFailed: 'Nabigatzaile honek ezin du txartela partekatu. Saiatu deskargatzen.',
+        downloadFailed: 'Ezin izan da deskargatu. Saiatu berriro.',
+      },
+      name: 'Zure izena bakarrik',
+      evolution: 'Zure izenaren bilakaera',
+      schools: 'Zure izena ikastetxeetan',
+      surnames: 'Zure abizenak',
+      edition: 'Zure izena eta zure urte bat',
+      school: 'Zure izena eta ikastetxea',
+      complete: 'Dena, zure urteekin',
     },
   },
   status: {
@@ -138,7 +200,8 @@ export default {
           'Parte-hartzaileen artean izen eta abizen asko errepikatzen direlako, eta ikastetxeari esker pertsonak bereiz daitezkeelako. Bilaketa aukeratzen duzun ikastetxearen barruan soilik egiten da; horrela, emaitzak zehatzagoak dira eta interesatzen zaizun ikastetxeko pertsonak soilik agertzen dira.',
       },
       matchTypes: {
-        question: 'Zer esan nahi dute “bat-etortze zehatza” eta “bat-etortze bateragarria” esapideek?',
+        question:
+          'Zer esan nahi dute “bat-etortze zehatza” eta “bat-etortze bateragarria” esapideek?',
         answer:
           '“Zehatza” esan nahi du idatzi duzun izena erregistratutakoarekin hitzez hitz bat datorrela. “Bateragarria” esan nahi du idatzi duzuna datu gehiago edo gutxiago dituen erregistro batekin bat datorrela: adibidez, idatzi ez duzun bigarren izen batekin edo abizen bakarrarekin. Ezin dugu ziurtatu emaitza bateragarri bat pertsona bera denik, beraz, komeni da urtea eta iturria egiaztatzea.',
       },
