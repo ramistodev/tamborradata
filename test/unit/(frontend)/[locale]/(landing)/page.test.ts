@@ -6,7 +6,9 @@ import { LOCALES, messagesByLocale } from '@/test/helpers/messages';
 import { setServerLocale } from '@/test/helpers/nextIntlServerMock';
 import { makeOverviewResponse } from '@/test/fixtures/overview';
 
-vi.mock('next-intl/server', async () => (await import('@/test/helpers/nextIntlServerMock')).nextIntlServerModule());
+vi.mock('next-intl/server', async () =>
+  (await import('@/test/helpers/nextIntlServerMock')).nextIntlServerModule()
+);
 vi.mock('@/app/(frontend)/[locale]/services/getOverview', () => ({ getOverview: vi.fn() }));
 vi.mock('@/app/(frontend)/[locale]/(landing)/Landing', () => ({ Landing: () => null }));
 vi.mock('@/app/(frontend)/[locale]/config/structured-data/LandingStructuredData', () => ({
@@ -39,10 +41,10 @@ describe('landing page generateMetadata', () => {
 
       expect(metadata.title).toBe('Tamborradata');
       expect(metadata.description).toBe(
-        'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de 2000 a 2025, y un buscador de participantes.'
+        'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de 2000 a 2025, buscador de participantes y Tamborradata Story.'
       );
       expect(metadata.keywords).toBe(
-        'Tamborradata, Tamborrada Infantil, estadísticas Tamborrada, datos Tamborrada'
+        'Tamborradata, Tamborrada Infantil, estadísticas Tamborrada, datos Tamborrada, Tamborradata Story'
       );
     });
 
@@ -96,7 +98,7 @@ describe('landing page generateMetadata', () => {
       const metadata = await generateMetadata();
 
       expect(metadata.description).toBe(
-        'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de cada edición, y un buscador de participantes.'
+        'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de cada edición, buscador de participantes y Tamborradata Story.'
       );
     });
   });

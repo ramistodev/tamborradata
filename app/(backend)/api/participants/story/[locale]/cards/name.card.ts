@@ -1,16 +1,19 @@
 import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber } from '../lib/format';
-import { hasMeaningfulRank } from '../lib/rules';
-import { getCardEditions, getEditionsNote, getMyYear, joinNotes } from './cardEditions';
+import { findSchool } from '../lib/buildSchoolPresence';
+import { getCardEditions, getMyYear } from './cardEditions';
+import { getPositionFacts } from './cardFacts';
 
 /** Every time the name was heard, with the ones of the person among them. */
 export const nameCard: CardBuilder = (context) => {
-  const { person, nameTotal, nameSchools, locale, t } = context;
+  const { person, editions, nameTotal, nameSchools, distinctNames, locale, t } = context;
   const { name, years } = person;
-  const { count, rank } = nameTotal;
+  const { count } = nameTotal;
   const { items, hasBefore, hasAfter } = getCardEditions(context);
   const schools = nameSchools.filter((school) => school.count > 0).length;
+
+  const mine = findSchool(nameSchools, person.schoolId);
 
   return {
     id: cardIds.name,
@@ -19,13 +22,18 @@ export const nameCard: CardBuilder = (context) => {
       count > years.length
         ? t('card.soundedMine', { count, mine: years.length, name })
         : t('card.onlyMine', { count, name }),
-    note: joinNotes(t('card.drumNote', { name }), getEditionsNote(context, items)),
     sticker: null,
     facts: [
-      ...(hasMeaningfulRank(count)
-        ? [{ label: t('card.position'), value: formatNumber(rank, locale) }]
-        : []),
+      ...getPositionFacts(context, { label: name, ...nameTotal }),
       { label: t('card.schoolsReached'), value: `${schools}/${nameSchools.length}` },
+      {
+        label: t('card.editionsWith', { name }),
+        value: `${editions.filter((edition) => edition.count > 0).length}/${editions.length}`,
+      },
+      ...(mine && mine.count > 0
+        ? [{ label: t('card.inMySchool', { name }), value: formatNumber(mine.count, locale) }]
+        : []),
+      { label: t('card.distinctNames'), value: formatNumber(distinctNames, locale) },
     ],
     art: {
       type: cardArtTypes.drum,

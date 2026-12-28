@@ -5,10 +5,11 @@ export default {
   metadata: {
     title: 'Tamborradata',
     description:
-      'Donostiako Haur Danborradaren artxibo historiko eta estatistikoa: parte-hartzeak, izenak eta ikastetxeak {startYear}tik {endYear}ra, eta parte-hartzaileen bilatzailea.',
+      'Donostiako Haur Danborradaren artxibo historiko eta estatistikoa: izenak eta ikastetxeak {startYear}tik {endYear}ra, parte-hartzaileen bilatzailea eta Tamborradata Story.',
     descriptionFallback:
-      'Donostiako Haur Danborradaren artxibo historiko eta estatistikoa: edizio guztietako parte-hartzeak, izenak eta ikastetxeak, eta parte-hartzaileen bilatzailea.',
-    keywords: 'Tamborradata, Haur Danborrada, Danborrada estatistikak, Danborrada datuak',
+      'Donostiako Haur Danborradaren artxibo historiko eta estatistikoa: edizio guztietako izenak eta ikastetxeak, parte-hartzaileen bilatzailea eta Tamborradata Story.',
+    keywords:
+      'Tamborradata, Haur Danborrada, Danborrada estatistikak, Danborrada datuak, Tamborradata Story',
   },
   structuredData: {
     datasetName: 'Tamborradata: Haur Danborradaren datuak',
@@ -115,6 +116,10 @@ export default {
         title: 'Kontsultatu bere urteak eta iturriak',
         description: 'Edizio bakoitzak agertzen den albistera edo zerrendara eramaten zaitu.',
       },
+      story: {
+        title: 'Ireki haren Story',
+        description: 'Spotify Wrapped-en estiloko laburpena, partekatzeko irudi batekin.',
+      },
     },
     cta: 'Joan bilatzailera',
     example: {
@@ -151,7 +156,9 @@ export default {
     paragraph2:
       'Norbait aurkitzeko, urte bat berriro ezagutzeko edo, besterik gabe, kuriosatzeko balio badizu, ekarpen txiki batek asko laguntzen dit hobetzen jarraitzen. Eta ezin baduzu, partekatzea bera ere laguntza handia da.',
     cardLabel: 'Gonbida nazazu kafe batera',
-    cardText: 'Ekarpen bakoitza, txikia izanda ere, Tamborradata mantentzeko eta hobetzeko erabiltzen da.',  },
+    cardText:
+      'Ekarpen bakoitza, txikia izanda ere, Tamborradata mantentzeko eta hobetzeko erabiltzen da.',
+  },
   contact: {
     title: 'Hitz egingo dugu?',
     description:
@@ -165,7 +172,7 @@ export default {
       what: {
         question: 'Zer da Tamborradata?',
         answer:
-          'Tamborradata plataforma independentea eta kode irekikoa da, Donostiako Haur Danborradaren artxibo historiko eta estatistikoa. Edizio bakoitzeko parte-hartzaileen zerrendak biltzen ditu{hasStart, select, yes { {startYear}tik aurrera} other {}} eta estatistika, sailkapen eta parte-hartzaileen bilatzaile bihurtzen ditu.',
+          'Tamborradata plataforma independentea eta kode irekikoa da, Donostiako Haur Danborradaren artxibo historiko eta estatistikoa. Edizio bakoitzeko parte-hartzaileen zerrendak biltzen ditu{hasStart, select, yes { {startYear}tik aurrera} other {}} eta estatistika, sailkapen eta parte-hartzaileen bilatzaile bihurtzen ditu. Tamborradata Story ere eskaintzen du, pertsona bakoitzaren parte-hartzearen laburpen interaktiboa, Spotify Wrapped-en estilokoa.',
       },
       howMany: {
         question: 'Zenbat haurrek parte hartzen dute Donostiako Haur Danborradan?',
@@ -205,12 +212,12 @@ export default {
       find: {
         question: 'Nola jakin dezaket nire seme-alabak zein urtetan atera zen Danborradan?',
         answer:
-          'Parte-hartzaileen bilatzailean, idatzi izena eta bi abizenak (izen konposatua badu, nahikoa da bat) eta aukeratu ikastetxea. Zein edizioetan agertzen den erakutsiko dizu, urte bakoitzaren jatorrizko iturrirako estekarekin.',
+          'Parte-hartzaileen bilatzailean, idatzi izena eta bi abizenak (izen konposatua badu, nahikoa da bat) eta aukeratu ikastetxea. Zein edizioetan agertzen den erakutsiko dizu, urte bakoitzaren jatorrizko iturrirako estekarekin. Ez da izena eman behar.',
       },
-      register: {
-        question: 'Izena eman edo daturik eman behar da bilatzailea erabiltzeko?',
+      story: {
+        question: 'Ba al dago Haur Danborradaren Spotify Wrapped bat?',
         answer:
-          'Ez. Bilatzaileak izena eman gabe eta datu pribaturik eskatu gabe funtzionatzen du: izen bat idatzi eta ikastetxea aukeratu besterik ez duzu egin behar.',
+          'Bai, Tamborradata Story du izena. Pertsona batek Donostiako Haur Danborradan egindako bidea kontatzen duen doako laburpen interaktiboa da, atera zen urteekin, ikastetxearekin eta izena eta abizenak zenbat errepikatzen diren azalduta. Ikusteko, bilatu pertsona parte-hartzaileen bilatzailean eta sakatu “Ikusi zure historia”. Amaieran irudi bat gorde edo parteka dezakezu. Ez du Spotifyrekin zerikusirik.',
       },
       years: {
         question: 'Zein urtetako datuak daude Haur Danborradaz?',

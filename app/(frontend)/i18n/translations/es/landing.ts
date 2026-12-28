@@ -3,10 +3,11 @@ const landing = {
   metadata: {
     title: 'Tamborradata',
     description:
-      'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de {startYear} a {endYear}, y un buscador de participantes.',
+      'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de {startYear} a {endYear}, buscador de participantes y Tamborradata Story.',
     descriptionFallback:
-      'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de cada edición, y un buscador de participantes.',
-    keywords: 'Tamborradata, Tamborrada Infantil, estadísticas Tamborrada, datos Tamborrada',
+      'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de cada edición, buscador de participantes y Tamborradata Story.',
+    keywords:
+      'Tamborradata, Tamborrada Infantil, estadísticas Tamborrada, datos Tamborrada, Tamborradata Story',
   },
   structuredData: {
     datasetName: 'Tamborradata: datos de la Tamborrada Infantil',
@@ -115,6 +116,10 @@ const landing = {
         title: 'Consulta sus años y fuentes',
         description: 'Cada edición enlaza a la noticia o lista donde figura.',
       },
+      story: {
+        title: 'Abre su Story',
+        description: 'Un resumen al estilo de Spotify Wrapped, con una tarjeta para compartir.',
+      },
     },
     cta: 'Ir al buscador',
     example: {
@@ -151,7 +156,8 @@ const landing = {
     paragraph2:
       'Si te ha servido para encontrar a alguien, redescubrir un año o simplemente curiosear, una pequeña aportación me ayuda muchísimo a seguir mejorándolo. Y si no puedes, compartirlo ya es una gran ayuda.',
     cardLabel: 'Invítame a un café',
-    cardText: 'Cada aportación, por pequeña que sea, se destina a mantener y mejorar Tamborradata.',  },
+    cardText: 'Cada aportación, por pequeña que sea, se destina a mantener y mejorar Tamborradata.',
+  },
   contact: {
     title: '¿Hablamos?',
     description:
@@ -165,7 +171,7 @@ const landing = {
       what: {
         question: '¿Qué es Tamborradata?',
         answer:
-          'Tamborradata es una plataforma independiente y de código abierto que funciona como archivo histórico y estadístico de la Tamborrada Infantil de Donostia. Reúne las listas de participantes de cada edición{hasStart, select, yes { desde {startYear}} other {}} y las convierte en estadísticas, rankings y un buscador de participantes.',
+          'Tamborradata es una plataforma independiente y de código abierto que funciona como archivo histórico y estadístico de la Tamborrada Infantil de Donostia. Reúne las listas de participantes de cada edición{hasStart, select, yes { desde {startYear}} other {}} y las convierte en estadísticas, rankings y un buscador de participantes. También ofrece Tamborradata Story, un resumen interactivo de la participación de cada persona al estilo de Spotify Wrapped.',
       },
       howMany: {
         question: '¿Cuántos niños y niñas participan en la Tamborrada Infantil de Donostia?',
@@ -206,12 +212,12 @@ const landing = {
       find: {
         question: '¿Cómo puedo saber en qué años salió mi hijo o hija en la Tamborrada?',
         answer:
-          'En el buscador de participantes, escribe el nombre y los dos apellidos (si tiene nombre compuesto, vale con uno solo) y elige el colegio. Te mostrará en qué ediciones aparece, con el enlace a la fuente original de cada año.',
+          'En el buscador de participantes, escribe el nombre y los dos apellidos (si tiene nombre compuesto, vale con uno solo) y elige el colegio. Te mostrará en qué ediciones aparece, con el enlace a la fuente original de cada año. No hace falta registrarse.',
       },
-      register: {
-        question: '¿Hace falta registrarse o dar datos para usar el buscador?',
+      story: {
+        question: '¿Hay un Spotify Wrapped de la Tamborrada Infantil?',
         answer:
-          'No. El buscador funciona sin registro y sin pedir datos privados: solo escribes un nombre y eliges el colegio.',
+          'Sí, se llama Tamborradata Story. Es un resumen interactivo y gratuito que cuenta el paso de una persona por la Tamborrada Infantil de Donostia, con los años en los que salió, su colegio y cuánto se repiten su nombre y sus apellidos. Para verlo, busca a la persona en el buscador de participantes y pulsa “Ver tu historia”. Al final puedes guardar o compartir una tarjeta. No tiene relación con Spotify.',
       },
       years: {
         question: '¿De qué años hay datos de la Tamborrada Infantil?',

@@ -138,17 +138,12 @@ const es = {
     timesAndRank: '{count, number, grouped} veces, puesto {rank}',
     crowd:
       '{count, plural, one {Nadie más se llamaba {name} en {school}} other {En {school} éramos {count, number, grouped} {name}}}',
-    crowdNote:
-      'Cada punto es una de las {total, number, grouped} personas que salimos con el colegio en una misma edición.',
     bestEdition: 'El año más {name}',
     schoolsReached: 'Colegios en los que ha salido',
-    peakNote: 'Cuanto más alta la línea, más común era llamarse {name}.',
     total: '{name} en total',
     best: 'Su mejor año fue {year}, con {count}',
     most: 'Como mucho, {count} en una edición',
-    participants: 'Participantes',
     editionsWith: 'Ediciones con algún {name}',
-    positions: 'Nuestros puestos entre los que más se repiten.',
     editions: '{count} ediciones',
     myYears: 'Salí en {years}',
     myEditions: 'Salí en {count} ediciones entre {first} y {last}',
@@ -156,19 +151,24 @@ const es = {
     positionIn: 'Puesto en {year}',
     mySchool: 'Mi colegio es el número {position} en {name}',
     mySchoolFirst: 'Ningún colegio ha tenido más {name} que el mío',
-    schoolsNote: 'En cada tambor, cuántas veces ha salido {name} con ese colegio.',
     inMySchool: '{name} en mi colegio',
     mySchoolEdition:
       '{count, plural, one {En {year} salimos {total, number, grouped} con {school}, y nadie más se llamaba {name}} other {En {year} salimos {total, number, grouped} con {school}, y {count, number, grouped} éramos {name}}}',
-    editionNote: 'Cada punto es un participante. En blanco, mi colegio. En amarillo, sus {name}.',
     iAm: 'Soy {name} {surname}',
     iAmBoth: 'Soy {name}, {first} y {second}',
-    barsNote: 'Cada barra es una edición. En amarillo, mis años.',
     soundedMine:
       '{count, number, grouped} veces ha sonado {name}, y {mine, plural, one {una es mía} other {# son mías}}',
     onlyMine:
       '{count, plural, one {{name} ha sonado una vez, y es la mía} other {{name} ha sonado # veces, y todas son mías}}',
-    drumNote: 'Cada baqueta es una edición. Las amarillas son las mías.',
+    participants: 'Participantes en {year}',
+    positionOf: 'Puesto de {name}',
+    positionInMySchool: 'Puesto de {name} en mi colegio',
+    editionsInMySchool: 'Años con {name} en mi colegio',
+    inMyEdition: '{count, number, grouped} en {year}',
+    inMyEditions: '{count, number, grouped} veces en mis {editions} ediciones',
+    fromMySchool: 'Eran de mi colegio',
+    mySchoolIn: 'Con mi colegio en {year}',
+    distinctNames: 'Nombres distintos en total',
   },
 };
 

@@ -17,8 +17,8 @@ function tools(locale: TestLocale) {
 
 const order = [
   'scope',
+  'story',
   'requirements',
-  'whySchool',
   'matchTypes',
   'multipleResults',
   'years',

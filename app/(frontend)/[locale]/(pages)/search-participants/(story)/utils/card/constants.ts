@@ -5,6 +5,8 @@ export const MARGIN = 72;
 export const CONTENT_WIDTH = CARD_WIDTH - 2 * MARGIN;
 export const CENTER_X = CARD_WIDTH / 2;
 export const FOOTER_Y = 1842;
+/** Between the title and the figures under it. */
+export const TITLE_GAP = 22;
 
 export const TURN = Math.PI * 2;
 

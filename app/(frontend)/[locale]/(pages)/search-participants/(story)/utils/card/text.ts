@@ -69,17 +69,19 @@ interface TextBlock {
   /** Top of the block. */
   y: number;
   width: number;
+  /** Where it has to end at most. */
+  bottom: number;
   size: number;
   maxLines: number;
   family: string;
   ratio: number;
 }
 
-/** A title in as many lines as allowed, smaller when they are not enough. Returns where it ends. */
+/** A title in as many lines as allowed, smaller when they are not enough. */
 export function drawTitle(
   context: Context,
-  { text, x, y, width, size, maxLines, family, ratio }: TextBlock
-): number {
+  { text, x, y, width, bottom, size, maxLines, family, ratio }: TextBlock
+) {
   let fitted = size;
   let lines: string[];
 
@@ -89,7 +91,9 @@ export function drawTitle(
     fitted -= 4;
   } while (
     fitted > 40 &&
-    (lines.length > maxLines || lines.some((line) => context.measureText(line).width > width))
+    (lines.length > maxLines ||
+      y + lines.length * (fitted + 4) * LINE_HEIGHT > bottom ||
+      lines.some((line) => context.measureText(line).width > width))
   );
   fitted += 4;
 
@@ -103,25 +107,4 @@ export function drawTitle(
       ratio * (1 + lines.length * 0.3) - index * 0.3
     )
   );
-
-  return y + lines.length * fitted * LINE_HEIGHT;
-}
-
-/** Running text. Returns where it ends. */
-export function drawNote(
-  context: Context,
-  text: string,
-  { x, y, width, family, ratio }: Omit<TextBlock, 'text' | 'size' | 'maxLines'>
-): number {
-  const size = 38;
-  const lineHeight = 50;
-  setTextFont(context, size, family);
-  const lines = wrapText(context, text, width);
-
-  context.save();
-  context.globalAlpha *= ratio;
-  lines.forEach((line, index) => context.fillText(line, x, y + size + index * lineHeight));
-  context.restore();
-
-  return y + lines.length * lineHeight;
 }

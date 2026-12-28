@@ -29,7 +29,7 @@ const order = [
   'topSchool',
   'when',
   'find',
-  'register',
+  'story',
   'years',
   'notFound',
   'sources',
@@ -38,7 +38,7 @@ const order = [
   'correction',
   'openSource',
 ];
-const fixedKeys = ['when', 'find', 'register', 'notFound', 'sources', 'participation', 'openSource'];
+const fixedKeys = ['when', 'find', 'story', 'notFound', 'sources', 'participation', 'openSource'];
 
 describe('buildLandingFaqs', () => {
   const { t, format, count } = tools('es');

@@ -1,19 +1,20 @@
 import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber, toBasqueYear } from '../lib/format';
-import { hasMeaningfulRank } from '../lib/rules';
+import { getEditionFacts, getSchoolShareFacts } from './cardFacts';
 import { buildFullSignature } from './signature';
 
 /** One of the person's editions: the school among everyone, and who shared the name in it. */
 export const editionCard: CardBuilder = (context) => {
-  const { person, focus, schoolEditions, locale, t } = context;
+  const { person, focus, editions, surnames, schoolEditions, locale, t } = context;
   const { name, school } = person;
-  const { year, count, participants, rank } = focus;
+  const { year, count, participants } = focus;
   const mine = schoolEditions.find((edition) => edition.year === year);
   // The statistics were published without the person
   if (!mine || count === 0) return null;
 
   const yearLabel = String(year);
+  const index = editions.findIndex((edition) => edition.year === year);
 
   return {
     id: cardIds.edition,
@@ -26,22 +27,17 @@ export const editionCard: CardBuilder = (context) => {
       year: yearLabel,
       yearOf: toBasqueYear(year),
     }),
-    note: t('card.editionNote', { name }),
     sticker: null,
     facts: [
-      { label: t('card.participants'), value: formatNumber(participants, locale) },
-      {
-        label: t('card.nameIn', { name, year: yearLabel }),
-        value: formatNumber(count, locale),
-      },
-      ...(rank !== null && hasMeaningfulRank(count)
-        ? [
-            {
-              label: t('card.positionIn', { year: yearLabel }),
-              value: formatNumber(rank, locale),
-            },
-          ]
-        : []),
+      ...getEditionFacts(context, focus),
+      ...surnames
+        .map(({ label, editionCounts }) => ({ label, count: editionCounts[index] }))
+        .filter((surname) => surname.count > 0)
+        .map((surname) => ({
+          label: t('card.nameIn', { name: surname.label, year: yearLabel }),
+          value: formatNumber(surname.count, locale),
+        })),
+      ...getSchoolShareFacts(context, focus, mine),
     ],
     art: {
       type: cardArtTypes.year,

@@ -324,6 +324,15 @@ describe('storyService', () => {
       2018, 2019,
     ]);
 
+    expect(evolution.facts).toEqual([
+      { label: 'Julen en 2018', value: '52' },
+      { label: 'Puesto en 2018', value: '18' },
+      { label: 'El año más Julen', value: '2013' },
+      { label: 'Julen en 2019', value: '39' },
+      { label: 'Puesto en 2019', value: expect.any(String) },
+      { label: 'Julen en total', value: '763' },
+    ]);
+
     if (schools.art.type !== cardArtTypes.drums) throw new Error('Not the schools');
     expect(schools.headline).toMatch(/^Mi colegio es el número \d en Julen$/);
     expect(schools.art.rows.filter(({ isMine }) => isMine)).toMatchObject([
@@ -338,7 +347,7 @@ describe('storyService', () => {
     if (surnames.art.type !== cardArtTypes.duel) throw new Error('Not a duel');
     expect(surnames.headline).toBe('Soy Julen, Ramos y Arruti');
     expect(surnames.art.sides).toMatchObject([
-      { label: 'Ramos', detail: '277 veces, puesto 34' },
+      { label: 'Ramos', detail: '277 veces, puesto 34', mine: '18 en 2018 y 22 en 2019' },
       { label: 'Arruti', detail: '205 veces, puesto 51' },
     ]);
     expect(surnames.art.sides[0].points?.filter(({ mine }) => mine)).toEqual([
@@ -347,9 +356,12 @@ describe('storyService', () => {
     ]);
 
     expect(complete.facts).toEqual([
-      { label: 'Julen', value: '18' },
-      { label: 'Ramos', value: '34' },
-      { label: 'Arruti', value: '51' },
+      { label: 'Puesto de Julen', value: '18' },
+      { label: 'Puesto de Ramos', value: '34' },
+      { label: 'Puesto de Arruti', value: '51' },
+      { label: 'Julen en total', value: '763' },
+      { label: 'Ramos en total', value: '277' },
+      { label: 'Arruti en total', value: '205' },
     ]);
     if (complete.art.type !== cardArtTypes.poster) throw new Error('Not a poster');
     expect(complete.art.points.filter(({ mine }) => mine)).toEqual([

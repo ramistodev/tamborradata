@@ -254,7 +254,6 @@ export interface StoryCard {
   /** Whose card it is. `null` when the drawing already says it. */
   signature: CardSignature | null;
   headline: string;
-  note: string | null;
   sticker: CardSticker | null;
   facts: CardFact[];
   art: CardArt;
@@ -325,6 +324,8 @@ export interface DuelSide {
   detail: string;
   /** Its best edition. `null` for a rare one. */
   best: string | null;
+  /** In the editions of the person. `null` when the best one already says it. */
+  mine: string | null;
   count: number;
   /** `null` when it is so rare that there is a drum for each time instead. */
   points: CardPoint[] | null;

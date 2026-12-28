@@ -1,25 +1,25 @@
 import type { PosterArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, MARGIN } from './constants';
-import { drawFacts } from './drawFacts';
+import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, TITLE_GAP, MARGIN } from './constants';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { getEdgeAlpha } from './edges';
 import { drawStick } from './shapes';
-import { drawNote, drawTitle, fitTitle, revealLine, setTitleFont } from './text';
-import { easeOut, phase, spring, staggered } from './timing';
+import { drawTitle, fitTitle, revealLine, setTitleFont } from './text';
+import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
 const WORDS_TOP = 96;
-const WORDS_HEIGHT = 690;
+const WORDS_HEIGHT = 640;
 /** From the top of the letters to the line they stand on, for a size of 1. */
 const WORD_ASCENT = 0.76;
 const WORD_GAP = 0.1;
 /** Wider than the card: the words are as big as they fit. */
 const BIGGEST_WORD = 520;
-const BASE_Y = 1240;
-const LONGEST = 260;
+const BASE_Y = 1150;
+const LONGEST = 210;
 
 /** The name as a poster, over all the editions, with the ones of the person in another colour. */
 export function drawPosterCard({ context, content, art, frame }: CardPainting<PosterArt>) {
-  const { headline, note, facts, fonts } = content;
+  const { headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { lines, points } = art;
 
@@ -83,24 +83,16 @@ export function drawPosterCard({ context, content, art, frame }: CardPainting<Po
   context.fillStyle = cardColors.navy;
   context.fillRect(MARGIN, BASE_Y, CONTENT_WIDTH * phase(progress, 0.2, 0.5), 8);
 
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
     y: BASE_Y + 42,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 76,
     maxLines: 2,
     family: fonts.title,
     ratio: phase(progress, 0.55, 0.9),
   });
-  if (note) {
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 8,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
 }

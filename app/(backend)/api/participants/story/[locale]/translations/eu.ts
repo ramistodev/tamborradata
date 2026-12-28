@@ -142,17 +142,12 @@ export default {
     timesAndRank: '{count, number, grouped} aldiz, {rank}. postua',
     crowd:
       '{count, plural, one {{school} ikastetxean ez zegoen beste {name} bat} other {{school} ikastetxean {count, number, grouped} {name} ginen}}',
-    crowdNote:
-      'Puntu bakoitza ikastetxearekin edizio berean atera ginen {total, number, grouped} pertsonetako bat da.',
     bestEdition: 'Urterik onena',
     schoolsReached: 'Ikastetxeak',
-    peakNote: 'Lerroa zenbat eta gorago egon, orduan eta ohikoagoa zen {name} izena.',
     total: '{name} guztira',
     best: 'Urterik onena {year} izan zen, {count} aldiz',
     most: 'Gehienez, {count} edizio batean',
-    participants: 'Parte-hartzaileak',
     editionsWith: '{name} izan duten edizioak',
-    positions: 'Gure postuak gehien errepikatzen direnen artean.',
     editions: '{count} edizio',
     myYears:
       '{count, plural, one {{years} urtean atera nintzen} other {{years} urteetan atera nintzen}}',
@@ -161,19 +156,23 @@ export default {
     positionIn: 'Postua ({year})',
     mySchool: 'Nire ikastetxea {position}. postuan dago {name} izenean',
     mySchoolFirst: 'Ez dago nireak baino {name} gehiago izan duen ikastetxerik',
-    schoolsNote: 'Danbor bakoitzean, {name} zenbat aldiz atera den ikastetxe horrekin.',
     inMySchool: '{name} nire ikastetxean',
     mySchoolEdition:
       '{count, plural, one {{yearOf} edizioan {total, number, grouped} atera ginen {school} ikastetxearekin, eta ez zegoen beste {name} bat} other {{yearOf} edizioan {total, number, grouped} atera ginen {school} ikastetxearekin, eta {count, number, grouped} {name} ginen}}',
-    editionNote:
-      'Puntu bakoitza parte-hartzaile bat da. Zuriz, nire ikastetxea. Horiz, bertako {name} guztiak.',
     iAm: '{name} {surname} naiz',
     iAmBoth: '{name} naiz, {first} eta {second}',
-    barsNote: 'Barra bakoitza edizio bat da. Horiz, nire urteak.',
     soundedMine:
       '{count, number, grouped} aldiz entzun da {name}, eta {mine, plural, one {bat nirea da} other {# nireak dira}}',
     onlyMine:
       '{count, plural, one {Behin entzun da {name}, eta nirea da} other {# aldiz entzun da {name}, eta guztiak nireak dira}}',
-    drumNote: 'Makila bakoitza edizio bat da. Horiak nireak dira.',
+    participants: 'Parte-hartzaileak, {year}',
+    positionOf: 'Postua, {name}',
+    positionInMySchool: '{name}, postua nire ikastetxean',
+    editionsInMySchool: '{name} izandako urteak nire ikastetxean',
+    inMyEdition: '{yearOf} edizioan {count, number, grouped}',
+    inMyEditions: '{count, number, grouped} aldiz nire {editions} edizioetan',
+    fromMySchool: 'Nire ikastetxekoak',
+    mySchoolIn: 'Nire ikastetxearekin, {year}',
+    distinctNames: 'Izen desberdinak guztira',
   },
 } satisfies StoryMessages;

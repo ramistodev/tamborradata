@@ -5,10 +5,11 @@ export default {
   metadata: {
     title: 'Tamborradata',
     description:
-      "Historical and statistical archive of Donostia's Children's Tamborrada: participations, names and schools from {startYear} to {endYear}, and a participant search.",
+      "Historical and statistical archive of Donostia's Children's Tamborrada: names and schools from {startYear} to {endYear}, a participant search and Tamborradata Story.",
     descriptionFallback:
-      "Historical and statistical archive of Donostia's Children's Tamborrada: participations, names and schools of every edition, and a participant search.",
-    keywords: "Tamborradata, Children's Tamborrada, Tamborrada statistics, Tamborrada data",
+      "Historical and statistical archive of Donostia's Children's Tamborrada: names and schools of every edition, a participant search and Tamborradata Story.",
+    keywords:
+      "Tamborradata, Children's Tamborrada, Tamborrada statistics, Tamborrada data, Tamborradata Story",
   },
   structuredData: {
     datasetName: "Tamborradata: Children's Tamborrada data",
@@ -117,6 +118,10 @@ export default {
         title: 'Check their years and sources',
         description: 'Each edition links to the news item or list where they appear.',
       },
+      story: {
+        title: 'Open their Story',
+        description: 'A recap in the style of Spotify Wrapped, with a card to share.',
+      },
     },
     cta: 'Go to the search',
     example: {
@@ -153,7 +158,9 @@ export default {
     paragraph2:
       "If it has helped you find someone, rediscover a year or just browse around, a small contribution helps me a lot to keep improving it. And if you can't, sharing it is already a great help.",
     cardLabel: 'Invite me for a coffee',
-    cardText: 'Every contribution, however small, goes towards maintaining and improving Tamborradata.',  },
+    cardText:
+      'Every contribution, however small, goes towards maintaining and improving Tamborradata.',
+  },
   contact: {
     title: 'Shall we talk?',
     description:
@@ -167,7 +174,7 @@ export default {
       what: {
         question: 'What is Tamborradata?',
         answer:
-          "Tamborradata is an independent, open source platform that works as the historical and statistical archive of Donostia's Children's Tamborrada. It gathers the participant lists of every edition{hasStart, select, yes { since {startYear}} other {}} and turns them into statistics, rankings and a participant search.",
+          "Tamborradata is an independent, open source platform that works as the historical and statistical archive of Donostia's Children's Tamborrada. It gathers the participant lists of every edition{hasStart, select, yes { since {startYear}} other {}} and turns them into statistics, rankings and a participant search. It also offers Tamborradata Story, an interactive recap of each person's participation in the style of Spotify Wrapped.",
       },
       howMany: {
         question: "How many children take part in Donostia's Children's Tamborrada?",
@@ -207,12 +214,12 @@ export default {
         question:
           'How can I find out in which years my son or daughter took part in the Tamborrada?',
         answer:
-          'In the participant search, type the first name and the two surnames (if the name is compound, one is enough) and choose the school. It shows the editions they appear in, with a link to the original source of each year.',
+          'In the participant search, type the first name and the two surnames (if the name is compound, one is enough) and choose the school. It shows the editions they appear in, with a link to the original source of each year. You do not need to sign up.',
       },
-      register: {
-        question: 'Do I need to sign up or give any data to use the search?',
+      story: {
+        question: "Is there a Spotify Wrapped for the Children's Tamborrada?",
         answer:
-          'No. The search works without signing up and without asking for private data: you only type a name and choose the school.',
+          "Yes, it is called Tamborradata Story. It is a free interactive recap of a person's time in Donostia's Children's Tamborrada, with the years they took part, their school and how often their first name and surnames are repeated. To see it, look for the person in the participant search and press “See your story”. At the end you can save or share a card. It is not related to Spotify.",
       },
       years: {
         question: "Which years does the Children's Tamborrada data cover?",

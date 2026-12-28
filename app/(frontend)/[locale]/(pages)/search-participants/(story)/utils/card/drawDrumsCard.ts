@@ -1,10 +1,10 @@
 import type { DrumsArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, MARGIN } from './constants';
-import { drawFacts } from './drawFacts';
+import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, TITLE_GAP, MARGIN } from './constants';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { fillCircle } from './shapes';
-import { drawNote, drawTitle, fitTitle, revealLine } from './text';
-import { easeOut, phase, spring, staggered } from './timing';
+import { drawTitle, fitTitle, revealLine } from './text';
+import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
 const TOP = 262;
@@ -17,7 +17,7 @@ const TEXT_X = MARGIN + 2 * BIGGEST + 36;
 
 /** The person's school among the rest, each one with a drum as big as its figure. */
 export function drawDrumsCard({ context, content, art, frame }: CardPainting<DrumsArt>) {
-  const { signature, headline, note, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { rows, hasAfter } = art;
   const max = Math.max(1, ...rows.map(({ value }) => value));
@@ -60,25 +60,16 @@ export function drawDrumsCard({ context, content, art, frame }: CardPainting<Dru
   drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
 
   context.fillStyle = cardColors.blue;
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
     y: 1090,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 112,
     maxLines: 3,
     family: fonts.title,
     ratio: phase(progress, 0.45, 0.85),
   });
-  context.fillStyle = cardColors.navy;
-  if (note) {
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 20,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
 }

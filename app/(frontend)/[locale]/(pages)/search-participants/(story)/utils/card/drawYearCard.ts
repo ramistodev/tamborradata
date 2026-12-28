@@ -1,10 +1,18 @@
 import type { YearArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, MARGIN, TURN } from './constants';
-import { drawFacts } from './drawFacts';
+import {
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  cardColors,
+  CONTENT_WIDTH,
+  TITLE_GAP,
+  MARGIN,
+  TURN,
+} from './constants';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { getYearDots } from './getYearDots';
-import { drawNote, drawTitle } from './text';
-import { easeOut, phase, spring } from './timing';
+import { drawTitle } from './text';
+import { phase, spring } from './timing';
 import type { CardPainting } from './types';
 
 const TOP = 262;
@@ -21,7 +29,7 @@ const spread = (count: number, places: number[]): number[] =>
 
 /** The year of an edition written with everyone in it, with the person's school among them. */
 export function drawYearCard({ context, content, art, frame }: CardPainting<YearArt>) {
-  const { signature, headline, note, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { positions, step } = getYearDots(art, fonts.title);
   const school = spread(art.school, [...positions.keys()]);
@@ -62,24 +70,16 @@ export function drawYearCard({ context, content, art, frame }: CardPainting<Year
   drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
 
   context.fillStyle = cardColors.navy;
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
     y: 1040,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 96,
     maxLines: 4,
     family: fonts.title,
     ratio: phase(progress, 0.45, 0.85),
   });
-  if (note) {
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 20,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
 }

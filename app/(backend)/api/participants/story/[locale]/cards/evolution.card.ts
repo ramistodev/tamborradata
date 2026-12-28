@@ -3,37 +3,40 @@ import type { CardBuilder } from '../types';
 import { fillYears } from '../lib/buildEvolution';
 import { findPeak } from '../lib/findPeak';
 import { formatNumber } from '../lib/format';
-import { hasMeaningfulRank } from '../lib/rules';
-import { getCardEditions, getEditionsNote, joinNotes } from './cardEditions';
+import { getCardEditions } from './cardEditions';
+import { getEditionFacts, getPositionFacts } from './cardFacts';
 import { getMyYearsHeadline } from './signature';
 
 /** The person's editions on the line of the name. */
 export const evolutionCard: CardBuilder = (context) => {
-  const { person, editions, focus, locale, t } = context;
+  const { person, editions, nameTotal, locale, t } = context;
   const { name } = person;
   const peak = findPeak(editions);
   if (!peak) return null;
 
   const { items, hasBefore, hasAfter } = getCardEditions(context);
-  const year = String(focus.year);
+  const mine = editions.filter(({ isMine }) => isMine);
+  const first = mine[0];
+  const last = mine[mine.length - 1];
 
   return {
     id: cardIds.evolution,
     signature: { name: person.name, detail: null },
     headline: getMyYearsHeadline(context),
-    note: joinNotes(t('card.peakNote', { name }), getEditionsNote(context, items)),
     sticker: null,
     facts: [
-      { label: t('card.nameIn', { name, year }), value: formatNumber(focus.count, locale) },
-      ...(focus.rank !== null && hasMeaningfulRank(focus.count)
+      ...getEditionFacts(context, first),
+      { label: t('card.bestEdition', { name }), value: String(peak.year) },
+      ...(last === first
         ? [
             {
-              label: t('card.positionIn', { year }),
-              value: formatNumber(focus.rank, locale),
+              label: t('card.editionsWith', { name }),
+              value: `${editions.filter(({ count }) => count > 0).length}/${editions.length}`,
             },
+            ...getPositionFacts(context, { label: name, ...nameTotal }),
           ]
-        : []),
-      { label: t('card.bestEdition', { name }), value: String(peak.year) },
+        : getEditionFacts(context, last)),
+      { label: t('card.total', { name }), value: formatNumber(nameTotal.count, locale) },
     ],
     art: {
       type: cardArtTypes.skyline,

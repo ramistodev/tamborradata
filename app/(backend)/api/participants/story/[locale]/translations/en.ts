@@ -139,17 +139,12 @@ export default {
     timesAndRank: '{count, number, grouped} times, number {rank}',
     crowd:
       '{count, plural, one {Nobody else was called {name} at {school}} other {There were {count, number, grouped} of us called {name} at {school}}}',
-    crowdNote:
-      'Each dot is one of the {total, number, grouped} people who took part with the school in the same edition.',
     bestEdition: 'The most {name} year',
     schoolsReached: 'Schools it has appeared in',
-    peakNote: 'The higher the line, the more common the name {name} was.',
     total: '{name} in total',
     best: 'Its best year was {year}, with {count}',
     most: 'At most, {count} in one edition',
-    participants: 'Participants',
     editionsWith: 'Editions with a {name}',
-    positions: 'Our positions among the most repeated ones.',
     editions: '{count} editions',
     myYears: 'I was there in {years}',
     myEditions: 'I was there in {count} editions between {first} and {last}',
@@ -157,19 +152,23 @@ export default {
     positionIn: 'Position in {year}',
     mySchool: 'My school is number {position} for {name}',
     mySchoolFirst: 'No school has had more {name} than mine',
-    schoolsNote: 'In each drum, how many times {name} has appeared with that school.',
     inMySchool: '{name} at my school',
     mySchoolEdition:
       '{count, plural, one {In {year} there were {total, number, grouped} of us from {school}, and nobody else was called {name}} other {In {year} there were {total, number, grouped} of us from {school}, and {count, number, grouped} were called {name}}}',
-    editionNote:
-      'Each dot is a participant. In white, my school. In yellow, everyone called {name} in it.',
     iAm: 'I’m {name} {surname}',
     iAmBoth: 'I’m {name}, {first} and {second}',
-    barsNote: 'Each bar is an edition. In yellow, my years.',
     soundedMine:
       '{name} has been heard {count, number, grouped} times, and {mine, plural, one {one is mine} other {# are mine}}',
     onlyMine:
       '{count, plural, one {{name} has been heard once, and it is mine} other {{name} has been heard # times, and all of them are mine}}',
-    drumNote: 'Each stick is an edition. The yellow ones are mine.',
+    participants: 'Participants in {year}',
+    positionOf: 'Position of {name}',
+    positionInMySchool: 'Position of {name} at my school',
+    editionsInMySchool: 'Years with a {name} at my school',
+    inMyEdition: '{count, number, grouped} in {year}',
+    inMyEditions: '{count, number, grouped} times in my {editions} editions',
+    fromMySchool: 'Were from my school',
+    mySchoolIn: 'With my school in {year}',
+    distinctNames: 'Different names in total',
   },
 } satisfies StoryMessages;

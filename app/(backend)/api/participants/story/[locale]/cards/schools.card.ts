@@ -2,7 +2,8 @@ import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber } from '../lib/format';
 import { rankSchools } from '../lib/rankSchools';
-import { hasMeaningfulRank } from '../lib/rules';
+import { hasMeaningfulRank, hasMeaningfulSchoolRank } from '../lib/rules';
+import { getPositionFacts } from './cardFacts';
 
 const SHOWN_SCHOOLS = 5;
 
@@ -25,12 +26,24 @@ export const schoolsCard: CardBuilder = (context) => {
       mine.position === 1
         ? t('card.mySchoolFirst', { name })
         : t('card.mySchool', { name, position: formatNumber(mine.position, locale) }),
-    note: t('card.schoolsNote', { name }),
     sticker: null,
     facts: [
       { label: t('card.inMySchool', { name }), value: formatNumber(mine.count, locale) },
-      { label: t('card.schoolsReached'), value: `${ranked.length}/${nameSchools.length}` },
+      ...(mine.rank !== null && hasMeaningfulSchoolRank(mine.count)
+        ? [
+            {
+              label: t('card.positionInMySchool', { name }),
+              value: formatNumber(mine.rank, locale),
+            },
+          ]
+        : []),
+      {
+        label: t('card.editionsInMySchool', { name }),
+        value: `${mine.editions}/${mine.totalEditions}`,
+      },
       { label: t('card.total', { name }), value: formatNumber(nameTotal.count, locale) },
+      ...getPositionFacts(context, { label: name, ...nameTotal }),
+      { label: t('card.schoolsReached'), value: `${ranked.length}/${nameSchools.length}` },
     ],
     art: {
       type: cardArtTypes.drums,
