@@ -4,6 +4,7 @@ import { formatNumber } from '../lib/format';
 import { findSchool } from '../lib/buildSchoolPresence';
 import { getCardEditions, getMyYear } from './cardEditions';
 import { getPositionFacts } from './cardFacts';
+import { anonymousParts, buildSignature } from './signature';
 
 /** Every time the name was heard, with the ones of the person among them. */
 export const nameCard: CardBuilder = (context) => {
@@ -17,7 +18,7 @@ export const nameCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.name,
-    signature: { name: person.name, detail: null },
+    signature: buildSignature(context, anonymousParts.school),
     headline:
       count > years.length
         ? t('card.soundedMine', { count, mine: years.length, name })

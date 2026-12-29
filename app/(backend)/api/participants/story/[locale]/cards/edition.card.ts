@@ -2,11 +2,11 @@ import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { formatNumber, toBasqueYear } from '../lib/format';
 import { getEditionFacts, getSchoolShareFacts } from './cardFacts';
-import { buildFullSignature } from './signature';
+import { anonymousParts, buildSignature } from './signature';
 
 /** One of the person's editions: the school among everyone, and who shared the name in it. */
 export const editionCard: CardBuilder = (context) => {
-  const { person, focus, editions, surnames, schoolEditions, locale, t } = context;
+  const { person, focus, editions, schoolEditions, isAnonymous, locale, t } = context;
   const { name, school } = person;
   const { year, count, participants } = focus;
   const mine = schoolEditions.find((edition) => edition.year === year);
@@ -14,11 +14,13 @@ export const editionCard: CardBuilder = (context) => {
   if (!mine || count === 0) return null;
 
   const yearLabel = String(year);
+  // It is about the school, so the surname would be too much
+  const surnames = isAnonymous ? [] : context.surnames;
   const index = editions.findIndex((edition) => edition.year === year);
 
   return {
     id: cardIds.edition,
-    signature: buildFullSignature(context),
+    signature: buildSignature(context, anonymousParts.school),
     headline: t('card.mySchoolEdition', {
       total: mine.participants,
       count: mine.sameName.count,

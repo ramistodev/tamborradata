@@ -17,10 +17,10 @@ import { drawTitle, fitTitle } from './text';
 import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const DRUM_Y = 645;
-const DRUM_RADIUS = 245;
+const DRUM_Y = 755;
+const DRUM_RADIUS = 210;
 const SHORTEST = 30;
-const LONGEST = 145;
+const LONGEST = 112;
 
 /** The drum of a name: from above, with a stick for each edition as long as the name was heard. */
 export function drawDrumCard({ context, content, art, frame }: CardPainting<DrumArt>) {
@@ -85,7 +85,7 @@ export function drawDrumCard({ context, content, art, frame }: CardPainting<Drum
   drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1070,
+    y: 1125,
     width: CONTENT_WIDTH,
     bottom: getFactsTop(facts) - TITLE_GAP,
     size: 108,

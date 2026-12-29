@@ -1,5 +1,13 @@
 import type { DrumsArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, TITLE_GAP, MARGIN } from './constants';
+import {
+  ART_TOP,
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  cardColors,
+  CONTENT_WIDTH,
+  TITLE_GAP,
+  MARGIN,
+} from './constants';
 import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { fillCircle } from './shapes';
@@ -7,10 +15,9 @@ import { drawTitle, fitTitle, revealLine } from './text';
 import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const TOP = 262;
-const ROW_HEIGHT = 158;
-const SMALLEST = 46;
-const BIGGEST = 76;
+const ROW_HEIGHT = 138;
+const SMALLEST = 42;
+const BIGGEST = 66;
 /** From the last one up: the list goes on, but they still have to be read. */
 const LAST_ALPHAS = [0.4, 0.75];
 const TEXT_X = MARGIN + 2 * BIGGEST + 36;
@@ -32,7 +39,7 @@ export function drawDrumsCard({ context, content, art, frame }: CardPainting<Dru
       spring(ratio) *
       (1 + (isMine ? beat * 0.08 : 0));
     const x = MARGIN + BIGGEST;
-    const y = TOP + ROW_HEIGHT * (index + 0.5);
+    const y = ART_TOP + ROW_HEIGHT * (index + 0.5);
 
     context.save();
     context.globalAlpha = hasAfter && !isMine ? (LAST_ALPHAS[rows.length - 1 - index] ?? 1) : 1;
@@ -63,7 +70,7 @@ export function drawDrumsCard({ context, content, art, frame }: CardPainting<Dru
   drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1090,
+    y: 1118,
     width: CONTENT_WIDTH,
     bottom: getFactsTop(facts) - TITLE_GAP,
     size: 112,

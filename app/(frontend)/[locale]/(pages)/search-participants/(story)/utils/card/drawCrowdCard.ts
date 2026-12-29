@@ -16,9 +16,9 @@ import { drawTitle } from './text';
 import { phase, spring } from './timing';
 import type { CardPainting } from './types';
 
-const DRUM_Y = 620;
+const DRUM_Y = 740;
 /** The drum leaves room for the signature. */
-const SCALE = 0.84;
+const SCALE = 0.78;
 const DRUM_RADIUS = 430;
 const SKIN_RADIUS = 372;
 const LUGS = 16;
@@ -87,7 +87,7 @@ export function drawCrowdCard({ context, content, art, frame }: CardPainting<Cro
   drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1040,
+    y: 1105,
     width: CONTENT_WIDTH,
     bottom: getFactsTop(facts) - TITLE_GAP,
     size: 106,
@@ -98,6 +98,6 @@ export function drawCrowdCard({ context, content, art, frame }: CardPainting<Cro
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
   if (sticker) {
     const scale = spring(phase(progress, 0.8, 1));
-    drawSticker(context, sticker, { x: 940, y: 900, scale, fonts });
+    drawSticker(context, sticker, { x: 940, y: 990, scale, fonts });
   }
 }

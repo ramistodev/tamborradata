@@ -12,6 +12,7 @@ export async function fetchStory({
   locale,
   nameKey,
   schoolKey,
+  includePossible,
   signal,
 }: FetchStoryParams): Promise<StoryResponse> {
   const response = await fetch(`/api/participants/story/${locale}`, {
@@ -19,7 +20,7 @@ export async function fetchStory({
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ nameKey, schoolKey }),
+    body: JSON.stringify({ nameKey, schoolKey, includePossible }),
     signal,
   });
 

@@ -9,13 +9,14 @@ import type { ChapterBuilder, StoryChapter, StoryContext, SurnameTotal } from '.
 import { buildRanking } from '../lib/buildRanking';
 import { buildRankInput } from '../lib/buildRankInput';
 import { formatNumber, toBasqueYear } from '../lib/format';
-import { hasMeaningfulRank } from '../lib/rules';
+import { hasMeaningfulRank, isOnlyMine } from '../lib/rules';
 
 /** Two surnames are compared with each other; with a single one, its position is asked. */
 export const surnamesChapter: ChapterBuilder = (context) => {
   const [first, second] = context.surnames;
 
-  if (!first) return null;
+  // Being the only one was already told
+  if (!first || (!second && isOnlyMine(first.count, context.person))) return null;
 
   return second ? compareSurnames(first, second, context) : tellSurname(first, context);
 };
@@ -33,35 +34,37 @@ function compareSurnames(
   const position = buildPosition(winner, loser, context);
 
   return {
-    question: isTie
-      ? null
-      : {
-          id: 'surnamesQuestion',
-          title: t('surnames.versus'),
-          text: t('surnames.versusText'),
-          content: {
-            type: storyContentTypes.question,
-            answer: winner.key,
-            feedback: {
-              correct: t('surnames.versusCorrect'),
-              almost: null,
-              wrong: t('surnames.versusWrong', { surname: winner.label }),
-            },
-            input: {
-              type: questionInputTypes.versus,
-              options: [
-                { value: top.key, label: top.label },
-                { value: bottom.key, label: bottom.label },
-              ],
+    // Knowing that one of them is only theirs gives the answer away
+    question:
+      isTie || isOnlyMine(loser.count, person)
+        ? null
+        : {
+            id: 'surnamesQuestion',
+            title: t('surnames.versus'),
+            text: t('surnames.versusText'),
+            content: {
+              type: storyContentTypes.question,
+              answer: winner.key,
+              feedback: {
+                correct: t('surnames.versusCorrect'),
+                almost: null,
+                wrong: t('surnames.versusWrong', { surname: winner.label }),
+              },
+              input: {
+                type: questionInputTypes.versus,
+                options: [
+                  { value: top.key, label: top.label },
+                  { value: bottom.key, label: bottom.label },
+                ],
+              },
             },
           },
-        },
     scenes: [
       {
         id: 'surnames',
         title: isTie ? t('surnames.tie') : t('surnames.winner', { surname: winner.label }),
         text: isTie
-          ? t('surnames.totalText')
+          ? t('surnames.tieText')
           : t('surnames.winnerText', {
               winner: winner.label,
               loser: loser.label,
@@ -101,7 +104,7 @@ function tellSurname(surname: SurnameTotal, context: StoryContext): StoryChapter
         {
           id: 'surnameCount',
           title: t('surnames.count', { count, surname: label }),
-          text: t('surnames.totalText'),
+          text: t('surnames.countText'),
           content: { type: storyContentTypes.figure, value: count, previous: null, trend: null },
         },
       ],

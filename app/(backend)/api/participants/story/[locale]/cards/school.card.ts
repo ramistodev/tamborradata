@@ -4,6 +4,7 @@ import { findSchool } from '../lib/buildSchoolPresence';
 import { formatNumber } from '../lib/format';
 import { hasMeaningfulSchoolRank } from '../lib/rules';
 import { getSchoolShareFacts } from './cardFacts';
+import { anonymousParts, buildSignature } from './signature';
 
 /** Everyone the school took to an edition of the person. */
 export const schoolCard: CardBuilder = (context) => {
@@ -20,7 +21,7 @@ export const schoolCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.school,
-    signature: { name: person.name, detail: null },
+    signature: buildSignature(context, anonymousParts.school),
     headline: t('card.crowd', { count: sameName.count, name, school: school.canonicalName }),
     sticker: isKnown
       ? { label: t('card.position'), value: formatNumber(presence.rank!, locale) }

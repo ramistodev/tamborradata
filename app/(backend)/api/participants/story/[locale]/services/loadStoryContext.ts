@@ -7,6 +7,8 @@ import { buildNameEditions, findRank } from '../lib/buildNameEditions';
 import { buildPerson } from '../lib/buildPerson';
 import { buildPublishedStatistics, getStatisticId } from '../lib/buildPublishedStatistics';
 import { buildSchoolPresence, findSchool } from '../lib/buildSchoolPresence';
+import { hasMeaningfulRank } from '../lib/rules';
+import { rankSchoolSizes } from '../lib/schoolHistory';
 import { getStoryParticipations } from '../repo/storyParticipant.repo';
 import {
   getEntityRanks,
@@ -17,6 +19,7 @@ import {
   getStoryStatistics,
 } from '../repo/storyStatistics.repo';
 import { createStoryTranslator } from '../translations';
+import { findStoryYears } from './findStoryYears';
 import type {
   NameEdition,
   PublishedStatistics,
@@ -28,6 +31,9 @@ import type {
   Surname,
   SurnameTotal,
 } from '../types';
+
+/** More than the letters of any alphabet. */
+const INITIALS_DISTANCE = 40;
 
 const ONE_DAY = 24 * 60 * 60;
 
@@ -48,11 +54,11 @@ const getSharedSchoolSizes = isDev
 
 /** Reads everything a story needs, in as few round trips as the data allows. */
 export async function loadStoryContext(
-  { nameKey, schoolKey, locale }: StoryParams,
+  { locale, ...query }: StoryParams,
   random: Random
 ): Promise<StoryContext> {
   const [participations, periods] = await Promise.all([
-    getStoryParticipations({ nameKey, schoolKey }),
+    getStoryParticipations(query),
     getStoryPeriods(),
   ]);
 
@@ -60,9 +66,13 @@ export async function loadStoryContext(
     throw new NotFoundError('No participant was found for the given name and school');
   }
 
-  const person = buildPerson(participations);
   const runIds = periods.map(({ published_run_id }) => published_run_id).sort();
-  const published = buildPublishedStatistics(periods, await getSharedStatistics(runIds));
+  const [years, statistics] = await Promise.all([
+    findStoryYears(participations, query),
+    getSharedStatistics(runIds),
+  ]);
+  const person = buildPerson(participations, years);
+  const published = buildPublishedStatistics(periods, statistics);
   const global = published.find(({ year }) => year === null);
   const publishedEditions = published.filter(({ year }) => year !== null);
   const mine = publishedEditions.filter(({ year }) => person.years.includes(year!));
@@ -127,7 +137,31 @@ export async function loadStoryContext(
     .map(({ schools }) => inMySchool(schools)?.rank ?? null)
     .filter((rank) => rank !== null);
 
-  const [nameRanking, surnameRanking, schoolNameRanking, schoolSurnameRanking] = await Promise.all([
+  const nameStanding = findRank(nameRanks, idOf(global, 'topNames'), person.nameKey);
+  if (!nameStanding) throw new ServerError('The name is missing from the global statistics');
+
+  const isRareName = !hasMeaningfulRank(nameStanding.value);
+  const areRareSurnames =
+    surnameTotals.length > 0 && !surnameTotals.some(({ count }) => hasMeaningfulRank(count));
+  // Not needed to tell a story, so it does not fail without them
+  const getInitials = async (
+    category: 'nameInitialDistribution' | 'surnameInitialDistribution',
+    isNeeded: boolean
+  ) => {
+    const statisticId = focusStatistics.statisticIds.get(statisticCategories[category]);
+    return isNeeded && statisticId
+      ? getRanksAround({ statisticId, rank: 1, distance: INITIALS_DISTANCE })
+      : [];
+  };
+
+  const [
+    nameRanking,
+    surnameRanking,
+    schoolNameRanking,
+    schoolSurnameRanking,
+    nameInitials,
+    surnameInitials,
+  ] = await Promise.all([
     getRanking(idOf(focusStatistics, 'topNames'), focus.rank),
     getRanking(idOf(global, 'topSurnames'), surnameTotals[0]?.rank ?? null),
     getRanking(
@@ -140,10 +174,9 @@ export async function loadStoryContext(
       mySurnameRanks.length > 0 ? Math.min(...mySurnameRanks) : null,
       person.schoolId
     ),
+    getInitials('nameInitialDistribution', isRareName),
+    getInitials('surnameInitialDistribution', areRareSurnames),
   ]);
-
-  const nameStanding = findRank(nameRanks, idOf(global, 'topNames'), person.nameKey);
-  if (!nameStanding) throw new ServerError('The name is missing from the global statistics');
 
   return {
     person: { ...person, years: mine.map(({ year }) => year!) },
@@ -177,9 +210,21 @@ export async function loadStoryContext(
           ]
         : [];
     }),
+    schoolHistory: publishedEditions.flatMap((edition) => {
+      const size = sizes.find(
+        ({ statistic_id, school_id }) =>
+          statistic_id === idOf(edition, 'topSchools') && school_id === person.schoolId
+      );
+      return size ? [{ year: edition.year!, participants: size.value }] : [];
+    }),
+    focusSchools: rankSchoolSizes(sizes, idOf(focusStatistics, 'topSchools')),
+    hasLittleToTell: isRareName || areRareSurnames,
+    nameInitials,
+    surnameInitials,
     surnames: surnameTotals,
     surnameRanking,
     schoolSurnameRanking,
+    isAnonymous: false,
     random,
     t: createStoryTranslator(locale),
   };

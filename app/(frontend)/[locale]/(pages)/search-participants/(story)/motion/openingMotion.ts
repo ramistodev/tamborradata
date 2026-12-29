@@ -1,6 +1,6 @@
 import gsap from 'gsap';
 import type { DotFieldView } from '../utils/drawDotField';
-import { countUp, find, punch } from './sceneMotion';
+import { countUp, find, fixLines, punch } from './sceneMotion';
 
 type OpeningPhase = (root: HTMLElement, view: DotFieldView, draw: () => void) => gsap.core.Timeline;
 
@@ -27,14 +27,17 @@ const fill: OpeningPhase = (root, view, draw) => {
 };
 
 /** The camera goes in among the dots, up to the ones of the person. */
-const zoom: OpeningPhase = (root, view, draw) =>
-  gsap
-    .timeline()
+const zoom: OpeningPhase = (root, view, draw) => {
+  const title = fixLines(find(root, 'second'));
+
+  return gsap
+    .timeline({ onComplete: () => title.revert() })
     .set(view, { filled: 1 })
     .to(find(root, 'first'), { autoAlpha: 0, y: -24, duration: 0.3, ease: 'power2.in' }, 0)
     .to(view, { zoom: 1, duration: 1.7, ease: 'power3.inOut', onUpdate: draw }, 0)
     .fromTo(find(root, 'second'), { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 1.2)
-    .add(punch(find(root, 'second')), 1.2)
+    .add(punch(title.lines, 0.08), 1.2)
     .to(view, { mine: 1, duration: 0.9, ease: 'power2.out', onUpdate: draw }, 1.6);
+};
 
 export const openingMotion = { fill, zoom };

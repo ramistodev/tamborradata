@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import { storyContentTypes, type StoryContentType } from '@/app/types/api/story.types';
+import { fieldColors } from './drawDotField';
 
 export const tones = {
   base: 'base',
@@ -13,6 +14,13 @@ export const storyColors = {
   '--story-bg': 'var(--bg)',
   '--story-accent': 'var(--accent)',
   '--story-text': 'var(--text)',
+} as CSSProperties;
+
+/** Always at night, with any theme: the dots of the opening are the light. */
+export const nightColors = {
+  '--bg': fieldColors.background,
+  '--text': '#ffffff',
+  '--accent': '#4d8cff',
 } as CSSProperties;
 
 const mixBg = (percentage: number) =>

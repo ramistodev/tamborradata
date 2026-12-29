@@ -61,6 +61,7 @@ function successBody(school: string): string {
         { url: 'https://example.org/2024', year: 2024 },
         { url: null, year: 2023 },
       ],
+      story: { nameKeys: ['ane garcia lopez'], years: [2023, 2024], possible: null },
     },
   ]);
 }

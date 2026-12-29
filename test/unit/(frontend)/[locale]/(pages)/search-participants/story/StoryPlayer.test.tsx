@@ -7,6 +7,7 @@ import {
   cardIds,
   questionInputTypes,
   storyContentTypes,
+  type StoryCard,
   type StoryResponse,
 } from '@/app/types/api/story.types';
 import { installDialogStubs } from '@/test/helpers/dialog';
@@ -26,6 +27,25 @@ vi.mock('@/app/(frontend)/[locale]/(pages)/search-participants/(story)/story-fon
 }));
 
 const t = messagesByLocale.es.Search.story;
+
+const cards: StoryCard[] = [
+  {
+    id: cardIds.name,
+    signature: { parts: ['Ane Garcia', 'Santo'], years: '2018' },
+    headline: 'Ane ha sonado 3 veces',
+    sticker: null,
+    facts: [],
+    art: { type: cardArtTypes.drum, name: 'Ane', points: [], hasBefore: false, hasAfter: false },
+  },
+  {
+    id: cardIds.surnames,
+    signature: { parts: ['Ane Garcia', 'Santo'], years: '2018' },
+    headline: 'Garcia ha sonado 9 veces',
+    sticker: null,
+    facts: [],
+    art: { type: cardArtTypes.duel, sides: [], hasBefore: false, hasAfter: false },
+  },
+];
 
 const story: StoryResponse = {
   person: {
@@ -51,24 +71,8 @@ const story: StoryResponse = {
       },
     },
   ],
-  cards: [
-    {
-      id: cardIds.name,
-      signature: { name: 'Ane Garcia', detail: 'Santo, 2018' },
-      headline: 'Ane ha sonado 3 veces',
-      sticker: null,
-      facts: [],
-      art: { type: cardArtTypes.drum, name: 'Ane', points: [], hasBefore: false, hasAfter: false },
-    },
-    {
-      id: cardIds.surnames,
-      signature: { name: 'Ane Garcia', detail: 'Santo, 2018' },
-      headline: 'Garcia ha sonado 9 veces',
-      sticker: null,
-      facts: [],
-      art: { type: cardArtTypes.duel, sides: [], hasBefore: false, hasAfter: false },
-    },
-  ],
+  cards,
+  anonymousCards: cards.map((card) => ({ ...card, headline: `${card.headline}, sin más` })),
 };
 
 beforeEach(() => {
@@ -235,6 +239,19 @@ describe('StoryPlayer', () => {
       );
       await user.click(screen.getByRole('button', { name: t.card.download }));
       await vi.waitFor(() => expect(downloads).toEqual(['tamborradata-surnames.png']));
+    });
+
+    it('changes to the anonymous ones, which are not the first ones shown', async () => {
+      const user = setupUser();
+      renderCards();
+      const checkbox = screen.getByRole('checkbox', { name: t.card.anonymous });
+
+      expect(checkbox).not.toBeChecked();
+      expect(screen.queryByRole('button', { name: /sin más/ })).not.toBeInTheDocument();
+      await user.click(checkbox);
+      expect(screen.getAllByRole('button', { name: /sin más/ })).toHaveLength(2);
+      await user.click(checkbox);
+      expect(screen.queryByRole('button', { name: /sin más/ })).not.toBeInTheDocument();
     });
 
     const setDevice = (userAgent: string) =>

@@ -41,12 +41,12 @@ const es = {
     correct: '¡Eso es! Fue en {year}',
     wrong: 'Fue en {year}',
     title: 'Así ha sonado tu nombre',
-    text: 'Cuanto más alto está el punto, más común era llamarse {name} ese año. Toca uno para ver su dato.',
+    text: 'Toca un punto para ver cuántos {name} hubo ese año.',
     detail:
       '{count, plural, =0 {Nadie se llamaba así} one {# participante} other {# participantes}}',
     partialDetail:
       '{count, plural, =0 {Nadie se llamaba así} one {# participante} other {# participantes}}. Edición con datos incompletos',
-    peak: 'Nunca fue tan común llamarse {name} como en {year}, con el {share} de los participantes. Toca un punto para ver su dato.',
+    peak: 'Nunca fue tan común llamarse {name} como en {year}, con el {share} de los participantes.',
   },
   school: {
     taps: '¿Cuántos participantes de tu colegio se llamaban {name} en {year}?',
@@ -82,14 +82,13 @@ const es = {
   },
   surnames: {
     versus: '¿Cuál de tus dos apellidos se repite más?',
-    versusText: 'Contamos todas las ediciones y todos los colegios.',
+    versusText: 'Piensa en todos los años y en todos los colegios.',
     versusCorrect: '¡Has acertado!',
     versusWrong: 'Es {surname}',
     winner: '{surname} aparece más veces',
     winnerText:
       'Desde {from}, {winner} ha salido {most, number, grouped} veces y {loser}, {least, plural, one {una vez} other {{least, number, grouped} veces}}.',
     tie: 'Tus apellidos aparecen las mismas veces',
-    totalText: 'Contando todas las ediciones.',
     rankCorrect: '¡Muy bien! Era el puesto {rank}',
     rankAlmost: '¡Casi! Era el puesto {rank}',
     rankWrong: 'Era el puesto {rank}',
@@ -101,13 +100,16 @@ const es = {
     rankDetail:
       'Hay {total, number, grouped} apellidos distintos en las listas y {surname} es el {rank} que más se repite.',
     rankOther: '{surname} es el {rank}.',
+    tieText: 'Ninguno de los dos le gana al otro.',
+    countText: 'Muy poca gente puede decir que se apellida así.',
   },
   nameTotal: {
     title:
       '{count, plural, one {vez ha salido el nombre {name} desde {from}} other {veces ha salido el nombre {name} desde {from}}}',
-    distinct: 'En las listas hay {total, number, grouped} nombres distintos.',
+    distinct: 'Y eso que hay {total, number, grouped} nombres distintos.',
     overall: 'Sumando todas las ediciones, es el {rank} que más se repite.',
-    rare: '{count, plural, one {Es la única vez, y fue la tuya.} other {No es un nombre habitual en las listas.}}',
+    rare: 'No todo el mundo puede decir que se llama así.',
+    only: 'Nadie más se llama así en las listas. Este nombre es todo tuyo.',
   },
   schools: {
     question: '¿En cuántos colegios ha salido alguna vez el nombre {name}?',
@@ -119,18 +121,46 @@ const es = {
     uncommon: '{label} ha salido en {present} colegios, pero solo suele salir en {regular}',
     never: '{label} ha salido en {present} colegios, pero en ninguno suele salir',
     onlyMine: '{label} solo ha salido en tu colegio',
-    regularText:
-      'Suele salir en un colegio cuando ha aparecido la mitad de los años o más. Solo lo decimos si tenemos al menos tres años de ese colegio.',
     regular: 'Suele salir',
     occasional: 'Ha salido pocas veces',
     absent: 'Nunca ha salido',
-    top: '{school} es donde más ha salido {name}',
-    topText:
-      'El tuyo está en el puesto {rank}. Los colegios grandes tienen ventaja, porque contamos todas las veces que ha salido.',
-    topMine: 'Tu colegio es donde más ha salido {name}',
-    topMineText:
-      'Los colegios grandes tienen ventaja, porque contamos todas las veces que ha salido.',
-    sameRule: 'Contamos igual que con tu nombre, la mitad de los años o más.',
+    first: 'Tu colegio es la casa de {name}',
+    firstText: 'En ningún otro ha salido más veces tu nombre.',
+    second: 'Tu colegio es territorio {name}',
+    secondText: 'Solo en {school} ha salido más veces tu nombre.',
+    third: 'Tu colegio está en el podio de {name}',
+    thirdText: 'Solo hay dos en los que tu nombre ha salido más veces.',
+    lower: 'Tu colegio, puesto {rank} en {name}',
+    lowerText: 'Tu nombre se ha oído en {total} colegios, y el tuyo es uno de ellos.',
+  },
+  traits: {
+    surnamePeak: '{year} fue el gran año de {surname}',
+    surnamePeakText: 'Nunca habéis sido tantos, {count}. Y tú estabas ahí.',
+    schoolSurname: '{surname} es cosa de tu colegio',
+    schoolSurnameText: 'Ese apellido solo se ha oído con {school}.',
+    perennial: '{names} nunca {count, plural, one {falla} other {fallan}}',
+    perennialText:
+      '{count, plural, one {Ha salido} other {Han salido}} en las {total} ediciones que conocemos. Muy pocos pueden decir lo mismo.',
+    nameDebut: 'Contigo se estrenó el nombre {name}',
+    surnameDebut: 'Contigo se estrenó el apellido {surname}',
+    debutText:
+      '{count, plural, one {Nadie lo había llevado en nuestras listas hasta que saliste en {year}.} other {Nadie lo había llevado en nuestras listas hasta {year}. Ese año lo estrenasteis {count}.}}',
+    onlySurname: 'Nadie más se apellida {surname}',
+    onlySurnameText:
+      'Entre {total, number, grouped} apellidos distintos, este solo lo has llevado tú.',
+    schoolUp: 'Tu colegio ha crecido un {change} desde que saliste',
+    schoolDown: 'Viviste los años grandes de tu colegio',
+    schoolText: 'En {from} salieron {previous} con {school}. En {to} fueron {current}.',
+  },
+  extras: {
+    initial: 'La {letter} es la inicial número {rank}',
+    nameInitial:
+      '{count, plural, one {En {year} un solo nombre empezaba por {letter}, y era el tuyo.} other {En {year}, {count, number, grouped} nombres empezaban por {letter}, y uno era el tuyo.}}',
+    surnameInitial:
+      '{count, plural, one {En {year} un solo apellido empezaba por {letter}, y era el tuyo.} other {En {year}, {count, number, grouped} apellidos empezaban por {letter}, y uno era el tuyo.}}',
+    schoolSize: 'Tu colegio fue el número {rank} en participantes',
+    schoolSizeText:
+      '{count, plural, one {En {year} saliste sin nadie más de tu colegio.} other {En {year} salisteis {count, number, grouped}.}}',
   },
   card: {
     position: 'Puesto',
@@ -155,7 +185,7 @@ const es = {
     mySchoolEdition:
       '{count, plural, one {En {year} salimos {total, number, grouped} con {school}, y nadie más se llamaba {name}} other {En {year} salimos {total, number, grouped} con {school}, y {count, number, grouped} éramos {name}}}',
     iAm: 'Soy {name} {surname}',
-    iAmBoth: 'Soy {name}, {first} y {second}',
+    iAmBoth: 'Soy {name} {first} {second}',
     soundedMine:
       '{count, number, grouped} veces ha sonado {name}, y {mine, plural, one {una es mía} other {# son mías}}',
     onlyMine:
@@ -169,6 +199,9 @@ const es = {
     fromMySchool: 'Eran de mi colegio',
     mySchoolIn: 'Con mi colegio en {year}',
     distinctNames: 'Nombres distintos en total',
+    weWere:
+      '{count, plural, one {En {year} nadie más se llamaba {name}} other {En {year} éramos {count, number, grouped} {name}}}',
+    iWasThere: 'En {year} salimos {total, number, grouped} y yo estaba ahí',
   },
 };
 

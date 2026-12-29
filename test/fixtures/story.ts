@@ -116,6 +116,7 @@ const participation = (
   resolution: {
     primary_name: name,
     primary_name_key: name.toLowerCase(),
+    name_keys: name.toLowerCase().split(' '),
     surnames,
     surname_keys: surnames.map((surname) => surname.toLowerCase()),
   },
@@ -144,8 +145,8 @@ export const twoEditions: StoryProfile = {
       'julen',
       '0:18:763 2008:18:48 2011:16:52 2012:16:34 2013:12:57 2014:15:58 2015:19:53 2016:24:45 2017:23:49 2018:18:52 2019:30:39 2020:23:41 2022:19:27 2023:16:51 2024:16:52 2025:12:58 2026:19:47'
     ),
-    ...ranksOf(topSurnames, 'ramos', '0:34:277 2018:33:18 2019:24:22'),
-    ...ranksOf(topSurnames, 'arruti', '0:51:205 2018:83:11 2019:67:13'),
+    ...ranksOf(topSurnames, 'ramos', '0:34:277 2008:90:3 2018:33:18 2019:24:22'),
+    ...ranksOf(topSurnames, 'arruti', '0:51:205 2008:95:2 2018:83:11 2019:67:13'),
   ],
   schoolRanks: [
     ...schoolRanksOf(commonNameBySchool, 'julen', 'Santo', '0:4:12 2016:9:3 2018:13:4 2019:9:5'),
@@ -182,7 +183,7 @@ export const oneEdition: StoryProfile = {
       'martina',
       '0:49:356 2008:511:1 2011:576:1 2012:459:1 2013:617:1 2014:239:3 2015:318:2 2016:208:4 2017:103:12 2018:81:15 2019:60:22 2020:47:26 2022:15:29 2023:12:59 2024:12:56 2025:10:62 2026:11:62'
     ),
-    ...ranksOf(topSurnames, 'garcia', '0:1:2626 2025:1:196'),
+    ...ranksOf(topSurnames, 'garcia', '0:1:2626 2008:1:100 2025:1:196'),
   ],
   schoolRanks: [
     ...schoolRanksOf(commonNameBySchool, 'martina', 'Amara', '0:8:4 2025:8:4'),
@@ -205,7 +206,7 @@ export const rareName: StoryProfile = {
   participations: [participation(2012, 'Zuriñe', ['Olalde'], 'Lanceros')],
   ranks: [
     ...ranksOf(topNames, 'zuriñe', '0:900:1 2012:450:1'),
-    ...ranksOf(topSurnames, 'olalde', '0:1500:2 2012:700:1'),
+    ...ranksOf(topSurnames, 'olalde', '0:1500:2 2008:700:1 2012:700:1'),
   ],
   schoolRanks: [
     ...schoolRanksOf(commonNameBySchool, 'zuriñe', 'Lanceros', '0:20:1 2012:20:1'),

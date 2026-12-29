@@ -1,5 +1,5 @@
 import { storyContentTypes, type StoryScene } from '@/app/types/api/story.types';
-import type { ChapterBuilder, SchoolPresence, StoryContext } from '../types';
+import type { ChapterBuilder, StoryContext } from '../types';
 import { buildRangeInput } from '../lib/buildRangeInput';
 import { toBasqueYear } from '../lib/format';
 import { rankSchools } from '../lib/rankSchools';
@@ -10,27 +10,13 @@ const RANGE_MARGIN = 3;
 /** Schools in the ranking. The person's one takes the last place when it is lower. */
 const TOP_SCHOOLS = 5;
 
-/** The name and the surnames in the rest of the schools. */
+/** The name in the rest of the schools. */
 export const schoolsChapter: ChapterBuilder = (context) => {
-  const { person, nameSchools, surnames } = context;
-  const reach = buildReach(
-    'nameSchools',
-    person.name,
-    nameSchools,
-    context.t('schools.regularText'),
-    context
-  );
   const ranking = buildSchoolRanking(context);
 
   return {
     question: buildQuestion(context),
-    scenes: [
-      reach,
-      ...(ranking ? [ranking] : []),
-      ...surnames.map(({ key, label, schools }) =>
-        buildReach(`surnameSchools-${key}`, label, schools, context.t('schools.sameRule'), context)
-      ),
-    ],
+    scenes: [buildReach(context), ...(ranking ? [ranking] : [])],
   };
 };
 
@@ -59,13 +45,8 @@ function buildQuestion({ person, editions, nameSchools, t }: StoryContext): Stor
 }
 
 /** Appearing once in a school does not make a name common there, so both things are told apart. */
-function buildReach(
-  id: string,
-  label: string,
-  schools: SchoolPresence[],
-  text: string,
-  { t }: StoryContext
-): StoryScene {
+function buildReach({ person, nameSchools: schools, t }: StoryContext): StoryScene {
+  const label = person.name;
   const total = schools.length;
   const present = schools.filter(({ count }) => count > 0).length;
   const regular = schools.filter(isRegular).length;
@@ -78,9 +59,10 @@ function buildReach(
   };
 
   return {
-    id,
+    id: 'nameSchools',
     title: getTitle(),
-    text,
+    // The groups already say it
+    text: null,
     content: {
       type: storyContentTypes.groups,
       groups: [
@@ -90,6 +72,12 @@ function buildReach(
       ],
     },
   };
+}
+
+function getPlace(position: number) {
+  if (position === 1) return 'first';
+  if (position === 2) return 'second';
+  return position === 3 ? 'third' : 'lower';
 }
 
 function buildSchoolRanking({
@@ -105,12 +93,18 @@ function buildSchoolRanking({
 
   const top = ranked.slice(0, TOP_SCHOOLS);
   const rows = top.includes(mine) ? top : [...top.slice(0, -1), mine];
-  const args = { name: person.name, school: ranked[0].schoolName, rank: String(mine.position) };
+  const args = {
+    name: person.name,
+    school: ranked[0].schoolName,
+    rank: String(mine.position),
+    total: ranked.length,
+  };
+  const place = getPlace(mine.position);
 
   return {
     id: 'topSchools',
-    title: mine.position === 1 ? t('schools.topMine', args) : t('schools.top', args),
-    text: mine.position === 1 ? t('schools.topMineText') : t('schools.topText', args),
+    title: t(`schools.${place}`, args),
+    text: t(`schools.${place}Text`, args),
     content: {
       type: storyContentTypes.ranking,
       hasBefore: false,

@@ -25,11 +25,11 @@ export function DrawInputView({
   );
 
   return (
-    <div className="flex flex-col items-center gap-6 [@media(max-height:700px)]:gap-3">
+    <div className="flex flex-col items-center gap-6 [@media(max-height:780px)]:gap-3">
       <div className="w-full">
         <div
           {...pointerHandlers}
-          className="relative h-56 [@media(max-height:700px)]:h-40 cursor-crosshair touch-none rounded-xl border-2 border-border-strong bg-card select-none sm:h-72"
+          className="relative h-56 [@media(max-height:780px)]:h-40 cursor-crosshair touch-none rounded-xl border-2 border-border-strong bg-card select-none sm:h-72"
         >
           <svg
             viewBox="0 0 100 100"

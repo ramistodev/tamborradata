@@ -1,16 +1,17 @@
 import type { CardSignature } from '@/app/types/api/story.types';
-import { CONTENT_WIDTH, MARGIN } from './constants';
+import { CENTER_X, CONTENT_WIDTH, SAFE_TOP } from './constants';
 import { fitTitle, revealLine, setTextFont } from './text';
 import { phase } from './timing';
 import type { CardFonts } from './types';
 
-const NAME_SIZE = 104;
-const NAME_Y = 158;
-/** Without the detail, the name takes its room too. */
-const ALONE_NAME_SIZE = 150;
-const ALONE_NAME_Y = 196;
-const DETAIL_SIZE = 42;
-const DETAIL_Y = 218;
+const NAME_SIZE = 56;
+/** Smaller than this, the name and the school go in two lines. */
+const MIN_NAME_SIZE = 36;
+const YEARS_SIZE = 40;
+const LINE_HEIGHT = 1.2;
+/** From the top of the letters to the line they stand on, for a size of 1. */
+const ASCENT = 0.76;
+const SEPARATOR = ' · ';
 
 interface SignatureOptions {
   fonts: CardFonts;
@@ -18,32 +19,29 @@ interface SignatureOptions {
   progress: number;
 }
 
-/** Whose card it is, at the top and as big as it fits. */
+/** Whose card it is: the name and the school, and the years under them. */
 export function drawSignature(
   context: CanvasRenderingContext2D,
-  signature: CardSignature | null,
+  { parts, years }: CardSignature,
   { fonts, color, progress }: SignatureOptions
 ) {
-  if (!signature) return;
+  const line = parts.join(SEPARATOR);
+  const fits = fitTitle(context, line, NAME_SIZE, fonts.title, CONTENT_WIDTH) >= MIN_NAME_SIZE;
+  let y = SAFE_TOP;
 
-  const { name, detail } = signature;
-  const biggest = detail ? NAME_SIZE : ALONE_NAME_SIZE;
   context.fillStyle = color;
-  const nameSize = fitTitle(context, name, biggest, fonts.title, CONTENT_WIDTH);
-  revealLine(
-    context,
-    name,
-    MARGIN,
-    detail ? NAME_Y : ALONE_NAME_Y,
-    nameSize,
-    phase(progress, 0, 0.3)
-  );
-  if (!detail) return;
+  context.textAlign = 'center';
+  (fits ? [line] : parts).forEach((text) => {
+    const biggest = fits ? NAME_SIZE : MIN_NAME_SIZE + 4;
+    const size = fitTitle(context, text, biggest, fonts.title, CONTENT_WIDTH);
+    revealLine(context, text, CENTER_X, y + size * ASCENT, size, phase(progress, 0, 0.3));
+    y += size * LINE_HEIGHT;
+  });
 
-  setTextFont(context, DETAIL_SIZE, fonts.text, 700);
-  const { width } = context.measureText(detail);
-  // Never bigger than the name
-  const detailSize = Math.min(DETAIL_SIZE, nameSize, (DETAIL_SIZE * CONTENT_WIDTH) / width);
-  setTextFont(context, detailSize, fonts.text, 700);
-  revealLine(context, detail, MARGIN, DETAIL_Y, detailSize, phase(progress, 0.15, 0.45));
+  setTextFont(context, YEARS_SIZE, fonts.text, 700);
+  const { width } = context.measureText(years);
+  const size = Math.min(YEARS_SIZE, (YEARS_SIZE * CONTENT_WIDTH) / width);
+  setTextFont(context, size, fonts.text, 700);
+  revealLine(context, years, CENTER_X, y + size * ASCENT, size, phase(progress, 0.15, 0.45));
+  context.textAlign = 'left';
 }

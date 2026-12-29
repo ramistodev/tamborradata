@@ -2,40 +2,52 @@ import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
 import { fillYears } from '../lib/buildEvolution';
 import { findPeak } from '../lib/findPeak';
-import { formatNumber } from '../lib/format';
+import { formatNumber, toBasqueYear } from '../lib/format';
 import { getCardEditions } from './cardEditions';
-import { getEditionFacts, getPositionFacts } from './cardFacts';
-import { getMyYearsHeadline } from './signature';
+import { getEditionFacts, getEditionPositionFacts, getPositionFacts } from './cardFacts';
+import { anonymousParts, buildSignature, getMyYearsHeadline } from './signature';
 
 /** The person's editions on the line of the name. */
 export const evolutionCard: CardBuilder = (context) => {
-  const { person, editions, nameTotal, locale, t } = context;
+  const { person, focus, editions, nameTotal, nameSchools, locale, t } = context;
   const { name } = person;
   const peak = findPeak(editions);
   if (!peak) return null;
 
   const { items, hasBefore, hasAfter } = getCardEditions(context);
-  const mine = editions.filter(({ isMine }) => isMine);
-  const first = mine[0];
-  const last = mine[mine.length - 1];
+  const last = editions.filter(({ isMine }) => isMine).at(-1)!;
+  // The statistics can be published without the person
+  const headline =
+    focus.count > 0
+      ? t('card.weWere', {
+          count: focus.count,
+          name,
+          year: String(focus.year),
+          yearOf: toBasqueYear(focus.year),
+        })
+      : getMyYearsHeadline(context);
 
   return {
     id: cardIds.evolution,
-    signature: { name: person.name, detail: null },
-    headline: getMyYearsHeadline(context),
+    signature: buildSignature(context, anonymousParts.school),
+    headline,
     sticker: null,
     facts: [
-      ...getEditionFacts(context, first),
+      ...getEditionPositionFacts(context, focus),
       { label: t('card.bestEdition', { name }), value: String(peak.year) },
-      ...(last === first
+      ...(last === focus
         ? [
             {
               label: t('card.editionsWith', { name }),
               value: `${editions.filter(({ count }) => count > 0).length}/${editions.length}`,
             },
-            ...getPositionFacts(context, { label: name, ...nameTotal }),
+            {
+              label: t('card.schoolsReached'),
+              value: `${nameSchools.filter(({ count }) => count > 0).length}/${nameSchools.length}`,
+            },
           ]
         : getEditionFacts(context, last)),
+      ...getPositionFacts(context, { label: name, ...nameTotal }),
       { label: t('card.total', { name }), value: formatNumber(nameTotal.count, locale) },
     ],
     art: {

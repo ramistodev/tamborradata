@@ -93,15 +93,22 @@ const search = {
     noData: 'Sin datos',
     partial: 'Datos incompletos',
     mine: 'Participaste',
+    possible: {
+      title: '¿Eres también {name}?',
+      text: 'En {years} salió alguien con ese nombre en tu colegio, sin el segundo apellido. Si eres tú, lo sumamos a tu historia.',
+      yes: 'Sí, soy yo',
+      no: 'No, no soy yo',
+    },
     opening: {
       total: 'participaciones en la Tamborrada Infantil entre {from} y {to}. Cada punto es una.',
-      mine: '{count, plural, =1 {Una es tuya.} =2 {Dos son tuyas.} =3 {Tres son tuyas.} other {# son tuyas.}}',
+      mine: '{count, plural, =1 {Una es tuya} =2 {Dos son tuyas} =3 {Tres son tuyas} other {# son tuyas}}',
       tap: 'Toca',
       waiting: 'Un momento…',
     },
     card: {
       title: 'Elige tu tarjeta',
       text: 'Cada una enseña algo distinto. Elige una para guardarla o compartirla.',
+      anonymous: 'Hacer anónima la tarjeta',
       download: 'Descargar',
       share: 'Compartir',
       choose: '¿Qué quieres hacer con tu tarjeta?',

@@ -15,12 +15,21 @@ export function makeParticipation(overrides: Partial<Participation> = {}): Parti
 export function makeParticipantsResponse(
   overrides: Partial<ParticipantsResponse> = {},
 ): ParticipantsResponse {
-  return {
-    matchType: 'exact',
+  const record = {
+    matchType: 'exact' as const,
     name: 'Ane Garcia Lopez',
     nameKey: 'ane garcia lopez',
     school: makeSchool(),
     participations: [makeParticipation()],
     ...overrides,
+  };
+
+  return {
+    story: {
+      nameKeys: [record.nameKey],
+      years: record.participations.map(({ year }) => year).sort((a, b) => a - b),
+      possible: null,
+    },
+    ...record,
   };
 }

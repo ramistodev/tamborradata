@@ -4,6 +4,7 @@ import { findSchool } from '../lib/buildSchoolPresence';
 import { formatList, formatNumber, toBasqueYear } from '../lib/format';
 import { hasMeaningfulRank } from '../lib/rules';
 import { getCardEditions, getMyYear } from './cardEditions';
+import { anonymousParts, buildSignature } from './signature';
 
 /** With more, only how many times in all of them fits in a line. */
 const MAX_LISTED_EDITIONS = 2;
@@ -18,7 +19,7 @@ export const surnamesCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.surnames,
-    signature: null,
+    signature: buildSignature(context, anonymousParts.surname),
     headline: second
       ? t('card.iAmBoth', { name: person.name, first, second })
       : t('card.iAm', { name: person.name, surname: first }),

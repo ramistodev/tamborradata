@@ -1,25 +1,14 @@
-import { cardArtTypes, type CardArtType } from '@/app/types/api/story.types';
-import { CARD_WIDTH, cardColors, FOOTER_Y, MARGIN } from './constants';
+import { cardArtTypes } from '@/app/types/api/story.types';
 import { drawCrowdCard } from './drawCrowdCard';
 import { drawDrumCard } from './drawDrumCard';
 import { drawDrumsCard } from './drawDrumsCard';
 import { drawDuelCard } from './drawDuelCard';
+import { drawFooter } from './drawFooter';
+import { drawOrnament } from './drawOrnament';
 import { drawPosterCard } from './drawPosterCard';
 import { drawSkylineCard } from './drawSkylineCard';
 import { drawYearCard } from './drawYearCard';
-import { setTextFont, setTitleFont } from './text';
 import type { CardContent, CardFrame } from './types';
-
-/** Colour of the signature over the background of each card. */
-const footerColors: Record<CardArtType, string> = {
-  [cardArtTypes.drum]: cardColors.white,
-  [cardArtTypes.skyline]: cardColors.white,
-  [cardArtTypes.drums]: cardColors.navy,
-  [cardArtTypes.duel]: cardColors.white,
-  [cardArtTypes.year]: cardColors.navy,
-  [cardArtTypes.crowd]: cardColors.navy,
-  [cardArtTypes.poster]: cardColors.navy,
-};
 
 /** One instant of a card. */
 export function drawCard(
@@ -56,12 +45,6 @@ export function drawCard(
       break;
   }
 
-  context.fillStyle = footerColors[art.type];
-  context.textAlign = 'left';
-  setTitleFont(context, 42, fonts.title);
-  context.fillText('Tamborradata', MARGIN, FOOTER_Y);
-  context.textAlign = 'right';
-  setTextFont(context, 36, fonts.text);
-  context.fillText(address, CARD_WIDTH - MARGIN, FOOTER_Y);
-  context.textAlign = 'left';
+  drawOrnament(context, art.type, frame);
+  drawFooter(context, { type: art.type, address, fonts });
 }

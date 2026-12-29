@@ -91,13 +91,13 @@ export function StoryPlayer({ story, onClose }: StoryPlayerProps) {
         className={
           isVersus
             ? 'absolute inset-0 text-text'
-            : `mx-auto flex min-h-0 w-full flex-1 flex-col overflow-x-hidden overflow-y-auto px-5 py-4 text-text ${scene ? 'max-w-3xl' : 'max-w-6xl'}`
+            : `mx-auto flex min-h-0 w-full flex-1 flex-col overflow-clip px-5 py-4 [@media(max-height:600px)]:py-1! text-text ${scene ? 'max-w-3xl' : 'max-w-6xl'}`
         }
       >
         {scene ? (
           <Scene scene={scene} answer={answer} drawing={drawing} onAnswer={answerQuestion} />
         ) : (
-          <CardScreen cards={story.cards} />
+          <CardScreen cards={story.cards} anonymousCards={story.anonymousCards} />
         )}
       </div>
 
@@ -109,7 +109,7 @@ export function StoryPlayer({ story, onClose }: StoryPlayerProps) {
 
       <footer
         style={toneStyles[nextTone]}
-        className="relative z-30 mx-auto mt-auto grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-end px-5 pb-5"
+        className="relative z-30 mx-auto mt-auto grid w-full max-w-3xl grid-cols-[1fr_auto_1fr] items-end px-5 pb-5 [@media(max-height:600px)]:pb-3!"
       >
         <button
           type="button"
@@ -127,7 +127,7 @@ export function StoryPlayer({ story, onClose }: StoryPlayerProps) {
           onClick={scene ? next : restart}
           className="flex cursor-pointer flex-col items-center gap-1 rounded-xl px-3 pt-2 text-sm text-text-secondary"
         >
-          <Drum className="w-20 [@media(max-height:700px)]:w-14" />
+          <Drum className="w-20 [@media(max-height:780px)]:w-14 [@media(max-height:600px)]:w-9!" />
           {!scene && t('restart')}
           {scene && (isWaiting ? t('skip') : t('next'))}
         </button>

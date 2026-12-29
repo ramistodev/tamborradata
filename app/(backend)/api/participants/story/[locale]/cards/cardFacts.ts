@@ -6,18 +6,26 @@ import { hasMeaningfulRank } from '../lib/rules';
 const SHARE_DECIMALS = 1;
 
 /** How many had the name in an edition, and its position when it says something. */
-export function getEditionFacts(
-  { person: { name }, locale, t }: StoryContext,
-  { year, count, rank }: NameEdition
-): CardFact[] {
-  const yearLabel = String(year);
+export function getEditionFacts(context: StoryContext, edition: NameEdition): CardFact[] {
+  const { person, locale, t } = context;
+  const { year, count } = edition;
 
   return [
-    { label: t('card.nameIn', { name, year: yearLabel }), value: formatNumber(count, locale) },
-    ...(rank !== null && hasMeaningfulRank(count)
-      ? [{ label: t('card.positionIn', { year: yearLabel }), value: formatNumber(rank, locale) }]
-      : []),
+    {
+      label: t('card.nameIn', { name: person.name, year: String(year) }),
+      value: formatNumber(count, locale),
+    },
+    ...getEditionPositionFacts(context, edition),
   ];
+}
+
+export function getEditionPositionFacts(
+  { locale, t }: StoryContext,
+  { year, count, rank }: NameEdition
+): CardFact[] {
+  return rank !== null && hasMeaningfulRank(count)
+    ? [{ label: t('card.positionIn', { year: String(year) }), value: formatNumber(rank, locale) }]
+    : [];
 }
 
 /** The position in every edition together, when it says something. */

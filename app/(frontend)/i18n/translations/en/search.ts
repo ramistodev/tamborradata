@@ -93,16 +93,23 @@ export default {
     noData: 'No data',
     partial: 'Incomplete data',
     mine: 'You took part',
+    possible: {
+      title: 'Are you {name} too?',
+      text: 'Someone with that name took part with your school in {years}, without a second surname. If it was you, we will add it to your story.',
+      yes: 'Yes, that’s me',
+      no: 'No, that’s not me',
+    },
     opening: {
       total:
         'participations in the Children’s Tamborrada between {from} and {to}. Each dot is one.',
-      mine: '{count, plural, =1 {One is yours.} =2 {Two are yours.} =3 {Three are yours.} other {# are yours.}}',
+      mine: '{count, plural, =1 {One is yours} =2 {Two are yours} =3 {Three are yours} other {# are yours}}',
       tap: 'Tap',
       waiting: 'Just a moment…',
     },
     card: {
       title: 'Choose your card',
       text: 'Each one shows something different. Pick one to save it or share it.',
+      anonymous: 'Make the card anonymous',
       download: 'Download',
       share: 'Share',
       choose: 'What do you want to do with your card?',

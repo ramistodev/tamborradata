@@ -12,7 +12,7 @@ export function TapsInputView({ input, solution, answer, onAnswer }: InputProps<
   const isAnswered = answer !== undefined;
 
   return (
-    <div className="flex flex-col items-center gap-5 [@media(max-height:700px)]:gap-2">
+    <div className="flex flex-col items-center gap-5 [@media(max-height:780px)]:gap-2">
       <button
         type="button"
         aria-disabled={isAnswered}
@@ -20,12 +20,12 @@ export function TapsInputView({ input, solution, answer, onAnswer }: InputProps<
         className="relative grid cursor-pointer place-items-center rounded-3xl p-3 transition-transform duration-75 active:scale-92 aria-disabled:cursor-default aria-disabled:active:scale-100"
       >
         <span className="sr-only">{t('hit')}</span>
-        <Drum className="w-44 sm:w-56 [@media(max-height:700px)]:w-24" />
+        <Drum className="w-44 sm:w-56 [@media(max-height:780px)]:w-24" />
         {taps === 0 && <InputHint text={t('hints.tap')} className="absolute" />}
       </button>
       <output
         aria-label={t('hits', { count: taps })}
-        className="story-display text-6xl [@media(max-height:700px)]:text-4xl"
+        className="story-display text-6xl [@media(max-height:780px)]:text-4xl"
       >
         {taps}
       </output>

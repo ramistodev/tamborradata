@@ -4,6 +4,7 @@ import { formatNumber } from '../lib/format';
 import { rankSchools } from '../lib/rankSchools';
 import { hasMeaningfulRank, hasMeaningfulSchoolRank } from '../lib/rules';
 import { getPositionFacts } from './cardFacts';
+import { anonymousParts, buildSignature } from './signature';
 
 const SHOWN_SCHOOLS = 5;
 
@@ -21,7 +22,7 @@ export const schoolsCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.schools,
-    signature: { name: person.name, detail: person.school.canonicalName },
+    signature: buildSignature(context, anonymousParts.school),
     headline:
       mine.position === 1
         ? t('card.mySchoolFirst', { name })

@@ -134,6 +134,19 @@ describe('SearchResults', () => {
       ]);
     });
 
+    it('offers a single story for a person written in two ways', async () => {
+      const [first, second] = records;
+      const nameKeys = [first.nameKey, second.nameKey];
+      const joined = [first, second].map((record) => ({
+        ...record,
+        story: { ...record.story, nameKeys },
+      }));
+      renderWithIntl(<SearchResults {...props({ records: joined })} />);
+
+      const name = new RegExp(`^${m.Search.story.banner.first}`);
+      expect(await screen.findAllByRole('button', { name })).toHaveLength(1);
+    });
+
     it('calls onClear from the summary button', async () => {
       const onClear = vi.fn();
       const { user } = renderWithIntl(<SearchResults {...props({ records, onClear })} />);

@@ -1,5 +1,5 @@
 'use client';
-import { useMemo, useState } from 'react';
+import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import type { ParticipantsResponse } from '@/app/types/api/participants.types';
 
@@ -22,18 +22,14 @@ interface StoryEntryProps {
 
 /** The way into the story of a participant. */
 export function StoryEntry({ record, isOnlyOne }: StoryEntryProps) {
-  const { name, nameKey, school, participations } = record;
+  const { name, nameKey, school, story } = record;
   const [isOpen, setIsOpen] = useState(false);
-  const years = useMemo(
-    () => [...new Set(participations.map(({ year }) => year))].sort((a, b) => a - b),
-    [participations]
-  );
 
   return (
     <>
       <StoryBanner
         name={name}
-        years={years}
+        years={story.years}
         isOnlyOne={isOnlyOne}
         isPaused={isOpen}
         onOpen={() => setIsOpen(true)}
@@ -43,7 +39,7 @@ export function StoryEntry({ record, isOnlyOne }: StoryEntryProps) {
         <StoryDialog
           nameKey={nameKey}
           schoolKey={school.schoolKey}
-          years={years}
+          link={story}
           onClose={() => setIsOpen(false)}
         />
       )}

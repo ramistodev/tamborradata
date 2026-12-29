@@ -7,8 +7,8 @@ import { drawTitle, setTitleFont } from './text';
 import { easeOut, phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const BASE_Y = 930;
-const HIGHEST = 460;
+const BASE_Y = 1000;
+const HIGHEST = 400;
 /** The line reaches the sides of the card, so what is missing goes on out of it. */
 const FADE_WIDTH = 240;
 
@@ -87,7 +87,7 @@ export function drawSkylineCard({ context, content, art, frame }: CardPainting<S
   drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1070,
+    y: 1120,
     width: CONTENT_WIDTH,
     bottom: getFactsTop(facts) - TITLE_GAP,
     size: 116,

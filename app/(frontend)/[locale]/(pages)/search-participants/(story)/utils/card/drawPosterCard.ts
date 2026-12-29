@@ -1,25 +1,33 @@
 import type { PosterArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, TITLE_GAP, MARGIN } from './constants';
+import {
+  ART_TOP,
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  cardColors,
+  CONTENT_WIDTH,
+  TITLE_GAP,
+  MARGIN,
+} from './constants';
 import { drawFacts, getFactsTop } from './drawFacts';
+import { drawSignature } from './drawSignature';
 import { getEdgeAlpha } from './edges';
 import { drawStick } from './shapes';
 import { drawTitle, fitTitle, revealLine, setTitleFont } from './text';
 import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const WORDS_TOP = 96;
-const WORDS_HEIGHT = 640;
+const WORDS_HEIGHT = 440;
 /** From the top of the letters to the line they stand on, for a size of 1. */
 const WORD_ASCENT = 0.76;
 const WORD_GAP = 0.1;
 /** Wider than the card: the words are as big as they fit. */
 const BIGGEST_WORD = 520;
-const BASE_Y = 1150;
-const LONGEST = 210;
+const BASE_Y = 1190;
+const LONGEST = 170;
 
 /** The name as a poster, over all the editions, with the ones of the person in another colour. */
 export function drawPosterCard({ context, content, art, frame }: CardPainting<PosterArt>) {
-  const { headline, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { lines, points } = art;
 
@@ -35,7 +43,7 @@ export function drawPosterCard({ context, content, art, frame }: CardPainting<Po
   );
   const height = heights.reduce((sum, value) => sum + value, 0);
   const shrink = Math.min(1, WORDS_HEIGHT / height);
-  let y = WORDS_TOP;
+  let y = ART_TOP;
 
   context.fillStyle = cardColors.navy;
   lines.forEach((line, index) => {
@@ -83,6 +91,9 @@ export function drawPosterCard({ context, content, art, frame }: CardPainting<Po
   context.fillStyle = cardColors.navy;
   context.fillRect(MARGIN, BASE_Y, CONTENT_WIDTH * phase(progress, 0.2, 0.5), 8);
 
+  drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
+
+  context.fillStyle = cardColors.navy;
   drawTitle(context, {
     text: headline,
     x: MARGIN,

@@ -94,15 +94,22 @@ export default {
     noData: 'Daturik ez',
     partial: 'Datu osatugabeak',
     mine: 'Parte hartu zenuen',
+    possible: {
+      title: '{name} ere bazara?',
+      text: 'Izen horretako norbait ageri da zure ikastetxean, bigarren abizenik gabe ({years}). Zu bazara, zure historiari gehituko diogu.',
+      yes: 'Bai, ni naiz',
+      no: 'Ez, ez naiz ni',
+    },
     opening: {
       total: 'parte-hartze Haur Danborradan, {from} eta {to} artean. Puntu bakoitza bat da.',
-      mine: '{count, plural, =1 {Bat zurea da.} =2 {Bi zureak dira.} =3 {Hiru zureak dira.} other {# zureak dira.}}',
+      mine: '{count, plural, =1 {Bat zurea da} =2 {Bi zureak dira} =3 {Hiru zureak dira} other {# zureak dira}}',
       tap: 'Ukitu',
       waiting: 'Une bat…',
     },
     card: {
       title: 'Aukeratu zure txartela',
       text: 'Bakoitzak gauza desberdin bat erakusten du. Aukeratu bat gordetzeko edo partekatzeko.',
+      anonymous: 'Txartela anonimo egin',
       download: 'Deskargatu',
       share: 'Partekatu',
       choose: 'Zer egin nahi duzu zure txartelarekin?',

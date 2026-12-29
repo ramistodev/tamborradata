@@ -27,13 +27,13 @@ export function EditionsContent({ editions }: { editions: StoryEdition[] }) {
         {/* It cannot be scrolled: the rest of the editions are only hinted */}
         <ul
           ref={viewportRef}
-          className="relative -m-1 grid max-h-76 grid-cols-4 gap-2 overflow-hidden p-1 sm:grid-cols-7 sm:gap-3 [@media(max-height:700px)]:max-h-62"
+          className="relative -m-1 grid max-h-76 grid-cols-4 gap-2 overflow-hidden p-1 sm:grid-cols-7 sm:gap-3 [@media(max-height:780px)]:max-h-62"
         >
           {editions.map(({ year, status, isMine }) => (
             <li
               key={year}
               data-edition
-              className={`relative grid h-13 [@media(max-height:700px)]:h-10 place-items-center rounded-lg border-2 story-display sm:h-16 sm:text-lg ${STATUS_STYLES[status]}`}
+              className={`relative grid h-13 [@media(max-height:780px)]:h-10 place-items-center rounded-lg border-2 story-display sm:h-16 sm:text-lg ${STATUS_STYLES[status]}`}
             >
               {year}
               {isMine && (

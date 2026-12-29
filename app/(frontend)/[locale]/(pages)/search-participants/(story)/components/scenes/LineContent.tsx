@@ -28,7 +28,7 @@ export function LineContent({ chart }: { chart: StoryChart }) {
       <div className="relative">
         {hasBefore && <FadeEdge edge={edges.left} className="w-1/6" />}
         {hasAfter && <FadeEdge edge={edges.right} className="w-1/6" />}
-        <div className="relative h-56 [@media(max-height:700px)]:h-40 border-b border-border-strong sm:h-72">
+        <div className="relative h-56 [@media(max-height:780px)]:h-40 border-b border-border-strong sm:h-72">
           <svg
             data-line
             viewBox="0 0 100 100"

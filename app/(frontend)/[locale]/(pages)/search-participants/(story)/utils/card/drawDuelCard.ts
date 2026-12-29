@@ -9,6 +9,7 @@ import {
   TURN,
 } from './constants';
 import { drawFacts } from './drawFacts';
+import { drawSignature } from './drawSignature';
 import { getEdgeAlpha } from './edges';
 import { fillCircle } from './shapes';
 import { fitTitle, revealLine, setTextFont } from './text';
@@ -16,7 +17,7 @@ import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
 const BAND_HEIGHT = 180;
-const NAME_SIZE = 230;
+const NAME_SIZE = 190;
 
 interface SideLayout {
   /** Edge of the band the bars grow from. */
@@ -34,19 +35,19 @@ interface SideLayout {
 
 /** The surnames face to face, with their editions growing from the band of the person between them. */
 export function drawDuelCard({ context, content, art, frame }: CardPainting<DuelArt>) {
-  const { headline, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress } = frame;
   const isAlone = art.sides.length === 1;
-  const bandY = isAlone ? 1300 : 880;
+  const bandY = isAlone ? 1300 : 990;
   const max = Math.max(1, ...art.sides.flatMap(({ points }) => points ?? []).map((p) => p.value));
 
   const layouts: SideLayout[] = [
     {
       base: bandY,
       direction: -1,
-      height: bandY - 510,
-      nameY: 262,
-      detailY: 340,
+      height: bandY - 750,
+      nameY: 548,
+      detailY: 616,
       text: cardColors.navy,
       bar: cardColors.blue,
       background: cardColors.sky,
@@ -54,9 +55,9 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
     {
       base: bandY + BAND_HEIGHT,
       direction: 1,
-      height: 320,
-      nameY: 1540,
-      detailY: 1606,
+      height: 220,
+      nameY: 1550,
+      detailY: 1618,
       text: cardColors.white,
       bar: cardColors.light,
       background: cardColors.navy,
@@ -74,6 +75,8 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
     else drawDrums(context, side.count, layout, frame);
     drawName(context, side, layout, fonts, progress);
   });
+
+  drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
 
   context.fillStyle = cardColors.mine;
   context.fillRect(0, bandY, CARD_WIDTH * phase(progress, 0, 0.25), BAND_HEIGHT);

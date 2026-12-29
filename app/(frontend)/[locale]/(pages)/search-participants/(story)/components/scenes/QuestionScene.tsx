@@ -34,18 +34,18 @@ export function QuestionScene({
   const result = answer === undefined ? null : getAnswerResult(question, answer);
 
   return (
-    <div className="m-auto flex w-full flex-col gap-8 [@media(max-height:700px)]:gap-4">
+    <div className="m-auto flex w-full flex-col gap-8 [@media(max-height:780px)]:gap-4 [@media(max-height:600px)]:gap-2!">
       <div className="flex flex-col gap-3 text-center">
         <h2
           data-title
-          className="story-display text-3xl text-balance wrap-break-word sm:text-5xl [@media(max-height:700px)]:text-2xl"
+          className="story-display text-3xl text-balance wrap-break-word sm:text-5xl [@media(max-height:780px)]:text-2xl"
         >
           {title}
         </h2>
         {text && (
           <p
             data-enter
-            className="text-lg text-pretty [@media(max-height:700px)]:text-base text-text-secondary"
+            className="text-lg text-pretty [@media(max-height:780px)]:text-base text-text-secondary"
           >
             {text}
           </p>
@@ -60,14 +60,17 @@ export function QuestionScene({
         />
       </div>
       {/* It keeps its place before the answer, so nothing jumps under the finger */}
-      <div role="status" className="grid min-h-14 place-items-center">
+      <div
+        role="status"
+        className="grid min-h-14 place-items-center [@media(max-height:600px)]:min-h-11!"
+      >
         {!result && choiceTypes.includes(question.input.type) && (
           <InputHint text={t('hints.choose')} />
         )}
         {result && (
           <p
             data-feedback
-            className="flex items-center gap-3 rounded-full bg-accent px-6 py-3 text-lg font-bold text-bg sm:text-xl"
+            className="flex items-center gap-3 rounded-full bg-accent px-6 py-3 [@media(max-height:600px)]:py-1.5! text-lg font-bold text-bg sm:text-xl"
           >
             {result === answerResults.correct && <Icons.CheckMark />}
             {result === answerResults.wrong && <Icons.CloseIcon />}

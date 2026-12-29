@@ -1,5 +1,6 @@
 import type { YearArt } from '@/app/types/api/story.types';
 import {
+  ART_TOP,
   CARD_HEIGHT,
   CARD_WIDTH,
   cardColors,
@@ -15,9 +16,8 @@ import { drawTitle } from './text';
 import { phase, spring } from './timing';
 import type { CardPainting } from './types';
 
-const TOP = 262;
 /** The digits leave room for the signature. */
-const SCALE = 0.85;
+const SCALE = 0.8;
 const LEFT = MARGIN + (CONTENT_WIDTH * (1 - SCALE)) / 2;
 
 /** Spread through all the places. Which ones they are means nothing. */
@@ -54,8 +54,8 @@ export function drawYearCard({ context, content, art, frame }: CardPainting<Year
       const start = window[0] + (index / positions.length) * (window[1] - window[0]);
       const size = Math.max(0, radius * spring(phase(progress, start, start + 0.15)));
       if (size === 0) return;
-      context.moveTo(LEFT + x * SCALE + size, TOP + y * SCALE);
-      context.arc(LEFT + x * SCALE, TOP + y * SCALE, size, 0, TURN);
+      context.moveTo(LEFT + x * SCALE + size, ART_TOP + y * SCALE);
+      context.arc(LEFT + x * SCALE, ART_TOP + y * SCALE, size, 0, TURN);
     });
     context.fill();
   };
@@ -73,7 +73,7 @@ export function drawYearCard({ context, content, art, frame }: CardPainting<Year
   drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1040,
+    y: 1110,
     width: CONTENT_WIDTH,
     bottom: getFactsTop(facts) - TITLE_GAP,
     size: 96,
