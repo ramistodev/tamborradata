@@ -143,7 +143,7 @@ describe('participantsService', () => {
     const [{ story }] = await participantsService(['miren', 'garcia'], 'sk');
 
     expect(fetchParticipants).toHaveBeenLastCalledWith(['miren', 'garcia', 'ane'], 'sk');
-    expect(story.possible).toEqual({ name: 'Ane Garcia', years: [2025] });
+    expect(story.possible).toEqual({ name: 'Ane Garcia', nameKey: 'ane garcia', years: [2025] });
   });
 
   it('propagates a repo rejection unchanged', async () => {

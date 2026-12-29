@@ -15,6 +15,7 @@ export const blockType = {
   variantGroups: 'variantGroups',
   steps: 'steps',
   sources: 'sources',
+  action: 'action',
 } as const;
 
 export type BlockType = (typeof blockType)[keyof typeof blockType];
@@ -144,6 +145,13 @@ export interface SourcesBlock extends BaseBlock {
   items: SourceItem[];
 }
 
+/** A button to another page of the website. */
+export interface ActionBlock extends BaseBlock {
+  blockType: typeof blockType.action;
+  label: string;
+  href: string;
+}
+
 export type ArticleContent =
   | HeadingBlock
   | TextBlock
@@ -158,7 +166,8 @@ export type ArticleContent =
   | TokenBreakdownBlock
   | VariantGroupsBlock
   | StepsBlock
-  | SourcesBlock;
+  | SourcesBlock
+  | ActionBlock;
 
 export interface ArticleBase {
   id: ArticleId;

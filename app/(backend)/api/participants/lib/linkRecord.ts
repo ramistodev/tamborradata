@@ -82,7 +82,7 @@ function findPossible(
   const isOnlyMine = owners.every(({ nameKey }) => nameKeys.includes(nameKey));
 
   return isOnlyMine && canBeTheSame(years, possible.years)
-    ? { name: possible.name, years: possible.years }
+    ? { name: possible.name, nameKey: possible.nameKey, years: possible.years }
     : null;
 }
 

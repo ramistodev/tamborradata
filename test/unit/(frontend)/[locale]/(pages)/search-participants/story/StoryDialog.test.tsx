@@ -71,7 +71,7 @@ describe('StoryDialog', () => {
       <StoryDialog
         nameKey="ane"
         schoolKey="a"
-        link={{ ...link, possible: { name: 'Ane Garcia', years: [2025] } }}
+        link={{ ...link, possible: { name: 'Ane Garcia', nameKey: 'ane garcia', years: [2025] } }}
         onClose={vi.fn()}
       />
     );

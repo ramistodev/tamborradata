@@ -147,6 +147,27 @@ describe('SearchResults', () => {
       expect(await screen.findAllByRole('button', { name })).toHaveLength(1);
     });
 
+    it.each([
+      ['after', [0, 1]],
+      ['before', [1, 0]],
+    ])('offers a single story when it already asks about the record %s it', async (_name, order) => {
+      const [whole, short] = records;
+      const possible = { name: short.name, nameKey: short.nameKey, years: [2022] };
+      const asking = [{ ...whole, story: { ...whole.story, possible } }, short];
+      renderWithIntl(<SearchResults {...props({ records: order.map((index) => asking[index]) })} />);
+
+      const name = new RegExp(`^${m.Search.story.banner.first}`);
+      expect(await screen.findAllByRole('button', { name })).toHaveLength(1);
+      expect(screen.getAllByRole('article')).toHaveLength(2);
+    });
+
+    it('offers the story of a single compatible record', async () => {
+      renderWithIntl(<SearchResults {...props({ records: [records[1]] })} />);
+
+      const name = new RegExp(`^${m.Search.story.banner.first}`);
+      expect(await screen.findAllByRole('button', { name })).toHaveLength(1);
+    });
+
     it('calls onClear from the summary button', async () => {
       const onClear = vi.fn();
       const { user } = renderWithIntl(<SearchResults {...props({ records, onClear })} />);

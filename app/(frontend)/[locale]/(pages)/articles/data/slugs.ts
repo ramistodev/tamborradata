@@ -1,6 +1,11 @@
 import type { Locale } from '@/app/types/locale';
 
 export const articleSlugs = {
+  'tamborradata-story-como-una-linea-en-una-lista-se-convierte-en-tu-historia': {
+    es: 'tamborradata-story-como-una-linea-en-una-lista-se-convierte-en-tu-historia',
+    en: 'tamborradata-story-how-a-line-in-a-list-becomes-your-story',
+    eu: 'tamborradata-story-zerrenda-bateko-lerro-bat-zure-historia-nola-bihurtzen-den',
+  },
   'cada-vez-es-mas-dificil-llamarse-como-los-demas': {
     es: 'cada-vez-es-mas-dificil-llamarse-como-los-demas',
     en: 'it-is-getting-harder-to-share-a-name-with-anyone-else',

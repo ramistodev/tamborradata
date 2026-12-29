@@ -2,6 +2,12 @@ import type { ArticleBase } from '../types/article.types';
 
 export const articles: ArticleBase[] = [
   {
+    id: 'tamborradata-story-como-una-linea-en-una-lista-se-convierte-en-tu-historia',
+    publishedAt: '2026-12-29',
+    modifiedAt: '2026-12-29',
+    hilighted: true,
+  },
+  {
     id: 'cada-vez-es-mas-dificil-llamarse-como-los-demas',
     publishedAt: '2026-11-07',
     modifiedAt: '2026-12-29',
