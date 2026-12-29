@@ -1,6 +1,7 @@
 import type { Locale } from '@/app/types/locale';
 import type { Article, ArticleTexts } from '../types/article.types';
 import { articles } from './articles';
+import { texts as storyTexts } from './content/tamborradata-story-como-una-linea-en-una-lista-se-convierte-en-tu-historia';
 import { texts as reliabilityTexts } from './content/como-de-fiables-son-los-datos-de-tamborradata';
 import { texts as namesTexts } from './content/cada-vez-es-mas-dificil-llamarse-como-los-demas';
 import { texts as noraTexts } from './content/del-puesto-73-al-primero-como-nora-se-extendio-por-la-tamborrada-infantil';
@@ -10,6 +11,7 @@ import { getArticleIds, getIdBySlug, getSlug } from './slugs';
 import type { ArticleId } from './slugs';
 
 const articleTexts: Record<ArticleId, Record<Locale, ArticleTexts>> = {
+  'tamborradata-story-como-una-linea-en-una-lista-se-convierte-en-tu-historia': storyTexts,
   'cada-vez-es-mas-dificil-llamarse-como-los-demas': namesTexts,
   'detras-de-cada-dato-hay-una-historia-y-un-problema-que-resolver': pipelineTexts,
   'donostia-cambia-de-nombres-pero-conserva-sus-apellidos': surnamesKeepTexts,

@@ -1,4 +1,5 @@
 import { blockType, type ArticleContent } from '../types/article.types';
+import { ActionRender } from './blocks/ActionRender';
 import { ChipListRender } from './blocks/ChipListRender';
 import { CompareRender } from './blocks/CompareRender';
 import { DataTableRender } from './blocks/DataTableRender';
@@ -60,6 +61,8 @@ function renderBlock(block: ArticleContent) {
       return <StepsRender block={block} />;
     case blockType.sources:
       return <SourcesRender block={block} />;
+    case blockType.action:
+      return <ActionRender block={block} />;
     default: {
       const unreachable: never = block;
       return unreachable;
