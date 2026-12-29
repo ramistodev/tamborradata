@@ -17,15 +17,3 @@ export const getCardEditions = ({ editions, person: { years } }: StoryContext) =
 
 export const getMyYear = ({ isMine, year }: NameEdition): string | null =>
   isMine ? String(year) : null;
-
-/** Says how many editions there are when the drawing only has a part of them. */
-export const getEditionsNote = (
-  { editions, t }: StoryContext,
-  shown: NameEdition[]
-): string | null =>
-  shown.length < editions.length
-    ? t('editions.shown', { shown: shown.length, total: editions.length })
-    : null;
-
-export const joinNotes = (...notes: (string | null)[]): string | null =>
-  notes.filter((note) => note !== null).join(' ') || null;

@@ -19,12 +19,12 @@ export function RankingContent({ ranking }: { ranking: StoryRanking }) {
             data-row
             data-mine={isMine || undefined}
             aria-current={isMine || undefined}
-            className={`grid grid-cols-[2.75rem_1fr_auto] items-center gap-x-3 rounded-xl px-4 story-display tabular-nums ${isMine ? 'bg-accent py-4 text-lg text-bg sm:text-2xl' : 'py-2.5 [@media(max-height:700px)]:py-1'}`}
+            className={`grid grid-cols-[2.75rem_minmax(0,1fr)_auto] items-center gap-x-3 rounded-xl px-4 story-display tabular-nums ${isMine ? 'bg-accent py-4 text-lg text-bg sm:text-2xl' : 'py-2.5 [@media(max-height:780px)]:py-1'}`}
           >
             <span className={isMine ? '' : 'text-text-tertiary'}>{formatNumber(rank)}</span>
             <span
               data-punch={isMine || undefined}
-              className={`py-1 [@media(max-height:700px)]:py-0 ${isMine ? 'wrap-break-word' : 'truncate'}`}
+              className={`py-1 [@media(max-height:780px)]:py-0 ${isMine ? 'wrap-break-word' : 'truncate'}`}
             >
               {label}
             </span>

@@ -5,19 +5,20 @@ import {
   cardColors,
   CENTER_X,
   CONTENT_WIDTH,
+  TITLE_GAP,
   MARGIN,
   TURN,
 } from './constants';
-import { drawFacts } from './drawFacts';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { drawSticker, fillCircle } from './shapes';
-import { drawNote, drawTitle } from './text';
-import { easeOut, phase, spring } from './timing';
+import { drawTitle } from './text';
+import { phase, spring } from './timing';
 import type { CardPainting } from './types';
 
-const DRUM_Y = 620;
+const DRUM_Y = 740;
 /** The drum leaves room for the signature. */
-const SCALE = 0.84;
+const SCALE = 0.78;
 const DRUM_RADIUS = 430;
 const SKIN_RADIUS = 372;
 const LUGS = 16;
@@ -27,7 +28,7 @@ const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
 
 /** Everyone the school took, on the skin of a drum, with the ones that share the name. */
 export function drawCrowdCard({ context, content, art, frame }: CardPainting<CrowdArt>) {
-  const { signature, headline, note, sticker, facts, fonts } = content;
+  const { signature, headline, sticker, facts, fonts } = content;
   const { progress, beat } = frame;
   const { total, highlighted } = art;
 
@@ -83,29 +84,20 @@ export function drawCrowdCard({ context, content, art, frame }: CardPainting<Cro
   drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
 
   context.fillStyle = cardColors.navy;
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1040,
+    y: 1105,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 106,
     maxLines: 3,
     family: fonts.title,
     ratio: phase(progress, 0.5, 0.85),
   });
-  if (note) {
-    context.fillStyle = '#44516f';
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 24,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
   if (sticker) {
     const scale = spring(phase(progress, 0.8, 1));
-    drawSticker(context, sticker, { x: 940, y: 900, scale, fonts });
+    drawSticker(context, sticker, { x: 940, y: 990, scale, fonts });
   }
 }

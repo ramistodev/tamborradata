@@ -3,12 +3,15 @@ import type { CardBuilder } from '../types';
 import { findSchool } from '../lib/buildSchoolPresence';
 import { formatNumber } from '../lib/format';
 import { hasMeaningfulSchoolRank } from '../lib/rules';
+import { getSchoolShareFacts } from './cardFacts';
+import { anonymousParts, buildSignature } from './signature';
 
 /** Everyone the school took to an edition of the person. */
 export const schoolCard: CardBuilder = (context) => {
-  const { person, schoolEditions, nameSchools, locale, t } = context;
+  const { person, editions, schoolEditions, nameSchools, locale, t } = context;
   const edition = schoolEditions.at(-1);
-  if (!edition) return null;
+  const whole = editions.find(({ year }) => year === edition?.year);
+  if (!edition || !whole) return null;
 
   const { name, school } = person;
   const { participants, sameName } = edition;
@@ -18,21 +21,27 @@ export const schoolCard: CardBuilder = (context) => {
 
   return {
     id: cardIds.school,
-    signature: { name: person.name, detail: null },
+    signature: buildSignature(context, anonymousParts.school),
     headline: t('card.crowd', { count: sameName.count, name, school: school.canonicalName }),
-    note: t('card.crowdNote', { total: participants }),
     sticker: isKnown
       ? { label: t('card.position'), value: formatNumber(presence.rank!, locale) }
       : null,
-    facts: isKnown
-      ? [
-          { label: t('card.total', { name }), value: formatNumber(presence.count, locale) },
-          {
-            label: t('card.editionsWith', { name }),
-            value: `${presence.editions}/${presence.totalEditions}`,
-          },
-        ]
-      : [],
+    facts: [
+      {
+        label: t('card.mySchoolIn', { year: String(edition.year) }),
+        value: formatNumber(participants, locale),
+      },
+      ...getSchoolShareFacts(context, whole, edition),
+      ...(isKnown
+        ? [
+            { label: t('card.inMySchool', { name }), value: formatNumber(presence.count, locale) },
+            {
+              label: t('card.editionsInMySchool', { name }),
+              value: `${presence.editions}/${presence.totalEditions}`,
+            },
+          ]
+        : []),
+    ],
     art: { type: cardArtTypes.crowd, total: participants, highlighted: sameName.count },
   };
 };

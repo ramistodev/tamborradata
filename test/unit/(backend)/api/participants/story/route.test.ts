@@ -15,7 +15,7 @@ vi.mock('@/app/(backend)/api/participants/story/[locale]/services/story.service'
 vi.mock('@/app/(backend)/lib/ratelimit/rateLimiter', () => ({ checkRateLimit: vi.fn() }));
 
 const PATH = '/api/participants/story/es';
-const body = { nameKey: 'ane garcia', schoolKey: 'school' };
+const body = { nameKey: 'ane garcia', schoolKey: 'school', includePossible: false };
 const context = routeContext({ locale: 'es' });
 
 describe('POST /api/participants/story/[locale]', () => {

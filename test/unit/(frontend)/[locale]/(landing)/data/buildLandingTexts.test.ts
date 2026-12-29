@@ -2,7 +2,11 @@ import { createTranslator } from 'next-intl';
 import { describe, expect, it } from 'vitest';
 
 import { buildLandingTexts } from '@/app/(frontend)/[locale]/(landing)/data/buildLandingTexts';
-import { makeGlobalOverview, makeLastOverview, makeOverviewResponse } from '@/test/fixtures/overview';
+import {
+  makeGlobalOverview,
+  makeLastOverview,
+  makeOverviewResponse,
+} from '@/test/fixtures/overview';
 import { messagesByLocale, type TestLocale } from '@/test/helpers/messages';
 
 function translator(locale: TestLocale) {
@@ -14,7 +18,7 @@ function translator(locale: TestLocale) {
 }
 
 const fallbackDescription =
-  'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de cada edición, y un buscador de participantes.';
+  'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de cada edición, buscador de participantes y Tamborradata Story.';
 
 describe('buildLandingTexts', () => {
   describe('es', () => {
@@ -24,7 +28,7 @@ describe('buildLandingTexts', () => {
       expect(buildLandingTexts(t, makeOverviewResponse())).toEqual({
         title: 'Tamborradata',
         description:
-          'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: participaciones, nombres y colegios de 2000 a 2025, y un buscador de participantes.',
+          'Archivo histórico y estadístico de la Tamborrada Infantil de Donostia: nombres y colegios de 2000 a 2025, buscador de participantes y Tamborradata Story.',
       });
     });
 

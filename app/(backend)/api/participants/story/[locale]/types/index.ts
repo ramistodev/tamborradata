@@ -18,6 +18,8 @@ export interface StoryParticipantRow {
   resolution: {
     primary_name: string;
     primary_name_key: string;
+    /** The given names, one unit each. */
+    name_keys: string[];
     surnames: string[];
     surname_keys: string[];
   };
@@ -108,6 +110,12 @@ export interface SchoolEdition {
   sameName: Standing;
 }
 
+/** Participants of a school in an edition. */
+export interface SchoolSize {
+  year: number;
+  participants: number;
+}
+
 /** A name or a surname in one school, with every edition together. */
 export interface SchoolPresence {
   schoolId: string;
@@ -147,12 +155,24 @@ export interface StoryContext {
   /** Names around this one in the person's school, with every edition together. */
   schoolNameRanking: StoryRankRow[];
   schoolEditions: SchoolEdition[];
+  /** Participants of the person's school in each edition with data for it. */
+  schoolHistory: SchoolSize[];
+  /** The schools of the focus edition, from the biggest to the smallest. */
+  focusSchools: StoryRankRow[];
+  /** With a rare name or rare surnames, the story needs something more. */
+  hasLittleToTell: boolean;
+  /** Initials of the names in the focus edition. Empty unless the name is a rare one. */
+  nameInitials: StoryRankRow[];
+  /** The same for the surnames. */
+  surnameInitials: StoryRankRow[];
   /** From the most to the least common. Empty when the split between them is not reliable. */
   surnames: SurnameTotal[];
   /** Surnames around the most common one, with every edition together. */
   surnameRanking: StoryRankRow[];
   /** The same in the person's school, around the most common one there. */
   schoolSurnameRanking: StoryRankRow[];
+  /** The cards cannot have what is needed to find the person. */
+  isAnonymous: boolean;
   random: Random;
   t: StoryTranslator;
 }
@@ -167,6 +187,22 @@ export type Random = () => number;
 export interface StoryChapter {
   question: StoryScene | null;
   scenes: StoryScene[];
+}
+
+export const storyTopics = {
+  name: 'name',
+  surnames: 'surnames',
+  school: 'school',
+} as const;
+
+export type StoryTopic = (typeof storyTopics)[keyof typeof storyTopics];
+
+/** Something of the person that most people cannot say. */
+export interface Trait {
+  topic: StoryTopic;
+  /** Told before the rest of its topic, which goes first in the story. */
+  isStriking: boolean;
+  scene: StoryScene;
 }
 
 /** Returns `null` when the data of the person cannot tell the card. */

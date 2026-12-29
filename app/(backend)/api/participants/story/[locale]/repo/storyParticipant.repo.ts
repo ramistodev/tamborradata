@@ -12,13 +12,13 @@ import type { StoryParticipantRow } from '../types';
 export async function getStoryParticipations({
   nameKey,
   schoolKey,
-}: StoryBody): Promise<StoryParticipantRow[]> {
+}: Pick<StoryBody, 'nameKey' | 'schoolKey'>): Promise<StoryParticipantRow[]> {
   const { data, error } = await supabaseClient
     .from(tables.participants)
     .select(
       `year,
        school:schools!inner(id, canonical_name, school_key),
-       resolution:participant_name_resolutions!inner(primary_name, primary_name_key, surnames, surname_keys)`
+       resolution:participant_name_resolutions!inner(primary_name, primary_name_key, name_keys, surnames, surname_keys)`
     )
     .eq('name_key', nameKey)
     .eq('school.school_key', schoolKey)

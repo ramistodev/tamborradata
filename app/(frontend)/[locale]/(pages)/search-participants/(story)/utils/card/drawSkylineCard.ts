@@ -1,14 +1,14 @@
 import type { SkylineArt, SkylinePoint } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, MARGIN } from './constants';
-import { drawFacts } from './drawFacts';
+import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, TITLE_GAP, MARGIN } from './constants';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { fillCircle } from './shapes';
-import { drawNote, drawTitle, setTitleFont } from './text';
+import { drawTitle, setTitleFont } from './text';
 import { easeOut, phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const BASE_Y = 930;
-const HIGHEST = 460;
+const BASE_Y = 1000;
+const HIGHEST = 400;
 /** The line reaches the sides of the card, so what is missing goes on out of it. */
 const FADE_WIDTH = 240;
 
@@ -20,7 +20,7 @@ interface Position {
 
 /** The name through the editions, as mountains, with the ones of the person marked. */
 export function drawSkylineCard({ context, content, art, frame }: CardPainting<SkylineArt>) {
-  const { signature, headline, note, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { points, hasBefore, hasAfter } = art;
   const max = Math.max(...points.map(({ value }) => value ?? 0)) || 1;
@@ -84,26 +84,17 @@ export function drawSkylineCard({ context, content, art, frame }: CardPainting<S
   drawSignature(context, signature, { fonts, color: cardColors.white, progress });
 
   context.fillStyle = cardColors.white;
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1070,
+    y: 1120,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 116,
     maxLines: 3,
     family: fonts.title,
     ratio: phase(progress, 0.45, 0.85),
   });
-  if (note) {
-    context.fillStyle = cardColors.sky;
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 20,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.white, progress });
 }
 

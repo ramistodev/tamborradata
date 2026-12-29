@@ -1,9 +1,11 @@
 import { matchTypes, ParticipantsResponse } from '../../../../types/api/participants.types';
 import { Match } from '../types';
 
+type GroupedRecord = Omit<ParticipantsResponse, 'story'>;
+
 /** One record per distinct name, with its participations from the latest year to the oldest. */
-export function groupRecords(matches: Match[]): ParticipantsResponse[] {
-  const records = new Map<string, ParticipantsResponse>();
+export function groupRecords(matches: Match[]): GroupedRecord[] {
+  const records = new Map<string, GroupedRecord>();
 
   for (const { candidate, matchType } of matches) {
     const record = records.get(candidate.nameKey) ?? {

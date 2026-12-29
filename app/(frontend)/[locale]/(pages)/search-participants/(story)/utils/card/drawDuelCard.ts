@@ -8,14 +8,16 @@ import {
   MARGIN,
   TURN,
 } from './constants';
+import { drawFacts } from './drawFacts';
+import { drawSignature } from './drawSignature';
 import { getEdgeAlpha } from './edges';
 import { fillCircle } from './shapes';
-import { drawNote, fitTitle, revealLine, setTextFont } from './text';
+import { fitTitle, revealLine, setTextFont } from './text';
 import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
 const BAND_HEIGHT = 180;
-const NAME_SIZE = 230;
+const NAME_SIZE = 190;
 
 interface SideLayout {
   /** Edge of the band the bars grow from. */
@@ -33,19 +35,19 @@ interface SideLayout {
 
 /** The surnames face to face, with their editions growing from the band of the person between them. */
 export function drawDuelCard({ context, content, art, frame }: CardPainting<DuelArt>) {
-  const { headline, note, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress } = frame;
   const isAlone = art.sides.length === 1;
-  const bandY = isAlone ? 1460 : 865;
+  const bandY = isAlone ? 1300 : 990;
   const max = Math.max(1, ...art.sides.flatMap(({ points }) => points ?? []).map((p) => p.value));
 
   const layouts: SideLayout[] = [
     {
       base: bandY,
       direction: -1,
-      height: bandY - 480,
-      nameY: 262,
-      detailY: 340,
+      height: bandY - 750,
+      nameY: 548,
+      detailY: 616,
       text: cardColors.navy,
       bar: cardColors.blue,
       background: cardColors.sky,
@@ -53,9 +55,9 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
     {
       base: bandY + BAND_HEIGHT,
       direction: 1,
-      height: 330,
-      nameY: 1540,
-      detailY: 1606,
+      height: 220,
+      nameY: 1550,
+      detailY: 1618,
       text: cardColors.white,
       bar: cardColors.light,
       background: cardColors.navy,
@@ -74,6 +76,8 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
     drawName(context, side, layout, fonts, progress);
   });
 
+  drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
+
   context.fillStyle = cardColors.mine;
   context.fillRect(0, bandY, CARD_WIDTH * phase(progress, 0, 0.25), BAND_HEIGHT);
   context.fillStyle = cardColors.navy;
@@ -82,21 +86,12 @@ export function drawDuelCard({ context, content, art, frame }: CardPainting<Duel
   const middle = bandY + BAND_HEIGHT / 2 + size * 0.34;
   revealLine(context, headline, CENTER_X, middle, size, phase(progress, 0.1, 0.4));
   context.textAlign = 'left';
-  if (note) {
-    context.fillStyle = cardColors.sky;
-    drawNote(context, note, {
-      x: MARGIN,
-      y: isAlone ? 1706 : 1684,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: phase(progress, 0.75, 1),
-    });
-  }
+  drawFacts(context, facts, { fonts, color: cardColors.white, progress });
 }
 
 function drawName(
   context: CanvasRenderingContext2D,
-  { label, detail, best }: DuelSide,
+  { label, detail, best, mine }: DuelSide,
   { nameY, detailY, text }: SideLayout,
   fonts: { title: string; text: string },
   progress: number
@@ -106,10 +101,19 @@ function drawName(
   revealLine(context, label, MARGIN, nameY, size, phase(progress, 0.05, 0.4));
   setTextFont(context, 46, fonts.text, 700);
   revealLine(context, detail, MARGIN, detailY, 46, phase(progress, 0.3, 0.6));
-  if (best) {
-    setTextFont(context, 40, fonts.text);
-    revealLine(context, best, MARGIN, detailY + 56, 40, phase(progress, 0.4, 0.7));
-  }
+  setTextFont(context, 40, fonts.text);
+  [best, mine]
+    .filter((line) => line !== null)
+    .forEach((line, index) =>
+      revealLine(
+        context,
+        line,
+        MARGIN,
+        detailY + 56 + index * 54,
+        40,
+        phase(progress, 0.4 + index * 0.1, 0.7 + index * 0.1)
+      )
+    );
 }
 
 function drawBars(

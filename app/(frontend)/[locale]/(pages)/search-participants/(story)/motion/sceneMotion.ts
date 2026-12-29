@@ -40,16 +40,21 @@ export const punch = (targets: gsap.TweenTarget, stagger = 0) =>
   );
 
 /**
- * The lines are fixed first: with the width changing, the words would jump between them. They are let
- * go at the end, so the title wraps again when the screen changes.
+ * Fixes the lines of a title before a `punch`: with the width changing, the words would jump between
+ * them. They have to be let go at the end, so the title wraps again when the screen changes.
  */
+export function fixLines(titles: HTMLElement[]): SplitText {
+  const split = SplitText.create(titles, { type: 'lines' });
+  gsap.set(split.lines, { whiteSpace: 'nowrap' });
+  return split;
+}
+
 const punchTitle: Phase = (stage) => {
   const titles = find(stage, 'title');
   if (titles.length === 0) return gsap.timeline();
 
-  const split = SplitText.create(titles, { type: 'lines' });
+  const split = fixLines(titles);
   const { lines } = split;
-  gsap.set(lines, { whiteSpace: 'nowrap' });
 
   return gsap
     .timeline({ onComplete: () => split.revert() })

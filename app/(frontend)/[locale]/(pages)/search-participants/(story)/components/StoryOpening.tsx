@@ -1,11 +1,11 @@
-import type { CSSProperties, MouseEvent } from 'react';
+import type { MouseEvent } from 'react';
 import { useFormatter, useTranslations } from 'next-intl';
 import { Icons } from '../../../../components/Icons';
 import { useArrowKeys } from '../hooks/useArrowKeys';
 import { useStoryOpening } from '../hooks/useStoryOpening';
-import { fieldColors } from '../utils/drawDotField';
 import { GROUPED } from '../utils/groupedNumbers';
 import { isTapToContinue } from '../utils/isTapToContinue';
+import { nightColors } from '../utils/tones';
 import { Drum } from './Drum';
 
 interface StoryOpeningProps {
@@ -21,14 +21,7 @@ interface StoryOpeningProps {
   onClose: () => void;
 }
 
-/** Always at night, with any theme: the dots are the light. */
-const NIGHT = {
-  '--bg': fieldColors.background,
-  '--text': '#ffffff',
-  '--accent': '#4d8cff',
-} as CSSProperties;
-
-const TITLE = 'story-display text-[clamp(4rem,17vw,6.5rem)] [@media(max-height:700px)]:text-6xl';
+const TITLE = 'story-display text-[clamp(4rem,17vw,6.5rem)] [@media(max-height:780px)]:text-6xl';
 
 /** How a story starts, with what the page already knew, while the rest arrives. */
 export function StoryOpening({ totals, years, isReady, onFinish, onClose }: StoryOpeningProps) {
@@ -52,7 +45,7 @@ export function StoryOpening({ totals, years, isReady, onFinish, onClose }: Stor
   return (
     <div
       ref={rootRef}
-      style={NIGHT}
+      style={nightColors}
       onClick={handleTap}
       className="relative flex h-full cursor-pointer flex-col bg-bg text-text select-none"
     >
@@ -101,13 +94,13 @@ export function StoryOpening({ totals, years, isReady, onFinish, onClose }: Stor
         className="absolute bottom-5 left-1/2 z-10 flex -translate-x-1/2 cursor-pointer flex-col items-center gap-1 rounded-xl px-3 pt-2 text-sm"
       >
         <Drum
-          className={`w-20 [@media(max-height:700px)]:w-14 ${isWaiting ? 'animate-bounce motion-reduce:animate-none' : ''}`}
+          className={`w-20 [@media(max-height:780px)]:w-14 ${isWaiting ? 'animate-bounce motion-reduce:animate-none' : ''}`}
         />
         {isWaiting ? t('opening.waiting') : t('opening.tap')}
       </button>
 
       <p aria-live="polite" className="sr-only">
-        {isZoomed && `${mine} ${format.list(years.map(String))}`}
+        {isZoomed && `${mine}, ${format.list(years.map(String))}`}
       </p>
     </div>
   );

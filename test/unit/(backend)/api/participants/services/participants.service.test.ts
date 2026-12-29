@@ -36,6 +36,7 @@ describe('participantsService', () => {
           { url: 'https://example.org/2024', year: 2024 },
           { url: null, year: 2023 },
         ],
+        story: { nameKeys: ['ane garcia lopez'], years: [2023, 2024], possible: null },
       },
     ]);
   });
@@ -119,6 +120,30 @@ describe('participantsService', () => {
       ['ane garcia lopez', 'exact'],
       ['ane miren garcia lopez', 'compatible'],
     ]);
+  });
+
+  it('reads the rest of the spellings when the first given name was not typed', async () => {
+    const whole = makeParticipantRow({
+      name: 'Ane Miren Garcia Lopez',
+      name_key: 'ane miren garcia lopez',
+      resolution: { name_keys: ['ane', 'miren'], surname_keys: ['garcia', 'lopez'] },
+    });
+    vi.mocked(fetchParticipants)
+      .mockResolvedValueOnce([whole])
+      .mockResolvedValueOnce([
+        whole,
+        makeParticipantRow({
+          name: 'Ane Garcia',
+          name_key: 'ane garcia',
+          year: 2025,
+          resolution: { name_keys: ['ane'], surname_keys: ['garcia'] },
+        }),
+      ]);
+
+    const [{ story }] = await participantsService(['miren', 'garcia'], 'sk');
+
+    expect(fetchParticipants).toHaveBeenLastCalledWith(['miren', 'garcia', 'ane'], 'sk');
+    expect(story.possible).toEqual({ name: 'Ane Garcia', years: [2025] });
   });
 
   it('propagates a repo rejection unchanged', async () => {

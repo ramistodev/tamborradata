@@ -16,6 +16,15 @@ function checkKey(value: unknown, field: string): string {
   return key;
 }
 
+/** A page opened before this existed does not send it. */
+function checkIncludePossible(value: unknown): boolean {
+  if (value !== undefined && typeof value !== 'boolean') {
+    throw new ValidationError("The 'includePossible' parameter must be a boolean");
+  }
+
+  return value ?? false;
+}
+
 export function checkStoryParams(locale: string, body: unknown): StoryParams {
   if (!isLocale(locale)) {
     throw new ValidationError("The 'locale' parameter must be one of: es, eu, en");
@@ -25,11 +34,12 @@ export function checkStoryParams(locale: string, body: unknown): StoryParams {
     throw new ValidationError('The request body must be a JSON object');
   }
 
-  const { nameKey, schoolKey } = body as Record<string, unknown>;
+  const { nameKey, schoolKey, includePossible } = body as Record<string, unknown>;
 
   return {
     locale,
     nameKey: checkKey(nameKey, 'nameKey'),
     schoolKey: checkKey(schoolKey, 'schoolKey'),
+    includePossible: checkIncludePossible(includePossible),
   };
 }

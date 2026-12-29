@@ -5,9 +5,9 @@ export default {
   metadata: {
     title: 'Bilatu Donostiako Haur Danborradako parte-hartzaileak',
     description:
-      'Bilatu Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera, eta jakin zein urtetan atera ziren. Edizioak: {startYear}-{endYear}.',
+      'Bilatu Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera, jakin zein urtetan atera ziren ({startYear}-{endYear}) eta ireki haien Story partekatzeko.',
     descriptionFallback:
-      'Bilatu Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera, eta jakin zein urtetan atera ziren, jatorrizko iturrirako estekarekin.',
+      'Bilatu Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera, jakin zein urtetan atera ziren eta ireki haien Story partekatzeko.',
   },
   hero: {
     titleLine1: 'Bilatu parte-hartzailea',
@@ -94,15 +94,22 @@ export default {
     noData: 'Daturik ez',
     partial: 'Datu osatugabeak',
     mine: 'Parte hartu zenuen',
+    possible: {
+      title: '{name} ere bazara?',
+      text: 'Izen horretako norbait ageri da zure ikastetxean, bigarren abizenik gabe ({years}). Zu bazara, zure historiari gehituko diogu.',
+      yes: 'Bai, ni naiz',
+      no: 'Ez, ez naiz ni',
+    },
     opening: {
       total: 'parte-hartze Haur Danborradan, {from} eta {to} artean. Puntu bakoitza bat da.',
-      mine: '{count, plural, =1 {Bat zurea da.} =2 {Bi zureak dira.} =3 {Hiru zureak dira.} other {# zureak dira.}}',
+      mine: '{count, plural, =1 {Bat zurea da} =2 {Bi zureak dira} =3 {Hiru zureak dira} other {# zureak dira}}',
       tap: 'Ukitu',
       waiting: 'Une bat…',
     },
     card: {
       title: 'Aukeratu zure txartela',
       text: 'Bakoitzak gauza desberdin bat erakusten du. Aukeratu bat gordetzeko edo partekatzeko.',
+      anonymous: 'Txartela anonimo egin',
       download: 'Deskargatu',
       share: 'Partekatu',
       choose: 'Zer egin nahi duzu zure txartelarekin?',
@@ -172,12 +179,12 @@ export default {
   structuredData: {
     home: 'Hasiera',
     keywords:
-      'Haur Danborradako parte-hartzaileak bilatu, parte-hartzearen historia, Donostiako Haur Danborrada, danborrerok eta kantinerak, ikastetxeen araberako parte-hartzea, Diario Vasco',
+      'Haur Danborradako parte-hartzaileak bilatu, Tamborradata Story, Danborradako laburpen pertsonala, parte-hartzearen historia, Donostiako Haur Danborrada, danborrerok eta kantinerak, ikastetxeen araberako parte-hartzea, Diario Vasco',
     appName: 'Haur Danborradako parte-hartzaileen bilatzailea',
     appDescription:
-      'Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera bilatzeko eta zein urtetan atera ziren kontsultatzeko web tresna. Edizioak: {startYear}-{endYear}.',
+      'Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera bilatzeko eta zein urtetan atera ziren kontsultatzeko web tresna. Edizioak: {startYear}-{endYear}. Tamborradata Story ere badu, parte-hartzaile bakoitzaren laburpen interaktiboa, Spotify Wrapped-en estilokoa, partekatzeko irudi batekin.',
     appDescriptionFallback:
-      'Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera bilatzeko eta zein urtetan atera ziren kontsultatzeko web tresna.',
+      'Donostiako Haur Danborradako parte-hartzaileak izenaren eta ikastetxearen arabera bilatzeko eta zein urtetan atera ziren kontsultatzeko web tresna. Tamborradata Story ere badu, parte-hartzaile bakoitzaren laburpen interaktiboa, Spotify Wrapped-en estilokoa, partekatzeko irudi batekin.',
   },
   faq: {
     kicker: 'Maiz egindako galderak',
@@ -188,15 +195,15 @@ export default {
         answer:
           'Pertsona bat urteetan zehar Donostiako Haur Danborradaren zein edizioetan agertzen den egiaztatu dezakezu. Emaitza bakoitzak argitaratu zen moduko izena, ikastetxea, parte-hartze urteak eta parte-hartze hori zein iturritatik lortu zen erakusten duen esteka erakusten ditu.',
       },
+      story: {
+        question: 'Zer da Tamborradata Story?',
+        answer:
+          'Pertsona batek Donostiako Haur Danborradan izan duen parte-hartzearen laburpen interaktiboa da, Spotify Wrapped-en estilokoa. Bilatu haren izena, sakatu “Ikusi zure historia” eta jakin zein urtetan atera zen eta zenbat errepikatzen diren haren izena eta abizenak. Amaieran, haren datuak dituen irudi bat gorde edo parteka dezakezu. Doakoa da eta ez da izena eman behar.',
+      },
       requirements: {
         question: 'Zer behar dut norbait bilatzeko?',
         answer:
-          'Idatzi gutxienez hiru hitz (adibidez, izena eta bi abizenak) eta aukeratu ikastetxea. Letra larriek eta azentuek ez dute axolarik. Pertsonak bi izen baditu, bigarrena idatzi gabe utz dezakezu.',
-      },
-      whySchool: {
-        question: 'Zergatik aukeratu behar dut ikastetxe bat?',
-        answer:
-          'Parte-hartzaileen artean izen eta abizen asko errepikatzen direlako, eta ikastetxeari esker pertsonak bereiz daitezkeelako. Bilaketa aukeratzen duzun ikastetxearen barruan soilik egiten da; horrela, emaitzak zehatzagoak dira eta interesatzen zaizun ikastetxeko pertsonak soilik agertzen dira.',
+          'Idatzi gutxienez hiru hitz (adibidez, izena eta bi abizenak) eta aukeratu ikastetxea. Letra larriek eta azentuek ez dute axolarik. Pertsonak bi izen baditu, bigarrena idatzi gabe utz dezakezu. Ikastetxeak izen bereko pertsonak bereizteko balio du.',
       },
       matchTypes: {
         question:

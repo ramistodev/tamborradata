@@ -29,26 +29,27 @@ const order = [
   'topSchool',
   'when',
   'find',
-  'register',
+  'story',
   'years',
   'notFound',
   'sources',
+  'thanks',
   'updates',
   'participation',
   'correction',
   'openSource',
 ];
-const fixedKeys = ['when', 'find', 'register', 'notFound', 'sources', 'participation', 'openSource'];
+const fixedKeys = ['when', 'find', 'story', 'notFound', 'sources', 'thanks', 'participation', 'openSource'];
 
 describe('buildLandingFaqs', () => {
   const { t, format, count } = tools('es');
   const answerOf = (key: string, overview: Parameters<typeof buildLandingFaqs>[2]) =>
     buildLandingFaqs(t, format, overview)[order.indexOf(key)].answer;
 
-  it('returns fifteen items in the documented order', () => {
+  it('returns sixteen items in the documented order', () => {
     const items = buildLandingFaqs(t, format, makeOverviewResponse());
 
-    expect(items).toHaveLength(15);
+    expect(items).toHaveLength(16);
     expect(items.map((item) => item.question)).toEqual(order.map((key) => t(`${key}.question`)));
   });
 
@@ -192,7 +193,7 @@ describe('buildLandingFaqs', () => {
     ])('returns non-empty questions and answers %s', (_name, overview) => {
       const items = buildLandingFaqs(localized.t, localized.format, overview);
 
-      expect(items).toHaveLength(15);
+      expect(items).toHaveLength(16);
       for (const item of items) {
         expect(typeof item.question).toBe('string');
         expect(item.question.length).toBeGreaterThan(0);

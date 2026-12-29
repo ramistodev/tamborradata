@@ -40,12 +40,12 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: () =>
-        'El primer obstáculo es que los datos no cubren todos los años. Tamborradata tiene dieciséis ediciones, las de 2008, 2011 a 2020 y 2022 a 2026, y no hay registros de 2009, 2010 ni 2021. Por eso el primer salto de Nora aparece de golpe: en 2008 era el puesto 73, con 14 participantes, y en 2011 ya era el 25, con 30. En tres años, más del doble.',
+        'El primer obstáculo es que los datos no cubren todos los años. Tamborradata tiene dieciséis ediciones, las de 2008, 2011 a 2020 y 2022 a 2026, y no hay registros de 2009, 2010 ni 2021. Por eso el primer salto de Nora aparece de golpe: en 2008 era el puesto 73, con 14 participantes, y en 2011 ya era el 25, con 41. En tres años, casi el triple.',
     },
     {
       kind: 'text',
       text: () =>
-        `Después el ascenso se vuelve más gradual. En 2013 Nora era la 16.ª, con 55 participantes, y repitió puesto y cifra en 2014. En ${figures.top10Year} entró por primera vez entre los diez primeros: novena, con 65. Desde 2008 había subido ${figures.placesClimbed2015} puestos.`,
+        `Después el ascenso se vuelve más gradual. En 2013 Nora era la 14.ª, con 54 participantes, y en 2014, la 16.ª, con 55. En ${figures.top10Year} entró por primera vez entre los diez primeros: novena, con 65. Desde 2008 había subido ${figures.placesClimbed2015} puestos.`,
     },
 
     heading('Una competidora para Ane y Jon'),
@@ -62,7 +62,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Tras el hueco de 2021 llegó una edición muy distinta. La de 2022 fue excepcional, con ${figures.y2022.companies} compañías y ${f.int(figures.y2022.participants)} participantes, frente a las ${figures.y2020.companies} compañías y los ${f.int(figures.y2020.participants)} participantes de 2020. En ella Nora fue primera por primera vez, con ${figures.y2022.nora} participantes frente a los ${figures.y2022.ane} de Ane. Dos participantes de diferencia no bastan para hablar de relevo, y los datos lo confirman: en 2023 y 2024 Ane volvió a quedar por delante, con 118 frente a 106 y con 114 frente a 103.`,
+        `Tras el hueco de 2021 llegó una edición muy distinta. La de 2022 fue excepcional, con ${figures.y2022.companies} compañías y ${f.int(figures.y2022.participants)} participantes, frente a las ${figures.y2020.companies} compañías y los ${f.int(figures.y2020.participants)} participantes de 2020. En ella Nora fue primera por primera vez, con ${figures.y2022.nora} participantes frente a los ${figures.y2022.ane} de Ane. Dos participantes de diferencia no bastan para hablar de relevo, y los datos lo confirman: en 2023 y 2024 Ane volvió a quedar por delante, con 116 frente a 105 y con 114 frente a 103.`,
     },
     text(
       'La confirmación llegó en 2025. Nora fue primera con 101 participantes y Ane, segunda, con 93. En 2026 el primer puesto se repitió con la cifra más alta de toda la serie de Nora: 110 frente a 99. Esta vez no había una edición reducida de por medio.'
@@ -115,7 +115,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Hay un detalle más. Entre 2008 y 2013 Nora pasó de 14 a 55 participantes, pero ese aumento coincide con su llegada a compañías nuevas y no con más participantes en cada una: la media apenas cambió, de ${f.decimal(figures.perCompany2008, 2)} por compañía a ${f.decimal(figures.perCompany2013, 2)}. En esos años el nombre crecía pasando de una compañía a otra. A partir de 2013 ocurrió lo contrario: ya estaba en casi todas y lo que creció fue el número de Noras dentro de cada una, hasta ${f.decimal(figures.perCompany2020, 2)} en 2020 y ${f.decimal(figures.perCompany2026, 2)} en 2026.`,
+        `Hay un detalle más. Entre 2008 y 2013 Nora pasó de 14 a 54 participantes, pero ese aumento coincide con su llegada a compañías nuevas y no con más participantes en cada una: la media apenas cambió, de ${f.decimal(figures.perCompany2008, 2)} por compañía a ${f.decimal(figures.perCompany2013, 2)}. En esos años el nombre crecía pasando de una compañía a otra. A partir de 2013 ocurrió lo contrario: ya estaba en casi todas y lo que creció fue el número de Noras dentro de cada una, hasta ${f.decimal(figures.perCompany2020, 2)} en 2020 y ${f.decimal(figures.perCompany2026, 2)} en 2026.`,
     },
     highlight('Primero se extendió; después se afianzó.'),
 
@@ -234,15 +234,15 @@ const copy: ArticleCopy = {
     heading: 'Datos utilizados',
     blocks: [
       (f) =>
-        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021), y recuentos agregados sobre las participaciones de esas ediciones. Consulta del 9 de noviembre de 2026, sobre las versiones publicadas el 18 de octubre de 2026.`,
+        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021), y recuentos agregados sobre las participaciones de esas ediciones. Consulta del 29 de diciembre de 2026, sobre las versiones publicadas el 13 de diciembre de 2026 (la de 2008, el 18 de octubre).`,
       (f) =>
-        `**Qué cuenta cada cifra.** Se cuentan participaciones, no personas: quien desfila varios años aparece varias veces. Cada participante cuenta una vez por su nombre principal, y los nombres compuestos cuentan por el primero. Los datos no llevan tildes ni eñes (por ejemplo, «Inigo»). Las clasificaciones son las publicadas. Con el mismo número de participantes, el orden lo fija la publicación: en 2008 cuatro nombres reunían 14 participantes y el de Nora es el último de ese grupo, el puesto 73, con 69 nombres por encima; ocurre algo parecido en 2013, 2015 y 2017. Las listas publicadas suman ${f.int(4012)} nombres identificados en 2008 y ${f.int(5276)} en 2026, de ${f.int(figures.y2008.participants)} y ${f.int(figures.y2026.participants)} participantes.`,
+        `**Qué cuenta cada cifra.** Se cuentan participaciones, no personas: quien desfila varios años aparece varias veces. Cada participante cuenta una vez por su nombre principal, y los nombres compuestos cuentan por el primero. Los datos no llevan tildes ni eñes (por ejemplo, «Inigo»). Las clasificaciones son las publicadas. Con el mismo número de participantes, el orden lo fija la publicación: en 2008 cuatro nombres reunían 14 participantes y el de Nora es el último de ese grupo, el puesto 73, con 69 nombres por encima; ocurre algo parecido en 2013, 2015 y 2017. Las listas publicadas suman ${f.int(4012)} nombres identificados en 2008 y ${f.int(5285)} en 2026, de ${f.int(figures.y2008.participants)} y ${f.int(figures.y2026.participants)} participantes.`,
       () =>
-        '**Qué es una compañía.** Cada una de las entidades registradas en Tamborradata: colegios, ikastolas y otras agrupaciones. En 2026 son 43; el número varía por edición (45 en 2011, 2023 y 2024; 25 en 2012 y 26 en 2022). Un nombre «encabeza» una compañía cuando reúne más participantes que ningún otro; si hay empate, se dice. Ane lidera en solitario tres compañías y comparte el primer puesto en otras dos; Nora lidera en solitario cuatro. El puesto de Nora dentro de cada compañía, en el gráfico, deja que los empates compartan puesto.',
+        '**Qué es una compañía.** Cada una de las entidades registradas en Tamborradata: colegios, ikastolas y otras agrupaciones. En 2026 son 43; el número varía por edición (45 en 2023 y 2024; 25 en 2012 y 26 en 2022). Un nombre «encabeza» una compañía cuando reúne más participantes que ningún otro; si hay empate, se dice. Ane lidera en solitario tres compañías y comparte el primer puesto en otras dos; Nora lidera en solitario cuatro. El puesto de Nora dentro de cada compañía, en el gráfico, deja que los empates compartan puesto.',
       () =>
-        '**Cómo se comparan los favoritos de las compañías.** Se toman las 41 compañías presentes en las cuatro ediciones de 2023 a 2026, se suman las cuatro ediciones y se calculan los diez nombres más repetidos de cada una (los empates en el décimo puesto se resuelven por orden alfabético). Se cuentan los nombres que comparten las 820 parejas posibles de compañías. Para el reparto al azar se reasignan los participantes entre las mismas compañías, respetando el tamaño de cada una, y se repite el cálculo: tres repeticiones dieron entre 4,1 y 4,2 nombres en común.',
+        '**Cómo se comparan los favoritos de las compañías.** Se toman las 41 compañías presentes en las cuatro ediciones de 2023 a 2026, se suman las cuatro ediciones y se calculan los diez nombres más repetidos de cada una (los empates en el décimo puesto se resuelven por orden alfabético). Se cuentan los nombres que comparten las 820 parejas posibles de compañías. Para el reparto al azar se reasignan los participantes entre las mismas compañías, respetando el tamaño de cada una, y se repite el cálculo: doscientas repeticiones dieron una media de 4,1 nombres en común (entre 3,7 y 4,4).',
       () =>
-        '**Límites.** Los datos no recogen la edad, el género ni el origen de los participantes, ni las razones de cada familia. Las ediciones de 2012 y 2022 son más pequeñas (2768 y 2849 participantes) y sus comparaciones, más inestables. Las tablas de Eustat que hemos podido comprobar cubren solo los nacidos de 2022 a 2025 y muestran los puestos, no los nacimientos por territorio. No hemos podido comprobar una entrada de Euskaltzaindia sobre el nombre ni una serie anterior de nacimientos, así que no medimos desfases ni explicamos causas.',
+        '**Límites.** Los datos no recogen la edad, el género ni el origen de los participantes, ni las razones de cada familia. La edición de 2012 está incompleta (2768 participantes) y la de 2022 fue más pequeña (2853), así que sus comparaciones son más inestables. Las tablas de Eustat que hemos podido comprobar cubren solo los nacidos de 2022 a 2025 y muestran los puestos, no los nacimientos por territorio. No hemos podido comprobar una entrada de Euskaltzaindia sobre el nombre ni una serie anterior de nacimientos, así que no medimos desfases ni explicamos causas.',
       (f) =>
         `**Privacidad.** Solo se publican agregados; no hay ninguna cifra de participantes inferior a 5 (la menor que aparece es ${f.int(figures.smallestFigure)}). Cuando un recuento por compañía y edición es menor, se muestra solo como empate o no se muestra.`,
     ],

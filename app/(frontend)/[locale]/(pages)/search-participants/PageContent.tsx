@@ -14,7 +14,7 @@ export function PageContent({
   overview: OverviewResponse | null;
 }) {
   return (
-    <div className="md:w-3/4 lg:w-2/3 w-full flex flex-col gap-20 px-4 sm:px-5 pb-5 pt-8 md:pt-15">
+    <div className="md:w-3/4 lg:w-2/3 w-full flex flex-col gap-20 px-4 sm:px-5 py-10 md:pt-15">
       <div className="flex flex-col gap-6">
         <Hero />
         <StoryTotalsProvider totals={overview?.globalPeriod}>

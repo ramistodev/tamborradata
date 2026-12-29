@@ -17,7 +17,7 @@ export function TimelineInputView({
           aria-pressed={year === answer}
           aria-disabled={answer !== undefined}
           onClick={() => onAnswer(year)}
-          className={`rounded-xl border-2 py-4 story-display text-xl transition-[background-color,border-color,scale] ${getChoiceStyles(year, solution, answer)}`}
+          className={`rounded-xl border-2 py-4 [@media(max-height:600px)]:py-2.5! story-display text-xl transition-[background-color,border-color,scale] ${getChoiceStyles(year, solution, answer)}`}
         >
           {year}
         </button>

@@ -3,9 +3,9 @@ const search = {
   metadata: {
     title: 'Buscar participante de la Tamborrada Infantil de Donostia',
     description:
-      'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio y mira en qué años salieron. Ediciones de {startYear} a {endYear}.',
+      'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio, mira en qué años salieron ({startYear}-{endYear}) y abre su Story para compartirla.',
     descriptionFallback:
-      'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio y mira en qué años salieron, con enlace a la fuente original.',
+      'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio, mira en qué años salieron y abre su Story para compartirla.',
   },
   hero: {
     titleLine1: 'Buscar participante',
@@ -93,15 +93,22 @@ const search = {
     noData: 'Sin datos',
     partial: 'Datos incompletos',
     mine: 'Participaste',
+    possible: {
+      title: '¿Eres también {name}?',
+      text: 'En {years} salió alguien con ese nombre en tu colegio, sin el segundo apellido. Si eres tú, lo sumamos a tu historia.',
+      yes: 'Sí, soy yo',
+      no: 'No, no soy yo',
+    },
     opening: {
       total: 'participaciones en la Tamborrada Infantil entre {from} y {to}. Cada punto es una.',
-      mine: '{count, plural, =1 {Una es tuya.} =2 {Dos son tuyas.} =3 {Tres son tuyas.} other {# son tuyas.}}',
+      mine: '{count, plural, =1 {Una es tuya} =2 {Dos son tuyas} =3 {Tres son tuyas} other {# son tuyas}}',
       tap: 'Toca',
       waiting: 'Un momento…',
     },
     card: {
       title: 'Elige tu tarjeta',
       text: 'Cada una enseña algo distinto. Elige una para guardarla o compartirla.',
+      anonymous: 'Hacer anónima la tarjeta',
       download: 'Descargar',
       share: 'Compartir',
       choose: '¿Qué quieres hacer con tu tarjeta?',
@@ -172,12 +179,12 @@ const search = {
   structuredData: {
     home: 'Inicio',
     keywords:
-      'buscar participantes Tamborrada Infantil, historial de participación, Tamborrada Infantil Donostia, tamborreros y cantineras, participación por colegio, Diario Vasco',
+      'buscar participantes Tamborrada Infantil, Tamborradata Story, resumen personal de la Tamborrada, historial de participación, Tamborrada Infantil Donostia, tamborreros y cantineras, participación por colegio, Diario Vasco',
     appName: 'Buscador de participantes de la Tamborrada Infantil',
     appDescription:
-      'Herramienta web para buscar participantes de la Tamborrada Infantil de Donostia por nombre y colegio y consultar en qué años salieron. Ediciones de {startYear} a {endYear}.',
+      'Herramienta web para buscar participantes de la Tamborrada Infantil de Donostia por nombre y colegio y consultar en qué años salieron. Ediciones de {startYear} a {endYear}. Incluye Tamborradata Story, un resumen interactivo de cada participante al estilo de Spotify Wrapped, con una tarjeta para compartir.',
     appDescriptionFallback:
-      'Herramienta web para buscar participantes de la Tamborrada Infantil de Donostia por nombre y colegio y consultar en qué años salieron.',
+      'Herramienta web para buscar participantes de la Tamborrada Infantil de Donostia por nombre y colegio y consultar en qué años salieron. Incluye Tamborradata Story, un resumen interactivo de cada participante al estilo de Spotify Wrapped, con una tarjeta para compartir.',
   },
   faq: {
     kicker: 'Preguntas frecuentes',
@@ -188,15 +195,15 @@ const search = {
         answer:
           'Puedes comprobar en qué ediciones de la Tamborrada Infantil de Donostia aparece una persona a lo largo de los años. Cada resultado muestra el nombre tal y como se publicó, el colegio, los años de participación y un enlace a la fuente de donde se obtuvo esa participación.',
       },
+      story: {
+        question: '¿Qué es Tamborradata Story?',
+        answer:
+          'Es un resumen interactivo de la participación de una persona en la Tamborrada Infantil de Donostia, al estilo de Spotify Wrapped. Busca su nombre, pulsa “Ver tu historia” y descubre en qué años salió y cuánto se repiten su nombre y sus apellidos. Al final puedes guardar o compartir una tarjeta con sus datos. Es gratis y no hace falta registrarse.',
+      },
       requirements: {
         question: '¿Qué necesito para buscar a alguien?',
         answer:
-          'Escribe al menos tres palabras (por ejemplo, el nombre y los dos apellidos) y elige el colegio. No importan las mayúsculas ni las tildes. Si la persona tiene dos nombres, puedes omitir el segundo.',
-      },
-      whySchool: {
-        question: '¿Por qué tengo que elegir un colegio?',
-        answer:
-          'Porque hay muchos nombres y apellidos repetidos entre los participantes, y el colegio permite distinguir a unas personas de otras. La búsqueda se hace solo dentro del colegio que elijas, así que los resultados son más precisos y solo aparecen personas del colegio que te interesa.',
+          'Escribe al menos tres palabras (por ejemplo, el nombre y los dos apellidos) y elige el colegio. No importan las mayúsculas ni las tildes. Si la persona tiene dos nombres, puedes omitir el segundo. El colegio sirve para distinguir a personas con el mismo nombre.',
       },
       matchTypes: {
         question: '¿Qué significa “coincidencia exacta” y “coincidencia compatible”?',

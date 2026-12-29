@@ -29,7 +29,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Donostia Kultura, que organiza la Tamborrada, publica cada año cuántos niños y niñas desfilan en la Tamborrada Infantil y de cuántos centros proceden. Las cifras de Tamborradata no coinciden a primera vista, y la diferencia va en dos direcciones. Hasta 2020 son algo más bajas: ${f.int(4807)} participantes en 2017 frente a ${f.int(4977)}, y ${f.int(4683)} en 2020 frente a ${f.int(4828)}. Desde 2023 son entre un 10 % y un 12 % más altas: ${f.int(5219)} frente a ${f.int(4731)} en 2023, ${f.int(5320)} frente a ${f.int(4732)} en 2024 y ${f.int(5149)} frente a ${f.int(4625)} en 2025.`,
+        `Donostia Kultura, que organiza la Tamborrada, publica cada año cuántos niños y niñas desfilan en la Tamborrada Infantil y de cuántos centros proceden. Las cifras de Tamborradata no coinciden a primera vista, y la diferencia va en dos direcciones. Hasta 2020 son algo más bajas: ${f.int(4814)} participantes en 2017 frente a ${f.int(4977)}, y ${f.int(4689)} en 2020 frente a ${f.int(4828)}. Desde 2023 son entre un 8 % y un 13 % más altas: ${f.int(5132)} frente a ${f.int(4731)} en 2023, ${f.int(5326)} frente a ${f.int(4732)} en 2024 y ${f.int(5155)} frente a ${f.int(4625)} en 2025.`,
     },
     text(
       'La explicación parece estar en cuatro compañías. Desde 2022 los datos de Tamborradata incluyen las tamborradas infantiles de tres sociedades, Amaratarra Txiki, Kresala Txiki y Gaztelubide Txiki, y la de la Unión Artesana. La organización las cita aparte en sus memorias, y la de la Unión Artesana desfiló el 19 de enero de 2023, un día antes del desfile principal.'
@@ -37,10 +37,10 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Si se restan esas cuatro, las cifras casi se juntan: ${f.int(4672)} frente a ${f.int(4731)} en 2023, ${f.int(4710)} frente a ${f.int(4732)} en 2024 y ${f.int(4506)} frente a ${f.int(4625)} en 2025, entre un 0,5 % y un 2,6 % menos. Las compañías también casan: la organización habla de 41 centros en 2023 y en 2024 y de 38 en 2025, y sin esas cuatro Tamborradata cuenta 41, 41 y 38. En 2017 son 42 en ambos casos. Sin esas compañías, además, el total de 2023 (${f.int(4672)}) es algo menor que el de 2020 (${f.int(4683)}): buena parte del salto aparente se debe a que la base incorpora compañías nuevas, no a que desfilen más niños.`,
+        `Si se restan esas cuatro, las cifras casi se juntan: ${f.int(4585)} frente a ${f.int(4731)} en 2023, ${f.int(4716)} frente a ${f.int(4732)} en 2024 y ${f.int(4512)} frente a ${f.int(4625)} en 2025, entre un 0,3 % y un 3,1 % menos. Las compañías también casan: la organización habla de 41 centros en 2023 y en 2024 y de 38 en 2025, y sin esas cuatro Tamborradata cuenta 41, 41 y 38. En 2017 son 42 en ambos casos. Sin esas compañías, además, el total de 2023 (${f.int(4585)}) es algo menor que el de 2020 (${f.int(4689)}): buena parte del salto aparente se debe a que la base incorpora compañías nuevas, no a que desfilen más niños.`,
     },
     text(
-      'Es una explicación que encaja con los números, pero no está confirmada: la organización no dice qué incluye exactamente en su recuento. Y queda un resto. Tamborradata tiene entre un 0,5 % y un 3,4 % menos participantes que la organización en todos los años comparados, y en 2020 una compañía menos (40 frente a 41). Puede deberse a listas incompletas en el origen o a otras diferencias de recuento; los datos no permiten decirlo.'
+      'Es una explicación que encaja con los números, pero no está confirmada: la organización no dice qué incluye exactamente en su recuento. Y queda un resto. Tamborradata tiene entre un 0,3 % y un 3,3 % menos participantes que la organización en todos los años comparados, y en 2020 una compañía menos (40 frente a 41). Puede deberse a listas incompletas en el origen o a otras diferencias de recuento; los datos no permiten decirlo.'
     ),
     highlight('Sin las compañías txiki, los datos de Tamborradata de 2023 son algo menores que los de 2020.'),
 
@@ -92,22 +92,31 @@ const copy: ArticleCopy = {
         `Hay más ruido de origen en lo que parece más sencillo. Las ${figures.companiesRegistered} compañías de la base de datos aparecen escritas de ${figures.companyAliases} maneras distintas, hasta ${figures.maxAliases} para una sola, y se unifican con una tabla de equivalencias. Y los datos no llevan tildes ni eñes, por lo que Iñigo figura como «Inigo», y Ane y Ana cuentan como nombres distintos.`,
     },
 
-    heading('Tres ediciones incompletas'),
+    heading('Una edición incompleta y un error nuestro'),
     {
       kind: 'text',
       text: (f) =>
-        `La limitación más seria no está en las filas, sino en las ediciones. En 2012 y 2022 faltan compañías enteras: solo hay datos de ${figures.partial2012.companies} y de ${figures.partial2022.companies}, frente a las 40 a 45 de las demás. Las que aparecen tienen su tamaño habitual: las ${figures.partial2012.sizeVs2013.common} compañías de 2012 que también están en 2013 suman ${f.int(figures.partial2012.sizeVs2013.edition)} participantes frente a ${f.int(figures.partial2012.sizeVs2013.reference)} al año siguiente, y las ${figures.partial2022.sizeVs2020.common} de 2022 que estaban en 2020 suman ${f.int(figures.partial2022.sizeVs2020.edition)} frente a ${f.int(figures.partial2022.sizeVs2020.reference)}. El hueco es de compañías, no de participantes dentro de cada una.`,
+        `La limitación más seria no está en las filas, sino en una edición. En 2012 faltan compañías enteras: solo hay datos de ${figures.partial2012.companies}, frente a las 40 a 45 habituales, porque no hemos podido recuperar todas las páginas con las listas de aquel año. Las que aparecen tienen su tamaño de siempre: las ${figures.partial2012.sizeVs2013.common} que también están en 2013 suman ${f.int(figures.partial2012.sizeVs2013.edition)} participantes, frente a ${f.int(figures.partial2012.sizeVs2013.reference)} al año siguiente. El hueco es de compañías, no de participantes dentro de cada una.`,
     },
-    text(
-      'En 2011 ocurre lo contrario: están casi todas las compañías, 45, pero muchas con la lista a medias. De las 42 que también figuran en 2013, 15 aparecen con menos del 60 % de los participantes que registran dos años después, y 21 con menos del 80 %.'
-    ),
-    text(
-      'No sabemos si faltan porque no desfilaron o porque el origen no las publicó. Los datos solo permiten decir que no están, y por eso las comparaciones entre ediciones deben hacerse con proporciones mejor que con cifras absolutas.'
-    ),
+    {
+      kind: 'text',
+      text: (f) =>
+        `La de 2022 también es pequeña, con ${figures.smaller2022.companies} compañías, pero no está incompleta: por la covid, aquel año la Tamborrada Infantil se organizó en cinco desfiles de barrio y hubo colegios que no salieron. Las ${figures.smaller2022.sizeVs2020.common} compañías que ya estaban en 2020 suman casi los mismos participantes, ${f.int(figures.smaller2022.sizeVs2020.edition)} frente a ${f.int(figures.smaller2022.sizeVs2020.reference)}.`,
+    },
+    {
+      kind: 'text',
+      text: (f) =>
+        `Con 2011 el error era nuestro. La primera versión de este artículo decía que muchas de sus listas estaban a medias en el origen, y no era cierto. Aquellas páginas usan una codificación de texto antigua que nuestro programa leía mal, y por el camino descartaba casi todos los nombres con tildes o eñes. Lo corregimos en diciembre de 2026 y la edición pasó de ${f.int(figures.recovered2011.before)} a ${f.int(figures.recovered2011.after)} participantes.`,
+    },
+    {
+      kind: 'text',
+      text: () =>
+        `En la misma revisión encontramos ${figures.duplicatedLists.pages} páginas en las que la fuente mostraba, entera o en parte, la lista de otro colegio. Retiramos ${figures.duplicatedLists.rows} filas repetidas. Como contrapartida, un colegio se queda sin lista en 2011 y otro en 2013: la suya no está publicada.`,
+    },
 
     heading('Para qué sirven y para qué no'),
     text(
-      'La respuesta honesta tiene tres partes. Dentro de una edición completa, las clasificaciones de nombres y apellidos son fiables: las cuentas cuadran y los apellidos coinciden con los de Gipuzkoa. Entre ediciones, las proporciones aguantan mejor que las cifras absolutas, sobre todo con 2011, 2012 y 2022. Y en el detalle fino, una compañía concreta en un año concreto, un solo caso mal resuelto puede mover un nombre de puesto.'
+      'La respuesta honesta tiene tres partes. Dentro de una edición, las clasificaciones de nombres y apellidos son fiables: las cuentas cuadran y los apellidos coinciden con los de Gipuzkoa. Entre ediciones, las proporciones aguantan mejor que las cifras absolutas, sobre todo con 2012, que está incompleta, y con 2022, que fue más pequeña. Y en el detalle fino, una compañía concreta en un año concreto, un solo caso mal resuelto puede mover un nombre de puesto.'
     ),
     {
       kind: 'text',
@@ -126,7 +135,7 @@ const copy: ArticleCopy = {
       caption: 'Nombres en común',
     },
     official: {
-      lede: '**Sin las cuatro compañías txiki, Tamborradata queda entre un 0,5 % y un 3,4 % por debajo de las cifras de la organización.** Participantes y centros según Donostia Kultura (la cifra de 2025, según Orain) y según Tamborradata, sin Unión Artesana, Amaratarra Txiki, Kresala Txiki ni Gaztelubide Txiki. No hay cifra comparable de las demás ediciones.',
+      lede: '**Sin las cuatro compañías txiki, Tamborradata queda entre un 0,3 % y un 3,3 % por debajo de las cifras de la organización.** Participantes y centros según Donostia Kultura (la cifra de 2025, según Orain) y según Tamborradata, sin Unión Artesana, Amaratarra Txiki, Kresala Txiki ni Gaztelubide Txiki. No hay cifra comparable de las demás ediciones.',
       columns: [
         'Edición',
         'Participantes (organización)',
@@ -160,21 +169,21 @@ const copy: ArticleCopy = {
       label: 'Confianza baja (%)',
     },
     coverage: {
-      lede: '**Tres ediciones son incompletas, por motivos distintos.** Compañías con datos en cada una y qué falta.',
+      lede: '**Solo la edición de 2012 está incompleta.** Compañías con datos en las tres ediciones que piden una aclaración y qué ocurre en cada una.',
       columns: ['Edición', 'Compañías', 'Qué ocurre'],
       rows: [
         {
           edition: '2011',
-          detail: () =>
-            `Casi todas, pero ${figures.partial2011.under60} de ${figures.partial2011.common} con menos del 60 % de los participantes de 2013`,
+          detail: (f) =>
+            `Corregida: de ${f.int(figures.recovered2011.before)} a ${f.int(figures.recovered2011.after)} participantes al leer bien sus páginas`,
         },
         {
           edition: '2012',
-          detail: () => 'Faltan compañías enteras; las presentes tienen su tamaño habitual',
+          detail: () => 'Incompleta: faltan compañías enteras; las presentes tienen su tamaño habitual',
         },
         {
           edition: '2022',
-          detail: () => 'Faltan compañías enteras; las presentes tienen su tamaño habitual',
+          detail: () => 'Completa, pero más pequeña: se organizó en cinco desfiles de barrio',
         },
       ],
     },
@@ -183,15 +192,15 @@ const copy: ArticleCopy = {
     heading: 'Datos utilizados',
     blocks: [
       (f) =>
-        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021), y recuentos agregados sobre las participaciones de esas ediciones. Consulta del 9 de noviembre de 2026, sobre las versiones publicadas el 18 de octubre de 2026.`,
+        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021), y recuentos agregados sobre las participaciones de esas ediciones. Consulta del 29 de diciembre de 2026, sobre las versiones publicadas el 13 de diciembre de 2026 (la de 2008, el 18 de octubre).`,
       () =>
         '**Qué cuenta cada cifra.** Se cuentan participaciones, no personas. «Ambigua» es una participación cuyo nombre el programa no pudo separar de los apellidos con seguridad; no entra en las clasificaciones de nombres. «Confianza baja» es una resolución asignada con una confianza del programa inferior a 0,8 sobre 1; sí entra en las clasificaciones. Las categorías de la tabla de lo que no se pudo limpiar pueden solaparse.',
       () =>
         '**Cómo se comparan las fuentes externas.** El INE da el primer apellido más frecuente por provincia de residencia a 1 de enero de 2025, para residentes de todas las edades. Eustat da los nombres más frecuentes de los recién nacidos en Gipuzkoa entre 2022 y 2025. Son poblaciones distintas de la de la Tamborrada: la comparación indica parecido, no exactitud. Donostia Kultura da participantes y centros del desfile de la Tamborrada Infantil; la cifra de 2025 procede de Orain, que cita 4.625 participantes en el texto y «5000» en el titular, y la nota de prensa de 2024 recoge 4.732 y 4.731. El tipo de entidad que cuenta como «centro» varía entre notas (centros escolares, entidades, asociaciones). La edición de 2022 se organizó en cinco desfiles de barrio y no tiene cifra comparable.',
       () =>
-        '**Ediciones incompletas.** Se compara el tamaño de cada compañía con el que tiene en una edición completa cercana (2013 para 2011 y 2012; 2020 para 2022). Se considera que una lista va a medias si recoge menos del 60 % de los participantes de esa referencia.',
+        '**Tamaño de las ediciones.** Las compañías de 2012 se comparan con las mismas compañías en 2013, y las de 2022, con las mismas en 2020. Solo se cuentan las que están en las dos ediciones.',
       () =>
-        '**Límites.** Los datos no llevan tildes ni eñes y cada grafía de un apellido cuenta como un apellido distinto. No sabemos por qué faltan compañías en 2012 y 2022 ni por qué ha subido la parte de resoluciones dudosas. No hemos podido comprobar cifras oficiales de 2008, 2011 a 2016, 2018, 2019 ni 2026. Que las cuatro compañías txiki expliquen la diferencia con la organización es una explicación que encaja con los números, no un hecho confirmado.',
+        '**Límites.** Los datos no llevan tildes ni eñes y cada grafía de un apellido cuenta como un apellido distinto. No hemos podido recuperar las listas que faltan de 2012 ni sabemos por qué ha subido la parte de resoluciones dudosas. No hemos podido comprobar cifras oficiales de 2008, 2011 a 2016, 2018, 2019 ni 2026. Que las cuatro compañías txiki expliquen la diferencia con la organización es una explicación que encaja con los números, no un hecho confirmado.',
       (f) =>
         `**Privacidad.** Solo se publican agregados; no hay ninguna cifra inferior a 5 (la menor que aparece es ${f.int(figures.smallestFigure)}).`,
     ],
@@ -202,7 +211,7 @@ const copy: ArticleCopy = {
 const texts: ArticleTexts = {
   title: '¿Cómo de fiables son los datos de Tamborradata?',
   description:
-    'Comparamos los datos de Tamborradata con las cifras de la organización, el INE y Eustat, comprobamos que las cuentas cuadran y enseñamos lo que no se ha podido limpiar: ambigüedades, formatos de origen y tres ediciones incompletas.',
+    'Comparamos los datos de Tamborradata con las cifras de la organización, el INE y Eustat, comprobamos que las cuentas cuadran y enseñamos lo que no se ha podido limpiar: ambigüedades, formatos de origen y una edición incompleta.',
   category: 'Datos',
   readTime: '9 min',
   articleContent: buildArticleContent('es', copy),

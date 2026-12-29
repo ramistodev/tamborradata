@@ -47,7 +47,7 @@ export const editionStatuses = {
 
 export type EditionStatus = (typeof editionStatuses)[keyof typeof editionStatuses];
 
-/** What a card gives away, from only the name to everything. */
+/** What a card is about. */
 export const cardIds = {
   name: 'name',
   evolution: 'evolution',
@@ -84,14 +84,18 @@ export type CardArtType = (typeof cardArtTypes)[keyof typeof cardArtTypes];
 export interface StoryBody {
   nameKey: string;
   schoolKey: string;
+  /** The user said that the editions without the second surname are theirs too. */
+  includePossible: boolean;
 }
 
 /** Every text is already translated; numbers are raw so the client can animate them. */
 export interface StoryResponse {
   person: StoryPerson;
   scenes: StoryScene[];
-  /** Ready to download. Two say everything about the person and the rest are about one thing. */
+  /** Ready to download, with the whole name, the school and the years on every one. */
   cards: StoryCard[];
+  /** The same without what is needed to find the person. The second surname is never there. */
+  anonymousCards: StoryCard[];
 }
 
 export interface StoryPerson {
@@ -251,20 +255,18 @@ export interface DrawInput {
 
 export interface StoryCard {
   id: CardId;
-  /** Whose card it is. `null` when the drawing already says it. */
-  signature: CardSignature | null;
+  signature: CardSignature;
   headline: string;
-  note: string | null;
   sticker: CardSticker | null;
   facts: CardFact[];
   art: CardArt;
 }
 
+/** Whose card it is, at the top of it. */
 export interface CardSignature {
-  /** With the surnames on the cards that say everything. */
-  name: string;
-  /** The school, the years or both. `null` when the headline already says it. */
-  detail: string | null;
+  /** The name and the school, or what can be told of them on an anonymous card. */
+  parts: string[];
+  years: string;
 }
 
 export interface CardSticker {
@@ -325,6 +327,8 @@ export interface DuelSide {
   detail: string;
   /** Its best edition. `null` for a rare one. */
   best: string | null;
+  /** In the editions of the person. `null` when the best one already says it. */
+  mine: string | null;
   count: number;
   /** `null` when it is so rare that there is a drum for each time instead. */
   points: CardPoint[] | null;

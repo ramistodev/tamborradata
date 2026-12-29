@@ -1,7 +1,7 @@
 import type { SourceItem } from '../../../types/article.types';
 
-// Every figure below comes from own aggregate queries over the runs published on 2026-10-18
-// (read-only, production database, queried on 2026-11-09), from the published statistics, and from
+// Every figure below comes from own aggregate queries over the runs published on 2026-12-13
+// (2008: 2026-10-18; read-only, production database, queried on 2026-12-29), from the published statistics, and from
 // the INE and Eustat sources verified directly in earlier work. Copy values; do not recompute them.
 // Editions with data: 2008, 2011-2020 and 2022-2026 (no 2009, 2010 or 2021).
 
@@ -26,20 +26,20 @@ export const editions = [
 
 // Published `totalParticipants` (participations per edition).
 export const participations = [
-  4040, 3310, 2768, 4647, 4589, 4508, 4691, 4807, 4850, 4896, 4683, 2849, 5219, 5320, 5149, 5298,
+  4040, 4521, 2768, 4452, 4589, 4513, 4696, 4814, 4854, 4903, 4689, 2853, 5132, 5326, 5155, 5307,
 ] as const;
 
 // Sum of the published `topNames` of each edition (participations with an identified first name).
 export const identified = [
-  4012, 3298, 2756, 4637, 4568, 4495, 4678, 4796, 4838, 4886, 4665, 2833, 5189, 5292, 5126, 5276,
+  4012, 4505, 2756, 4442, 4568, 4500, 4683, 4803, 4842, 4893, 4671, 2837, 5105, 5298, 5132, 5285,
 ] as const;
 
 // Participations whose name could not be told from the surname (resolution status "ambiguous").
-export const ambiguous = [28, 12, 12, 10, 21, 13, 13, 11, 12, 10, 18, 16, 30, 28, 23, 22] as const;
+export const ambiguous = [28, 16, 12, 10, 21, 13, 13, 11, 12, 10, 18, 16, 27, 28, 23, 22] as const;
 
 // Resolved participations with a resolver confidence below 0.8.
 export const lowConfidence = [
-  222, 122, 92, 135, 117, 113, 130, 148, 107, 123, 102, 80, 141, 180, 198, 254,
+  222, 145, 92, 132, 117, 114, 130, 148, 107, 123, 102, 80, 139, 180, 198, 255,
 ] as const;
 
 // Share (%) of the edition's participations resolved with low confidence (one decimal).
@@ -48,36 +48,40 @@ export const lowConfidencePct = lowConfidence.map(
 );
 
 // Companies with participants in each edition.
-export const companies = [43, 45, 25, 43, 43, 42, 42, 42, 41, 41, 40, 26, 45, 45, 42, 43] as const;
+export const companies = [43, 44, 25, 42, 43, 42, 42, 42, 41, 41, 40, 26, 45, 45, 42, 43] as const;
 
 export const figures = {
   editions: 16,
-  total: 71624,
-  resolved: 71345,
-  ambiguous: 279,
+  total: 72612,
+  resolved: 72332,
+  ambiguous: 280,
   ambiguousPct: 0.4,
-  noPrimaryName: 206,
-  lowConfidence: 2264,
-  lowConfidencePct: 3.2,
+  noPrimaryName: 208,
+  lowConfidence: 2284,
+  lowConfidencePct: 3.1,
   // Rows whose written form differs from "Name Surname Surname" or is hard to read
-  commaFormat: 886,
+  commaFormat: 887,
   singleWord: 18,
   parentheses: 13,
-  sixOrMoreWords: 121,
+  sixOrMoreWords: 122,
   // Ambiguous rows by number of words in the written name
-  ambiguousShortNames: 137,
-  ambiguousThreeWords: 116,
+  ambiguousShortNames: 135,
+  ambiguousThreeWords: 118,
   // Source format: share of rows written as "Surnames, Name"
   commaShare2008: 15.1,
-  commaShare2017: 5.6,
+  commaShare2017: 5.7,
   // Company names written in different ways at the source
-  companyAliases: 251,
+  companyAliases: 269,
   companiesRegistered: 53,
   maxAliases: 14,
-  // Partial editions
-  partial2011: { common: 42, under60: 15, under80: 21 },
-  partial2012: { companies: 25, urls: 27, sizeVs2013: { edition: 2366, reference: 2446, common: 22 } },
-  partial2022: { companies: 26, urls: 27, sizeVs2020: { edition: 2686, reference: 2693, common: 23 } },
+  // 2011: participants before and after fixing how its pages were decoded (own bug, December 2026)
+  recovered2011: { before: 3310, after: 4521 },
+  // Lists shown by the source on another school's page, removed in December 2026
+  duplicatedLists: { pages: 4, rows: 443 },
+  // 2012 is the only incomplete edition: pages that could not be recovered
+  partial2012: { companies: 25, sizeVs2013: { edition: 2267, reference: 2251, common: 21 } },
+  // 2022 is complete, but smaller
+  smaller2022: { companies: 26, sizeVs2020: { edition: 2689, reference: 2694, common: 23 } },
   // Low-confidence share extremes
   lowConfidenceMin: 2.2,
   lowConfidence2008Pct: 5.5,
@@ -85,7 +89,7 @@ export const figures = {
   // INE surnames
   surnamesMatching: 10,
   // Smallest figure shown anywhere in the article
-  smallestFigure: 10,
+  smallestFigure: 5,
 } as const;
 
 // Organisers' figures for the Tamborrada Infantil parade (Donostia Kultura press notes and memorias,
@@ -93,11 +97,11 @@ export const figures = {
 // (Unión Artesana, Amaratarra Txiki, Kresala Txiki, Gaztelubide Txiki) that join the dataset from 2022-2023.
 // `ownWithAll` is the full dataset total. Differences are rounded to one decimal.
 export const officialComparison = [
-  { year: '2017', official: 4977, officialCentres: 42, own: 4807, ownCompanies: 42, ownWithAll: 4807 },
-  { year: '2020', official: 4828, officialCentres: 41, own: 4683, ownCompanies: 40, ownWithAll: 4683 },
-  { year: '2023', official: 4731, officialCentres: 41, own: 4672, ownCompanies: 41, ownWithAll: 5219 },
-  { year: '2024', official: 4732, officialCentres: 41, own: 4710, ownCompanies: 41, ownWithAll: 5320 },
-  { year: '2025', official: 4625, officialCentres: 38, own: 4506, ownCompanies: 38, ownWithAll: 5149 },
+  { year: '2017', official: 4977, officialCentres: 42, own: 4814, ownCompanies: 42, ownWithAll: 4814 },
+  { year: '2020', official: 4828, officialCentres: 41, own: 4689, ownCompanies: 40, ownWithAll: 4689 },
+  { year: '2023', official: 4731, officialCentres: 41, own: 4585, ownCompanies: 41, ownWithAll: 5132 },
+  { year: '2024', official: 4732, officialCentres: 41, own: 4716, ownCompanies: 41, ownWithAll: 5326 },
+  { year: '2025', official: 4625, officialCentres: 38, own: 4512, ownCompanies: 38, ownWithAll: 5155 },
 ] as const;
 
 // Difference (%) between own count and the organisers' figure, one decimal.
@@ -106,13 +110,13 @@ export const officialGapPct = officialComparison.map(
 );
 
 export const officialFacts = {
-  gapMin: 0.5,
-  gapMax: 3.4,
+  gapMin: 0.3,
+  gapMax: 3.3,
   // Txiki sections in the dataset: participants in 2023 and 2026
   txiki2023: 547,
   txiki2026: 724,
   // Dataset totals with the Txiki sections
-  withAll2023: 5219,
+  withAll2023: 5132,
   // Organisers' press note of 2024 states 4,732 in the headline and 4,731 in the body
   pressNote2024: { headline: 4732, body: 4731 },
 } as const;

@@ -43,6 +43,12 @@ export function SearchResults({
 
   const participations = records.reduce((total, record) => total + record.participations.length, 0);
 
+  // Two records can be the same person with their name written in two ways, with a single story
+  const stories = records.filter(
+    ({ nameKey }, index) =>
+      !records.slice(0, index).some(({ story }) => story.nameKeys.includes(nameKey))
+  );
+
   return (
     <div className="flex flex-col gap-4">
       <SearchSummary
@@ -58,8 +64,8 @@ export function SearchResults({
         ))}
       </div>
       <p className="max-w-3xl text-pretty">{t('grouping')}</p>
-      {records.map((record) => (
-        <StoryEntry key={record.nameKey} record={record} isOnlyOne={records.length === 1} />
+      {stories.map((record) => (
+        <StoryEntry key={record.nameKey} record={record} isOnlyOne={stories.length === 1} />
       ))}
     </div>
   );

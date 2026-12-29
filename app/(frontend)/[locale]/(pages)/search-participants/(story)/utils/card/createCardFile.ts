@@ -1,5 +1,5 @@
 import type { StoryCard } from '@/app/types/api/story.types';
-import { buildCardContent, loadCardFonts } from './cardContent';
+import { buildCardContent, loadCardAssets } from './cardContent';
 import { CARD_HEIGHT, CARD_WIDTH } from './constants';
 import { drawCard } from './drawCard';
 import { FINAL_FRAME } from './types';
@@ -8,7 +8,7 @@ const IMAGE_TYPE = 'image/png';
 
 /** The image of a finished card, in its full size. */
 export async function createCardFile(card: StoryCard): Promise<File> {
-  await loadCardFonts();
+  await loadCardAssets();
 
   const canvas = document.createElement('canvas');
   canvas.width = CARD_WIDTH;

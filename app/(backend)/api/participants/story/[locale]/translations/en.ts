@@ -43,12 +43,12 @@ export default {
     correct: 'That’s it! It was in {year}',
     wrong: 'It was in {year}',
     title: 'This is how your name has sounded',
-    text: 'The higher the point, the more common the name {name} was that year. Tap one to see its figures.',
+    text: 'Tap a point to see how many people were called {name} that year.',
     detail:
       '{count, plural, =0 {Nobody was called that} one {# participant} other {# participants}}',
     partialDetail:
       '{count, plural, =0 {Nobody was called that} one {# participant} other {# participants}}. Edition with incomplete data',
-    peak: 'The name {name} was never as common as in {year}, with {share} of the participants. Tap a point to see its figures.',
+    peak: 'The name {name} was never as common as in {year}, with {share} of the participants.',
   },
   school: {
     taps: 'How many participants from your school were called {name} in {year}?',
@@ -84,14 +84,13 @@ export default {
   },
   surnames: {
     versus: 'Which of your two surnames is more common?',
-    versusText: 'All the editions and all the schools count.',
+    versusText: 'Think of every year and every school.',
     versusCorrect: 'You got it!',
     versusWrong: 'It’s {surname}',
     winner: '{surname} appears more often',
     winnerText:
       'Since {from}, {winner} has appeared {most, number, grouped} times and {loser} {least, plural, one {once} other {{least, number, grouped} times}}.',
     tie: 'Your surnames appear equally often',
-    totalText: 'Counting all the editions.',
     rankCorrect: 'Well done! It was number {rank}',
     rankAlmost: 'Almost! It was number {rank}',
     rankWrong: 'It was number {rank}',
@@ -103,13 +102,16 @@ export default {
     rankDetail:
       'There are {total, number, grouped} different surnames in the lists and {surname} is number {rank}.',
     rankOther: '{surname} is number {rank}.',
+    tieText: 'Neither of them beats the other.',
+    countText: 'Very few people can say it is their surname.',
   },
   nameTotal: {
     title:
       '{count, plural, one {time the name {name} has appeared since {from}} other {times the name {name} has appeared since {from}}}',
-    distinct: 'There are {total, number, grouped} different names in the lists.',
+    distinct: 'And that is among {total, number, grouped} different names.',
     overall: 'Adding up all the editions, it is number {rank}.',
-    rare: '{count, plural, one {It is the only time, and it was yours.} other {It is not a common name in the lists.}}',
+    rare: 'Not everyone can say they have this name.',
+    only: 'Nobody else in the lists has it. This name is all yours.',
   },
   schools: {
     question: 'In how many schools has the name {name} ever appeared?',
@@ -121,17 +123,47 @@ export default {
     uncommon: '{label} has appeared in {present} schools, but it only usually appears in {regular}',
     never: '{label} has appeared in {present} schools, but it does not usually appear in any',
     onlyMine: '{label} has only appeared in your school',
-    regularText:
-      'A name usually appears in a school when it has been there half of the years or more. We only say it with at least three years of that school.',
     regular: 'Usually appears',
     occasional: 'Has appeared a few times',
     absent: 'Has never appeared',
-    top: '{school} is where {name} has appeared the most',
-    topText:
-      'Yours is number {rank}. Big schools have an advantage, because we count every time it has appeared.',
-    topMine: 'Your school is where {name} has appeared the most',
-    topMineText: 'Big schools have an advantage, because we count every time it has appeared.',
-    sameRule: 'We count the same way as with your name, half of the years or more.',
+    first: 'Your school is the home of {name}',
+    firstText: 'Your name has not appeared more often in any other.',
+    second: 'Your school is {name} territory',
+    secondText: 'Only at {school} has your name appeared more often.',
+    third: 'Your school is on the {name} podium',
+    thirdText: 'There are only two where your name has appeared more often.',
+    lower: 'Your school is number {rank} for {name}',
+    lowerText: 'Your name has been heard in {total} schools, and yours is one of them.',
+  },
+  traits: {
+    surnamePeak: '{year} was the big year of {surname}',
+    surnamePeakText: 'There have never been so many of you, {count}. And you were there.',
+    schoolSurname: '{surname} belongs to your school',
+    schoolSurnameText: 'That surname has only been heard with {school}.',
+    perennial: '{names} never {count, plural, one {misses} other {miss}}',
+    perennialText:
+      '{count, plural, one {It has} other {They have}} been in all the {total} editions we know. Very few can say the same.',
+    nameDebut: 'The name {name} made its debut with you',
+    surnameDebut: 'The surname {surname} made its debut with you',
+    debutText:
+      '{count, plural, one {Nobody in our lists had it until you took part in {year}.} other {Nobody in our lists had it until {year}. That year {count} of you brought it in.}}',
+    onlySurname: 'Nobody else has the surname {surname}',
+    onlySurnameText:
+      'Among {total, number, grouped} different surnames, only you have had this one.',
+    schoolUp: 'Your school has grown by {change} since you took part',
+    schoolDown: 'You were there for the big years of your school',
+    schoolText:
+      'In {from}, {previous} people took part with {school}. In {to} there were {current}.',
+  },
+  extras: {
+    initial: '{letter} is the number {rank} initial',
+    nameInitial:
+      '{count, plural, one {In {year} only one name started with {letter}, and it was yours.} other {In {year}, {count, number, grouped} names started with {letter}, and one of them was yours.}}',
+    surnameInitial:
+      '{count, plural, one {In {year} only one surname started with {letter}, and it was yours.} other {In {year}, {count, number, grouped} surnames started with {letter}, and one of them was yours.}}',
+    schoolSize: 'Your school was number {rank} in participants',
+    schoolSizeText:
+      '{count, plural, one {In {year} you were the only one from your school.} other {In {year} there were {count, number, grouped} of you.}}',
   },
   card: {
     position: 'Number',
@@ -139,17 +171,12 @@ export default {
     timesAndRank: '{count, number, grouped} times, number {rank}',
     crowd:
       '{count, plural, one {Nobody else was called {name} at {school}} other {There were {count, number, grouped} of us called {name} at {school}}}',
-    crowdNote:
-      'Each dot is one of the {total, number, grouped} people who took part with the school in the same edition.',
     bestEdition: 'The most {name} year',
     schoolsReached: 'Schools it has appeared in',
-    peakNote: 'The higher the line, the more common the name {name} was.',
     total: '{name} in total',
     best: 'Its best year was {year}, with {count}',
     most: 'At most, {count} in one edition',
-    participants: 'Participants',
     editionsWith: 'Editions with a {name}',
-    positions: 'Our positions among the most repeated ones.',
     editions: '{count} editions',
     myYears: 'I was there in {years}',
     myEditions: 'I was there in {count} editions between {first} and {last}',
@@ -157,19 +184,26 @@ export default {
     positionIn: 'Position in {year}',
     mySchool: 'My school is number {position} for {name}',
     mySchoolFirst: 'No school has had more {name} than mine',
-    schoolsNote: 'In each drum, how many times {name} has appeared with that school.',
     inMySchool: '{name} at my school',
     mySchoolEdition:
       '{count, plural, one {In {year} there were {total, number, grouped} of us from {school}, and nobody else was called {name}} other {In {year} there were {total, number, grouped} of us from {school}, and {count, number, grouped} were called {name}}}',
-    editionNote:
-      'Each dot is a participant. In white, my school. In yellow, everyone called {name} in it.',
     iAm: 'I’m {name} {surname}',
-    iAmBoth: 'I’m {name}, {first} and {second}',
-    barsNote: 'Each bar is an edition. In yellow, my years.',
+    iAmBoth: 'I’m {name} {first} {second}',
     soundedMine:
       '{name} has been heard {count, number, grouped} times, and {mine, plural, one {one is mine} other {# are mine}}',
     onlyMine:
       '{count, plural, one {{name} has been heard once, and it is mine} other {{name} has been heard # times, and all of them are mine}}',
-    drumNote: 'Each stick is an edition. The yellow ones are mine.',
+    participants: 'Participants in {year}',
+    positionOf: 'Position of {name}',
+    positionInMySchool: 'Position of {name} at my school',
+    editionsInMySchool: 'Years with a {name} at my school',
+    inMyEdition: '{count, number, grouped} in {year}',
+    inMyEditions: '{count, number, grouped} times in my {editions} editions',
+    fromMySchool: 'Were from my school',
+    mySchoolIn: 'With my school in {year}',
+    distinctNames: 'Different names in total',
+    weWere:
+      '{count, plural, one {In {year} nobody else was called {name}} other {In {year} {count, number, grouped} of us were called {name}}}',
+    iWasThere: 'In {year} there were {total, number, grouped} of us, and I was there',
   },
 } satisfies StoryMessages;

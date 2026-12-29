@@ -1,27 +1,32 @@
 import { cardArtTypes, cardIds } from '@/app/types/api/story.types';
 import type { CardBuilder } from '../types';
-import { formatNumber, formatYears } from '../lib/format';
-import { hasMeaningfulRank } from '../lib/rules';
-import { getCardEditions, getEditionsNote, getMyYear, joinNotes } from './cardEditions';
+import { formatNumber, toBasqueYear } from '../lib/format';
+import { getCardEditions, getMyYear } from './cardEditions';
+import { getPositionFacts } from './cardFacts';
+import { anonymousParts, buildSignature } from './signature';
 
-/** The whole name, the school and the editions of the person among the rest. */
+/** The whole name and the editions of the person among the rest. */
 export const completeCard: CardBuilder = (context) => {
-  const { person, nameTotal, surnames, locale, t } = context;
+  const { person, focus, nameTotal, surnames, locale, t } = context;
   const { items, hasBefore, hasAfter } = getCardEditions(context);
-  const facts = [{ label: person.name, ...nameTotal }, ...surnames].flatMap(
-    ({ label, count, rank }) =>
-      rank !== null && hasMeaningfulRank(count)
-        ? [{ label, value: formatNumber(rank, locale) }]
-        : []
-  );
+  const parts = [{ label: person.name, ...nameTotal }, ...surnames];
 
   return {
     id: cardIds.complete,
-    signature: null,
-    headline: `${person.school.canonicalName}, ${formatYears(person.years, locale)}`,
-    note: joinNotes(getEditionsNote(context, items), facts.length > 0 ? t('card.positions') : null),
+    signature: buildSignature(context, anonymousParts.surname),
+    headline: t('card.iWasThere', {
+      total: focus.participants,
+      year: String(focus.year),
+      yearOf: toBasqueYear(focus.year),
+    }),
     sticker: null,
-    facts,
+    facts: [
+      ...parts.flatMap((part) => getPositionFacts(context, part)),
+      ...parts.map(({ label, count }) => ({
+        label: t('card.total', { name: label }),
+        value: formatNumber(count, locale),
+      })),
+    ],
     art: {
       type: cardArtTypes.poster,
       lines: [person.name, ...person.surnames.map(({ label }) => label)],

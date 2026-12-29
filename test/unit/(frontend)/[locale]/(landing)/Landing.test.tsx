@@ -76,12 +76,12 @@ describe('Landing', () => {
     expect(within(third).getByTestId('articles-section')).toBeInTheDocument();
   });
 
-  it('lists the 15 FAQ questions in the last region', () => {
+  it('lists the 16 FAQ questions in the last region', () => {
     renderWithIntl(<Landing overview={makeOverviewResponse()} />);
 
     const faq = screen.getByRole('region', { name: m.Landing.sections.faq });
 
-    expect(within(faq).getAllByRole('button')).toHaveLength(15);
+    expect(within(faq).getAllByRole('button')).toHaveLength(16);
   });
 
   it('renders without an overview and shows the two fallback cards', () => {

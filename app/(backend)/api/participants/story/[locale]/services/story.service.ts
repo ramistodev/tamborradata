@@ -1,8 +1,8 @@
 import 'server-only';
 import type { StoryResponse } from '@/app/types/api/story.types';
 import { arrangeChapters } from '../lib/arrangeChapters';
-import { buildCards } from '../cards';
-import { chapterBuilders } from '../scenes';
+import { buildAnonymousCards, buildCards } from '../cards';
+import { buildChapters } from '../scenes';
 import type { Random, StoryParams } from '../types';
 import { loadStoryContext } from './loadStoryContext';
 
@@ -12,15 +12,12 @@ export async function storyService(
   random: Random = Math.random
 ): Promise<StoryResponse> {
   const context = await loadStoryContext(params, random);
-  const chapters = chapterBuilders
-    .map((buildChapter) => buildChapter(context))
-    .filter((chapter) => chapter !== null);
-
   const { name, surnames, school, years } = context.person;
 
   return {
     person: { name, surnames: surnames.map(({ label }) => label), school, years },
-    scenes: arrangeChapters(chapters, random),
+    scenes: arrangeChapters(buildChapters(context), random),
     cards: buildCards(context),
+    anonymousCards: buildAnonymousCards(context),
   };
 }

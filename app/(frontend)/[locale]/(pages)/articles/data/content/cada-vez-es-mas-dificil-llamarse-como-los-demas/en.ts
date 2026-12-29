@@ -72,7 +72,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Nor does it seem to be only a matter of which schools take part. In the ${f.int(figures.panelSchools)} schools that were in every complete edition there were ${f.int(figures.panel2023.participants)} participants in 2023 and ${f.int(figures.panel2026.participants)} in 2026: almost the same number of children. Their number of different names went from ${f.int(figures.panel2023.distinctNames)} to ${f.int(figures.panel2026.distinctNames)}.`,
+        `Nor does it seem to be only a matter of which schools take part. In the ${f.int(figures.panelSchools)} schools that were in all twelve editions from 2013 to 2020 and from 2023 to 2026 there were ${f.int(figures.panel2023.participants)} participants in 2023 and ${f.int(figures.panel2026.participants)} in 2026: ${f.int(derived.panelParticipantsPercent)}% more. Their number of different names grew considerably more: from ${f.int(figures.panel2023.distinctNames)} to ${f.int(figures.panel2026.distinctNames)}, ${f.int(derived.panelNamesPercent)}%.`,
     },
     text(
       'With so many names to choose from, sharing one is harder. Just imagine picking two participants at random from the same edition and asking how likely it is that they have the same name.'
@@ -155,7 +155,7 @@ const copy: ArticleCopy = {
         `**With the same number of participants, there are now more different names.** Different names to expect when picking ${f.int(sampleSize)} participants at random from each edition ${noData}.`,
       seriesLabel: 'Expected different names',
       compareCaption: (f) =>
-        `In the same ${f.int(figures.panelSchools)} schools and with almost the same number of children, there are ${f.int(derived.panelExtraNames)} more names.`,
+        `In the same ${f.int(figures.panelSchools)} schools, with ${f.int(derived.panelParticipantsPercent)}% more children, there are ${f.int(derived.panelExtraNames)} more names.`,
       left: {
         value: (f) => `${f.int(figures.panel2023.distinctNames)} different names`,
         description: (f) =>
@@ -197,11 +197,11 @@ const copy: ArticleCopy = {
     heading: 'Data used',
     blocks: [
       (f) =>
-        `**What data.** Published Tamborradata statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there is no data for 2009, 2010 or 2021). Queried on 9 November 2026, on the versions published on 18 October 2026. The evolution charts use 14 editions: they leave out 2012 and 2022, which have about 25 schools, compared with 40 or more in the others. The 2008 and 2011 editions may be somewhat incomplete.`,
+        `**What data.** Published Tamborradata statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there is no data for 2009, 2010 or 2021). Queried on 29 December 2026, on the versions published on 13 December 2026 (the 2008 one, on 18 October). The evolution charts use 14 editions: they leave out 2012, which is incomplete, and 2022, a smaller edition. They have 25 and 26 schools, compared with 40 or more in the others.`,
       (f) =>
         `**What each figure counts.** “Participants” are entries whose first name is identified without ambiguity: ${f.int(participants.y2008)} in 2008 and ${f.int(participants.y2026)} in 2026, out of ${f.int(totalParticipations.y2008)} and ${f.int(totalParticipations.y2026)} total entries (the rest are ambiguous names that are not counted). We count entries, not people: a child who marches for several years appears in every edition. Only the first name is counted (Jon Ander counts as Jon), without accents or tildes in the original data, and variants (Xabier and Javier, Ane and Ana) count as different names.`,
       (f) =>
-        `**How the measures are calculated.** The probability of sharing a name is the proportion of pairs of participants in an edition with the same first name. The “expected” different names are the average that results from picking ${f.int(sampleSize)} participants at random from each edition (the size of the smallest list), calculated exactly. The panel brings together the ${f.int(figures.panelSchools)} schools with participants in the 12 complete editions (2013 to 2020 and 2023 to 2026). “Uncommon” names are those borne by fewer than five participants in that edition.`,
+        `**How the measures are calculated.** The probability of sharing a name is the proportion of pairs of participants in an edition with the same first name. The “expected” different names are the average that results from picking ${f.int(sampleSize)} participants at random from each edition (the size of the smallest list), calculated exactly. The panel brings together the ${f.int(figures.panelSchools)} schools with participants in the 12 editions from 2013 to 2020 and from 2023 to 2026. “Uncommon” names are those borne by fewer than five participants in that edition.`,
       () =>
         '**Limits.** The lists include neither age nor year of birth, so the changes cannot be attributed to any cause and we cannot talk about generations. Each list is a snapshot of children of different ages.',
       () =>

@@ -22,6 +22,8 @@ const STORY_CATEGORIES = [
   statisticCategories.topSchools,
   statisticCategories.commonNameBySchool,
   statisticCategories.commonSurnameBySchool,
+  statisticCategories.nameInitialDistribution,
+  statisticCategories.surnameInitialDistribution,
 ];
 
 /** A response never brings more rows than this, and it does not say that it was cut. */

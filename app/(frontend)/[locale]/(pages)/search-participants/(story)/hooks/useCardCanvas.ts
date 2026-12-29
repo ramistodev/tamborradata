@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import type { StoryCard } from '@/app/types/api/story.types';
 import { usePrefersReducedMotion } from '../../../../hooks/usePrefersReducedMotion';
 import { playCard } from '../motion/cardMotion';
-import { buildCardContent, loadCardFonts } from '../utils/card/cardContent';
+import { buildCardContent, loadCardAssets } from '../utils/card/cardContent';
 import { CARD_HEIGHT, CARD_WIDTH } from '../utils/card/constants';
 import { drawCard } from '../utils/card/drawCard';
 import { FINAL_FRAME } from '../utils/card/types';
@@ -28,7 +28,7 @@ export function useCardCanvas(card: StoryCard) {
 
     const content = buildCardContent(card);
 
-    loadCardFonts().then(() => {
+    loadCardAssets().then(() => {
       if (!isCurrent) return;
 
       const frame = reducedMotion ? FINAL_FRAME : { progress: 0, beat: 0 };

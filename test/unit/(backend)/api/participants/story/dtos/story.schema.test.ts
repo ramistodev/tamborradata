@@ -10,7 +10,12 @@ describe('checkStoryParams', () => {
       locale: 'eu',
       nameKey: 'ane garcia',
       schoolKey: 'school',
+      includePossible: false,
     });
+  });
+
+  it('reads the answer about the editions that may be theirs', () => {
+    expect(checkStoryParams('es', { ...body, includePossible: true }).includePossible).toBe(true);
   });
 
   it.each([
@@ -19,6 +24,7 @@ describe('checkStoryParams', () => {
     ['es', 'text'],
     ['es', { ...body, nameKey: '' }],
     ['es', { ...body, nameKey: 5 }],
+    ['es', { ...body, includePossible: 'true' }],
     ['es', { ...body, schoolKey: 'x'.repeat(5000) }],
   ])('rejects %s %j', (locale, value) => {
     expect(() => checkStoryParams(locale, value)).toThrow(ValidationError);

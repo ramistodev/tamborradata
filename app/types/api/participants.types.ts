@@ -23,6 +23,22 @@ export interface ParticipantsResponse {
   nameKey: string;
   school: School;
   participations: Participation[];
+  story: StoryLink;
+}
+
+/** What the story of a record tells, which can be more than the record. */
+export interface StoryLink {
+  /** Every spelling of the person in it, the one of the record first. */
+  nameKeys: string[];
+  /** Editions of all of them, from the oldest to the latest. */
+  years: number[];
+  possible: PossibleMatch | null;
+}
+
+/** Editions without the second surname that may be of the same person. Only they can know. */
+export interface PossibleMatch {
+  name: string;
+  years: number[];
 }
 
 export interface Participation {

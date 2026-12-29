@@ -125,6 +125,7 @@ export interface ArticleCopy {
     checkedDescription: string;
     confusion: string;
     coverage: Text;
+    ownMistake: Text;
     dirty: string;
     duplicates: Text;
     integrity: string;

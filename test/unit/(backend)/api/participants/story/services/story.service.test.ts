@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { fetchParticipants } from '@/app/(backend)/api/participants/repo/participants.repo';
 import { getStoryParticipations } from '@/app/(backend)/api/participants/story/[locale]/repo/storyParticipant.repo';
 import {
   getEntityRanks,
@@ -20,8 +21,11 @@ import {
   type StoryResponse,
 } from '@/app/types/api/story.types';
 import { locale as locales } from '@/app/types/locale';
+import { statisticCategories } from '@/app/types/statistics';
+import { makeParticipantRow } from '@/test/fixtures/dbRows';
 import {
   oneEdition,
+  ranksOf,
   rareName,
   schoolSizes,
   storyPeriods,
@@ -31,6 +35,9 @@ import {
 } from '@/test/fixtures/story';
 
 vi.mock('next/cache', async () => (await import('@/test/helpers/nextCacheMock')).nextCacheModule());
+vi.mock('@/app/(backend)/api/participants/repo/participants.repo', () => ({
+  fetchParticipants: vi.fn(),
+}));
 vi.mock('@/app/(backend)/api/participants/story/[locale]/repo/storyParticipant.repo', () => ({
   getStoryParticipations: vi.fn(),
 }));
@@ -43,7 +50,12 @@ vi.mock('@/app/(backend)/api/participants/story/[locale]/repo/storyStatistics.re
   getStoryStatistics: vi.fn(),
 }));
 
-const params = { nameKey: 'name', schoolKey: 'school', locale: 'es' } as const;
+const params = {
+  nameKey: 'julen ramos arruti',
+  schoolKey: 'school',
+  includePossible: false,
+  locale: 'es',
+} as const;
 
 function mockProfile(profile: StoryProfile) {
   vi.mocked(getStoryParticipations).mockResolvedValue(profile.participations);
@@ -88,6 +100,8 @@ beforeEach(() => {
   vi.mocked(getStoryPeriods).mockResolvedValue(storyPeriods);
   vi.mocked(getStoryStatistics).mockResolvedValue(storyStatistics);
   vi.mocked(getSchoolSizes).mockResolvedValue(schoolSizes);
+  // The same person is not written in any other way
+  vi.mocked(fetchParticipants).mockResolvedValue([]);
 });
 
 describe('storyService', () => {
@@ -170,7 +184,6 @@ describe('storyService', () => {
       'schoolCount',
       'schoolSurname',
       'nameSchools',
-      'surnameSchools-olalde',
     ]);
   });
 
@@ -215,7 +228,7 @@ describe('storyService', () => {
     }
   });
 
-  it('tells the name, then the surnames, then the school and then the rest of schools', async () => {
+  it('starts with the topic that stands out and ends with the rest of schools', async () => {
     mockProfile(twoEditions);
     const { scenes } = await storyService(params, seeded(1));
 
@@ -223,20 +236,22 @@ describe('storyService', () => {
       [
         'intro',
         'editions',
+        'surnamePeak-ramos',
+        'surnames',
+        'surnameRank',
         'nameTotal',
         'nameRank',
         'nameChange',
         'nameEvolution',
-        'surnames',
-        'surnameRank',
+        'perennial',
         'schoolChange',
         'schoolCount',
         'schoolName',
         'schoolSurname',
+        'schoolSize',
+        'schoolOnlySurname-ramos',
         'nameSchools',
         'topSchools',
-        'surnameSchools-ramos',
-        'surnameSchools-arruti',
       ]
     );
   });
@@ -245,7 +260,7 @@ describe('storyService', () => {
     mockProfile(twoEditions);
     const story = await storyService(params, seeded(1));
 
-    expect(sceneOf(story, 'nameTotal').text).toBe('En las listas hay 2.802 nombres distintos.');
+    expect(sceneOf(story, 'nameTotal').text).toBe('Y eso que hay 2.802 nombres distintos.');
     expect(sceneOf(story, 'nameRank').text).toBe(
       'Así quedó tu nombre en 2018. Sumando todas las ediciones, es el 18 que más se repite.'
     );
@@ -263,7 +278,8 @@ describe('storyService', () => {
     });
     expect(sceneOf(story, 'schoolName')).toMatchObject({ title: 'Julen, puesto 4 en tu colegio' });
     expect(sceneOf(story, 'topSchools')).toMatchObject({
-      title: 'Amara es donde más ha salido Julen',
+      title: 'Tu colegio es territorio Julen',
+      text: 'Solo en Amara ha salido más veces tu nombre.',
       content: {
         rows: [
           { rank: 1, label: 'Amara', value: 20 },
@@ -276,10 +292,9 @@ describe('storyService', () => {
     });
   });
 
-  it('makes every card of the person and nobody else', async () => {
+  it('signs every card with the whole name, the school and the years', async () => {
     mockProfile(twoEditions);
     const { cards } = await storyService(params, seeded(1));
-    const { signature, art } = cardOf(cards, 'complete');
 
     expect(cards.map(({ id }) => id)).toEqual([
       'evolution',
@@ -288,26 +303,147 @@ describe('storyService', () => {
       'edition',
       'complete',
     ]);
-    expect(cardOf(cards, 'edition').signature).toEqual({
-      name: 'Julen Ramos Arruti',
-      detail: 'Santo, 2018 y 2019',
-    });
-    // The poster already is the whole name
-    expect(signature).toBeNull();
-    expect(art).toMatchObject({ lines: ['Julen', 'Ramos', 'Arruti'] });
+    for (const { signature } of cards) {
+      expect(signature).toEqual({ parts: ['Julen Ramos Arruti', 'Santo'], years: '2018 · 2019' });
+    }
+    expect(cardOf(cards, 'complete').art).toMatchObject({ lines: ['Julen', 'Ramos', 'Arruti'] });
   });
 
-  it('has three cards about one thing each', async () => {
-    mockProfile(twoEditions);
-    const { cards } = await storyService(params, seeded(1));
-    const evolution = JSON.stringify(cardOf(cards, 'evolution'));
-    const surnames = JSON.stringify(cardOf(cards, 'surnames'));
+  it.each([
+    ['two editions', twoEditions],
+    ['one edition', oneEdition],
+    ['rare name', rareName],
+  ])('gives away two things at most on an anonymous card: %s', async (_, profile) => {
+    mockProfile(profile);
+    const [{ school, resolution }] = profile.participations;
+    const [surname, secondSurname] = resolution.surnames;
 
-    expect(evolution).toMatch(/Julen/);
-    expect(evolution).not.toMatch(/Ramos|Arruti|Santo/);
-    expect(surnames).not.toMatch(/Santo/);
-    expect(cardOf(cards, 'schools').signature).toEqual({ name: 'Julen', detail: 'Santo' });
-    expect(JSON.stringify(cardOf(cards, 'schools'))).not.toMatch(/Ramos|Arruti|20\d\d/);
+    for (const locale of Object.values(locales)) {
+      const { cards, anonymousCards } = await storyService({ ...params, locale }, seeded(1));
+      expect(anonymousCards.map(({ id }) => id)).toEqual(cards.map(({ id }) => id));
+
+      for (const { id, ...card } of anonymousCards) {
+        // The schools of the drawing are the ones of the name, and one of them is the person's
+        const text = JSON.stringify(card);
+        const told = [resolution.primary_name, surname, school.canonical_name].filter((item) =>
+          text.includes(item)
+        );
+        expect(told.length, `${id} in ${locale}`).toBeLessThanOrEqual(2);
+        if (secondSurname) expect(text).not.toContain(secondSurname);
+      }
+    }
+  });
+
+  describe('editions written in another way', () => {
+    const row = (year: number, name: string, names: string[], surnames: string[]) =>
+      makeParticipantRow({
+        year,
+        name,
+        name_key: name.toLowerCase(),
+        resolution: { name_keys: names, surname_keys: surnames },
+      });
+    const mine = [2018, 2019].map((year) =>
+      row(year, 'Julen Ramos Arruti', ['julen'], ['ramos', 'arruti'])
+    );
+
+    it('joins the ones with one given name more', async () => {
+      mockProfile(twoEditions);
+      vi.mocked(fetchParticipants).mockResolvedValue([
+        ...mine,
+        row(2022, 'Julen Ander Ramos Arruti', ['julen', 'ander'], ['ramos', 'arruti']),
+      ]);
+
+      const { person, cards } = await storyService(params, seeded(1));
+      expect(person.years).toEqual([2018, 2019, 2022]);
+      expect(cards[0].signature.years).toBe('2018 · 2019 · 2022');
+    });
+
+    it.each([
+      [true, [2018, 2019, 2022]],
+      [false, [2018, 2019]],
+    ])(
+      'counts the ones without the second surname when told: %s',
+      async (includePossible, years) => {
+        mockProfile(twoEditions);
+        vi.mocked(fetchParticipants).mockResolvedValue([
+          ...mine,
+          row(2022, 'Julen Ramos', ['julen'], ['ramos']),
+        ]);
+
+        const { person } = await storyService({ ...params, includePossible }, seeded(1));
+        expect(person.years).toEqual(years);
+      }
+    );
+
+    it('does not believe the user when it could be someone else', async () => {
+      mockProfile(twoEditions);
+      vi.mocked(fetchParticipants).mockResolvedValue([
+        ...mine,
+        row(2022, 'Julen Ramos', ['julen'], ['ramos']),
+        row(2020, 'Julen Ramos Lasa', ['julen'], ['ramos', 'lasa']),
+      ]);
+
+      const { person } = await storyService({ ...params, includePossible: true }, seeded(1));
+      expect(person.years).toEqual([2018, 2019]);
+    });
+  });
+
+  it('starts with what makes the person different', async () => {
+    // Nobody was called Julen before their first edition, and Arruti is only theirs
+    const isBefore = (id: string) => /-20(08|1[1-7])$/.test(id);
+    mockProfile({
+      ...twoEditions,
+      ranks: twoEditions.ranks
+        .filter(({ statistic_id, entity_key }) => entity_key !== 'julen' || !isBefore(statistic_id))
+        .map((rank) =>
+          rank.entity_key === 'arruti'
+            ? { ...rank, value: rank.statistic_id.endsWith('-0') ? 2 : 1 }
+            : rank
+        ),
+    });
+    const story = await storyService(params, seeded(1));
+    const ids = story.scenes.map(({ id }) => id);
+
+    expect(ids.indexOf('nameDebut')).toBeLessThan(ids.indexOf('nameTotal'));
+    expect(sceneOf(story, 'nameDebut')).toMatchObject({
+      title: 'Contigo se estrenó el nombre Julen',
+      text: expect.stringContaining('hasta 2018'),
+    });
+    expect(ids).toContain('onlySurname-arruti');
+    // It would be the answer
+    expect(ids).not.toContain('surnamesQuestion');
+  });
+
+  it('tells once what the name and the surnames have in common', async () => {
+    const years = storyPeriods.map(({ start_year }) => start_year ?? 0);
+    const ramos = years.map((year) => `${year}:30:${{ 0: 400, 2019: 30 }[year] ?? 25}`).join(' ');
+    mockProfile({
+      ...twoEditions,
+      ranks: [
+        ...twoEditions.ranks.filter(({ entity_key }) => entity_key !== 'ramos'),
+        ...ranksOf(statisticCategories.topSurnames, 'ramos', ramos),
+      ],
+    });
+    const story = await storyService(params, seeded(1));
+    const ids = story.scenes.map(({ id }) => id.split('-')[0]);
+
+    expect(sceneOf(story, 'perennial').title).toBe('Julen y Ramos nunca fallan');
+    expect(sceneOf(story, 'surnamePeak-ramos').title).toBe('2019 fue el gran año de Ramos');
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('starts with the surname when it is the most striking thing', async () => {
+    mockProfile({
+      ...twoEditions,
+      ranks: twoEditions.ranks.map((rank) =>
+        rank.entity_key === 'arruti'
+          ? { ...rank, value: rank.statistic_id.endsWith('-0') ? 2 : 1 }
+          : rank
+      ),
+    });
+    const ids = (await storyService(params, seeded(1))).scenes.map(({ id }) => id);
+
+    expect(ids.indexOf('onlySurname-arruti')).toBeLessThan(ids.indexOf('nameTotal'));
   });
 
   it('marks what belongs to the person on every card', async () => {
@@ -319,9 +455,18 @@ describe('storyService', () => {
     const complete = cardOf(cards, 'complete');
 
     if (evolution.art.type !== cardArtTypes.skyline) throw new Error('Not a skyline');
-    expect(evolution.headline).toBe('Salí en 2018 y 2019');
+    expect(evolution.headline).toBe('En 2018 éramos 52 Julen');
     expect(evolution.art.points.filter(({ isMine }) => isMine).map(({ year }) => year)).toEqual([
       2018, 2019,
+    ]);
+
+    expect(evolution.facts).toEqual([
+      { label: 'Puesto en 2018', value: '18' },
+      { label: 'El año más Julen', value: '2013' },
+      { label: 'Julen en 2019', value: '39' },
+      { label: 'Puesto en 2019', value: expect.any(String) },
+      { label: 'Puesto de Julen', value: '18' },
+      { label: 'Julen en total', value: '763' },
     ]);
 
     if (schools.art.type !== cardArtTypes.drums) throw new Error('Not the schools');
@@ -336,9 +481,9 @@ describe('storyService', () => {
     });
 
     if (surnames.art.type !== cardArtTypes.duel) throw new Error('Not a duel');
-    expect(surnames.headline).toBe('Soy Julen, Ramos y Arruti');
+    expect(surnames.headline).toBe('Soy Julen Ramos Arruti');
     expect(surnames.art.sides).toMatchObject([
-      { label: 'Ramos', detail: '277 veces, puesto 34' },
+      { label: 'Ramos', detail: '277 veces, puesto 34', mine: '18 en 2018 y 22 en 2019' },
       { label: 'Arruti', detail: '205 veces, puesto 51' },
     ]);
     expect(surnames.art.sides[0].points?.filter(({ mine }) => mine)).toEqual([
@@ -347,9 +492,12 @@ describe('storyService', () => {
     ]);
 
     expect(complete.facts).toEqual([
-      { label: 'Julen', value: '18' },
-      { label: 'Ramos', value: '34' },
-      { label: 'Arruti', value: '51' },
+      { label: 'Puesto de Julen', value: '18' },
+      { label: 'Puesto de Ramos', value: '34' },
+      { label: 'Puesto de Arruti', value: '51' },
+      { label: 'Julen en total', value: '763' },
+      { label: 'Ramos en total', value: '277' },
+      { label: 'Arruti en total', value: '205' },
     ]);
     if (complete.art.type !== cardArtTypes.poster) throw new Error('Not a poster');
     expect(complete.art.points.filter(({ mine }) => mine)).toEqual([
@@ -373,7 +521,7 @@ describe('storyService', () => {
     ]);
     expect(cardOf(cards, 'name')).toMatchObject({
       headline: 'Zuriñe ha sonado una vez, y es la mía',
-      signature: { name: 'Zuriñe', detail: null },
+      signature: { parts: ['Zuriñe Olalde', 'Lanceros'], years: '2012' },
       sticker: null,
     });
     expect(surnames.art).toMatchObject({ sides: [{ label: 'Olalde', points: null }] });

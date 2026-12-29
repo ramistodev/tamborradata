@@ -28,8 +28,8 @@ describe('FAQSection', () => {
     const questions = screen.getAllByRole('button').map((button) => button.textContent);
     expect(questions).toEqual([
       m.items.scope.question,
+      m.items.story.question,
       m.items.requirements.question,
-      m.items.whySchool.question,
       m.items.matchTypes.question,
       m.items.multipleResults.question,
       m.items.years.question,

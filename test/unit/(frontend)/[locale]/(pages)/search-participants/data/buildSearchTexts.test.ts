@@ -21,7 +21,7 @@ describe('buildSearchTexts', () => {
       expect(buildSearchTexts(t, makeGlobalOverview())).toEqual({
         title: 'Buscar participante de la Tamborrada Infantil de Donostia',
         description:
-          'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio y mira en qué años salieron. Ediciones de 2000 a 2025.',
+          'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio, mira en qué años salieron (2000-2025) y abre su Story para compartirla.',
       });
     });
 
@@ -32,7 +32,7 @@ describe('buildSearchTexts', () => {
       const result = buildSearchTexts(t, globalPeriod as never);
 
       expect(result.description).toBe(
-        'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio y mira en qué años salieron, con enlace a la fuente original.'
+        'Busca participantes de la Tamborrada Infantil de Donostia por nombre y colegio, mira en qué años salieron y abre su Story para compartirla.'
       );
     });
   });

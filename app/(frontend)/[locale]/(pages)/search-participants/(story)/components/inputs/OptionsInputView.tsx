@@ -12,7 +12,7 @@ export function OptionsInputView({ input, solution, answer, onAnswer }: InputPro
           aria-pressed={value === answer}
           aria-disabled={answer !== undefined}
           onClick={() => onAnswer(value)}
-          className={`rounded-xl border-2 px-6 py-5 story-display text-2xl transition-[background-color,border-color,scale] ${getChoiceStyles(value, solution, answer)}`}
+          className={`rounded-xl border-2 px-6 py-5 [@media(max-height:780px)]:py-3 story-display text-2xl transition-[background-color,border-color,scale] ${getChoiceStyles(value, solution, answer)}`}
         >
           {label}
         </button>

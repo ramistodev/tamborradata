@@ -46,7 +46,7 @@ describe('StoryOpening', () => {
     expect(screen.getByText('9.848')).toBeInTheDocument();
     // Anywhere on the screen, not only on the drum
     await user.click(screen.getByText('9.848'));
-    expect(screen.getByText('Dos son tuyas. 2018 y 2019')).toBeInTheDocument();
+    expect(screen.getByText('Dos son tuyas, 2018 y 2019')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: t.opening.tap }));
     expect(screen.getByRole('button', { name: t.opening.waiting })).toBeInTheDocument();

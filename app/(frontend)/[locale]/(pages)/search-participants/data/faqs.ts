@@ -13,8 +13,8 @@ type FaqFormatter = ReturnType<typeof useFormatter>;
 
 const KEYS_BEFORE_YEARS = [
   'scope',
+  'story',
   'requirements',
-  'whySchool',
   'matchTypes',
   'multipleResults',
 ] as const;

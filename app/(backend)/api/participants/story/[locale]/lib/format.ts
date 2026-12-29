@@ -15,8 +15,11 @@ export function formatPercentage(value: number, locale: Locale, decimals: number
 
 /** "2018", "2018 y 2019", "2017, 2018 y 2019". */
 export function formatYears(years: number[], locale: Locale): string {
-  return new Intl.ListFormat(locale, { type: 'conjunction' }).format(years.map(String));
+  return formatList(years.map(String), locale);
 }
+
+export const formatList = (items: string[], locale: Locale): string =>
+  new Intl.ListFormat(locale, { type: 'conjunction' }).format(items);
 
 /**
  * A year with the Basque suffix of "of": numbers read with a final consonant take "-eko" (2025eko)

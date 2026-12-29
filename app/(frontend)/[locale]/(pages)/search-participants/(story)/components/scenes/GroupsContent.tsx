@@ -9,14 +9,14 @@ export function GroupsContent({ groups }: { groups: StoryGroup[] }) {
   const formatNumber = useNumberFormat();
 
   return (
-    <div className="flex flex-col gap-8 [@media(max-height:700px)]:gap-4">
+    <div className="flex flex-col gap-8 [@media(max-height:780px)]:gap-4">
       <div aria-hidden="true" className="flex flex-wrap justify-center gap-2 sm:gap-3">
         {groups.flatMap(({ label, value }, group) =>
           Array.from({ length: value }, (_, index) => (
             <span
               key={`${label}-${index}`}
               data-dot
-              className={`size-6 rounded-full sm:size-8 [@media(max-height:700px)]:size-5 ${GROUP_COLORS[group]}`}
+              className={`size-6 rounded-full sm:size-8 [@media(max-height:780px)]:size-5 ${GROUP_COLORS[group]}`}
             />
           ))
         )}

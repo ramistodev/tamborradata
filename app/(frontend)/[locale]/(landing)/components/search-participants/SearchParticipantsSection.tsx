@@ -5,7 +5,7 @@ import type { OverviewResponse } from '../../../../../types/api/overview.types';
 import { ExampleResultCard } from './ExampleResultCard';
 import { SearchSteps } from './SearchSteps';
 
-const STEP_KEYS = ['name', 'school', 'sources'] as const;
+const STEP_KEYS = ['name', 'school', 'sources', 'story'] as const;
 
 export async function SearchParticipantsSection({
   overview,

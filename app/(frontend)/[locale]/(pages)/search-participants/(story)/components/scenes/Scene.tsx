@@ -15,6 +15,12 @@ import { QuestionScene } from './QuestionScene';
 import { RankingContent } from './RankingContent';
 import { VersusScene } from './VersusScene';
 
+/** As big as it can be with its longest word, which is often a name, in a single line. */
+const getMessageSize = (title: string) => {
+  const longest = Math.max(...title.split(' ').map((word) => word.length));
+  return `min(clamp(2.5rem, 12vw, 6.5rem), ${125 / longest}vw)`;
+};
+
 interface SceneProps {
   scene: StoryScene;
   answer: string | undefined;
@@ -54,8 +60,12 @@ export function Scene({ scene, answer, drawing, onAnswer }: SceneProps) {
 
   if (content.type === storyContentTypes.message) {
     return (
-      <div className="m-auto flex flex-col gap-6 text-center">
-        <h2 data-title className="story-display text-[clamp(2.5rem,12vw,6.5rem)]">
+      <div className="m-auto flex w-full flex-col gap-6 text-center">
+        <h2
+          data-title
+          style={{ fontSize: getMessageSize(title) }}
+          className="story-display text-balance wrap-break-word"
+        >
           {title}
         </h2>
         <p data-enter className="mx-auto max-w-md text-xl text-text-secondary">
@@ -69,18 +79,18 @@ export function Scene({ scene, answer, drawing, onAnswer }: SceneProps) {
   const isFigure = content.type === storyContentTypes.figure;
 
   return (
-    <div className="m-auto flex w-full flex-col gap-8 [@media(max-height:700px)]:gap-4">
+    <div className="m-auto flex w-full flex-col gap-8 [@media(max-height:780px)]:gap-4">
       <div className={`flex flex-col gap-3 ${isFigure ? 'order-last text-center' : ''}`}>
         <h2
           data-title
-          className="story-display text-3xl text-balance wrap-break-word sm:text-5xl [@media(max-height:700px)]:text-2xl"
+          className="story-display text-3xl text-balance wrap-break-word sm:text-5xl [@media(max-height:780px)]:text-2xl"
         >
           {title}
         </h2>
         {text && (
           <p
             data-enter
-            className="text-lg text-pretty [@media(max-height:700px)]:text-base text-text-secondary"
+            className="text-lg text-pretty [@media(max-height:780px)]:text-base text-text-secondary"
           >
             {text}
           </p>

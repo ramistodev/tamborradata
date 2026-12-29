@@ -5,9 +5,9 @@ export default {
   metadata: {
     title: "Search Children's Tamborrada Participants in Donostia",
     description:
-      "Search participants of the Children's Tamborrada of Donostia by name and school and see which years they took part. Editions from {startYear} to {endYear}.",
+      "Search participants of the Children's Tamborrada of Donostia by name and school, see which years they took part ({startYear}-{endYear}) and open their Story to share it.",
     descriptionFallback:
-      "Search participants of the Children's Tamborrada of Donostia by name and school and see which years they took part, with a link to the original source.",
+      "Search participants of the Children's Tamborrada of Donostia by name and school, see which years they took part and open their Story to share it.",
   },
   hero: {
     titleLine1: 'Search for a participant',
@@ -93,16 +93,23 @@ export default {
     noData: 'No data',
     partial: 'Incomplete data',
     mine: 'You took part',
+    possible: {
+      title: 'Are you {name} too?',
+      text: 'Someone with that name took part with your school in {years}, without a second surname. If it was you, we will add it to your story.',
+      yes: 'Yes, that’s me',
+      no: 'No, that’s not me',
+    },
     opening: {
       total:
         'participations in the Children’s Tamborrada between {from} and {to}. Each dot is one.',
-      mine: '{count, plural, =1 {One is yours.} =2 {Two are yours.} =3 {Three are yours.} other {# are yours.}}',
+      mine: '{count, plural, =1 {One is yours} =2 {Two are yours} =3 {Three are yours} other {# are yours}}',
       tap: 'Tap',
       waiting: 'Just a moment…',
     },
     card: {
       title: 'Choose your card',
       text: 'Each one shows something different. Pick one to save it or share it.',
+      anonymous: 'Make the card anonymous',
       download: 'Download',
       share: 'Share',
       choose: 'What do you want to do with your card?',
@@ -172,12 +179,12 @@ export default {
   structuredData: {
     home: 'Home',
     keywords:
-      "search Children's Tamborrada participants, participation history, Children's Tamborrada Donostia, drummers and cantineras, participation by school, Diario Vasco",
+      "search Children's Tamborrada participants, Tamborradata Story, personal Tamborrada recap, participation history, Children's Tamborrada Donostia, drummers and cantineras, participation by school, Diario Vasco",
     appName: "Children's Tamborrada participant search",
     appDescription:
-      "Web tool to search participants of the Children's Tamborrada of Donostia by name and school and check in which years they took part. Editions from {startYear} to {endYear}.",
+      "Web tool to search participants of the Children's Tamborrada of Donostia by name and school and check in which years they took part. Editions from {startYear} to {endYear}. It includes Tamborradata Story, an interactive recap of each participant in the style of Spotify Wrapped, with a card to share.",
     appDescriptionFallback:
-      "Web tool to search participants of the Children's Tamborrada of Donostia by name and school and check in which years they took part.",
+      "Web tool to search participants of the Children's Tamborrada of Donostia by name and school and check in which years they took part. It includes Tamborradata Story, an interactive recap of each participant in the style of Spotify Wrapped, with a card to share.",
   },
   faq: {
     kicker: 'Frequently asked questions',
@@ -188,15 +195,15 @@ export default {
         answer:
           "You can check in which editions of the Children's Tamborrada of Donostia a person appears over the years. Each result shows the name as it was published, the school, the years of participation and a link to the source where that participation was obtained.",
       },
+      story: {
+        question: 'What is Tamborradata Story?',
+        answer:
+          "It is an interactive recap of a person's time in the Children's Tamborrada of Donostia, in the style of Spotify Wrapped. Search for their name, press “See your story” and find out in which years they took part and how often their first name and surnames are repeated. At the end you can save or share a card with their data. It is free and you do not need to sign up.",
+      },
       requirements: {
         question: 'What do I need to search for someone?',
         answer:
-          'Type at least three words (for example, the first name and both surnames) and choose the school. Capital letters and accents do not matter. If the person has two first names, you can leave out the second one.',
-      },
-      whySchool: {
-        question: 'Why do I have to choose a school?',
-        answer:
-          'Because many first names and surnames are repeated among the participants, and the school makes it possible to tell people apart. The search is made only within the school you choose, so the results are more precise and only people from the school you care about appear.',
+          'Type at least three words (for example, the first name and both surnames) and choose the school. Capital letters and accents do not matter. If the person has two first names, you can leave out the second one. The school helps to tell apart people with the same name.',
       },
       matchTypes: {
         question: 'What do “exact match” and “compatible match” mean?',

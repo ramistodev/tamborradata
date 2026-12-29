@@ -46,12 +46,12 @@ export default {
     correct: 'Hori da! {yearOf} edizioan izan zen',
     wrong: '{yearOf} edizioan izan zen',
     title: 'Horrela entzun da zure izena',
-    text: 'Puntua zenbat eta gorago egon, orduan eta ohikoagoa zen {name} izena urte horretan. Ukitu bat datua ikusteko.',
+    text: 'Ukitu puntu bat urte horretan {name} izena zenbatek zuten ikusteko.',
     detail:
       '{count, plural, =0 {Inork ez zuen izen hori} one {Parte-hartzaile #} other {# parte-hartzaile}}',
     partialDetail:
       '{count, plural, =0 {Inork ez zuen izen hori} one {Parte-hartzaile #} other {# parte-hartzaile}}. Edizio honetako datuak ez daude osorik',
-    peak: '{name} izena ez da inoiz {yearOf} edizioan bezain ohikoa izan, parte-hartzaileen {share} izan baitzuen. Ukitu puntu bat datua ikusteko.',
+    peak: '{name} izena ez da inoiz {yearOf} edizioan bezain ohikoa izan, parte-hartzaileen {share} izan baitzuen.',
   },
   school: {
     taps: 'Zure ikastetxeko zenbat parte-hartzailek zuten {name} izena {yearOf} edizioan?',
@@ -87,14 +87,13 @@ export default {
   },
   surnames: {
     versus: 'Zure bi abizenetatik, zein errepikatzen da gehiago?',
-    versusText: 'Edizio eta ikastetxe guztiak hartzen dira kontuan.',
+    versusText: 'Pentsatu urte eta ikastetxe guztietan.',
     versusCorrect: 'Asmatu duzu!',
     versusWrong: '{surname} da',
     winner: '{surname} abizena gehiagotan agertzen da',
     winnerText:
       '{fromOf} ediziotik, {winner} abizena {most, number, grouped} aldiz agertu da eta {loser} abizena {least, plural, one {behin} other {{least, number, grouped} aldiz}}.',
     tie: 'Zure abizenak berdin agertzen dira',
-    totalText: 'Edizio guztiak kontuan hartuta.',
     rankCorrect: 'Oso ondo! {rank}. postua zen',
     rankAlmost: 'Ia-ia! {rank}. postua zen',
     rankWrong: '{rank}. postua zen',
@@ -106,12 +105,15 @@ export default {
     rankDetail:
       'Zerrendetan {total, number, grouped} abizen desberdin daude, eta {surname} {rank}. errepikatuena da.',
     rankOther: '{surname} {rank}. errepikatuena da.',
+    tieText: 'Batak ez dio besteari irabazten.',
+    countText: 'Oso jende gutxik du abizen hori.',
   },
   nameTotal: {
     title: 'aldiz agertu da {name} izena, {from} urteaz geroztik',
-    distinct: 'Zerrendetan {total, number, grouped} izen desberdin daude.',
+    distinct: 'Eta {total, number, grouped} izen desberdin daude.',
     overall: 'Edizio guztiak batuta, {rank}. errepikatuena da.',
-    rare: '{count, plural, one {Behin bakarrik agertu da, zurekin.} other {Ez da ohiko izena zerrendetan.}}',
+    rare: 'Ez du edonork izen hori.',
+    only: 'Zerrendetan ez du beste inork izen hori. Zurea da, osorik.',
   },
   schools: {
     question: 'Zenbat ikastetxetan agertu da noizbait {name} izena?',
@@ -124,17 +126,47 @@ export default {
       '{label} {present} ikastetxetan agertu da, baina {regular, plural, one {bakarrean} other {# ikastetxetan bakarrik}} agertu ohi da',
     never: '{label} {present} ikastetxetan agertu da, baina ez da bakar batean ere agertu ohi',
     onlyMine: '{label} zure ikastetxean bakarrik agertu da',
-    regularText:
-      'Izen bat ikastetxe batean agertu ohi dela diogu urteen erdietan edo gehiagotan agertu denean. Ikastetxe horren hiru urte izan behar ditugu gutxienez.',
     regular: 'Agertu ohi da',
     occasional: 'Gutxitan agertu da',
     absent: 'Ez da inoiz agertu',
-    top: '{school} da {name} gehien agertu den ikastetxea',
-    topText:
-      'Zurea {rank}. postuan dago. Ikastetxe handiek abantaila dute, agertu den aldi guztiak zenbatzen ditugulako.',
-    topMine: 'Zurea da {name} gehien agertu den ikastetxea',
-    topMineText: 'Ikastetxe handiek abantaila dute, agertu den aldi guztiak zenbatzen ditugulako.',
-    sameRule: 'Zure izenarekin bezala zenbatzen dugu, urteen erdietan edo gehiagotan.',
+    first: 'Zure ikastetxea {name} izenaren etxea da',
+    firstText: 'Beste inon ez da zure izena gehiagotan agertu.',
+    second: 'Zure ikastetxea {name} izenaren lurraldea da',
+    secondText: '{school} ikastetxean bakarrik agertu da gehiagotan zure izena.',
+    third: 'Zure ikastetxea {name} izenaren podiumean dago',
+    thirdText: 'Bi ikastetxetan bakarrik agertu da gehiagotan zure izena.',
+    lower: 'Zure ikastetxea, {rank}. postua {name} izenean',
+    lowerText: 'Zure izena {total} ikastetxetan entzun da, eta zurea horietako bat da.',
+  },
+  traits: {
+    surnamePeak: '{yearOf} edizioa izan zen {surname} abizenaren urte handia',
+    surnamePeakText: 'Inoiz ez zarete hainbeste izan, {count}. Eta zu han zeunden.',
+    schoolSurname: '{surname} zure ikastetxeko abizena da',
+    schoolSurnameText: 'Abizen hori {school} ikastetxearekin bakarrik entzun da.',
+    perennial: '{names}, beti hor',
+    perennialText:
+      'Ezagutzen ditugun {total} edizioetan agertu {count, plural, one {da} other {dira}}. Oso gutxik esan dezakete gauza bera.',
+    nameDebut: '{name} izena zurekin estreinatu zen',
+    surnameDebut: '{surname} abizena zurekin estreinatu zen',
+    debutText:
+      '{count, plural, one {Gure zerrendetan inork ez zuen eraman {yearOf} edizioan zu atera arte.} other {Gure zerrendetan inork ez zuen eraman {yearOf} edizioa arte. Urte hartan {count} lagunek estreinatu zenuten.}}',
+    onlySurname: 'Beste inork ez du {surname} abizena',
+    onlySurnameText:
+      '{total, number, grouped} abizen desberdinen artean, hau zuk bakarrik eraman duzu.',
+    schoolUp: 'Zure ikastetxea {change} hazi da zu atera zinenetik',
+    schoolDown: 'Zure ikastetxearen urte handiak bizi izan zenituen',
+    schoolText:
+      '{fromOf} edizioan {previous} atera ziren {school} ikastetxearekin. {toOf} edizioan {current} izan ziren.',
+  },
+  extras: {
+    initial: '{letter} da {rank}. hasierako letra',
+    nameInitial:
+      '{count, plural, one {{yearOf} edizioan izen bakar bat hasten zen {letter} letraz, zurea.} other {{yearOf} edizioan {count, number, grouped} izen hasten ziren {letter} letraz, eta horietako bat zurea zen.}}',
+    surnameInitial:
+      '{count, plural, one {{yearOf} edizioan abizen bakar bat hasten zen {letter} letraz, zurea.} other {{yearOf} edizioan {count, number, grouped} abizen hasten ziren {letter} letraz, eta horietako bat zurea zen.}}',
+    schoolSize: 'Zure ikastetxea {rank}.a izan zen parte-hartzaileetan',
+    schoolSizeText:
+      '{count, plural, one {{yearOf} edizioan zu bakarrik atera zinen zure ikastetxetik.} other {{yearOf} edizioan {count, number, grouped} atera zineten.}}',
   },
   card: {
     position: 'Postua',
@@ -142,17 +174,12 @@ export default {
     timesAndRank: '{count, number, grouped} aldiz, {rank}. postua',
     crowd:
       '{count, plural, one {{school} ikastetxean ez zegoen beste {name} bat} other {{school} ikastetxean {count, number, grouped} {name} ginen}}',
-    crowdNote:
-      'Puntu bakoitza ikastetxearekin edizio berean atera ginen {total, number, grouped} pertsonetako bat da.',
     bestEdition: 'Urterik onena',
     schoolsReached: 'Ikastetxeak',
-    peakNote: 'Lerroa zenbat eta gorago egon, orduan eta ohikoagoa zen {name} izena.',
     total: '{name} guztira',
     best: 'Urterik onena {year} izan zen, {count} aldiz',
     most: 'Gehienez, {count} edizio batean',
-    participants: 'Parte-hartzaileak',
     editionsWith: '{name} izan duten edizioak',
-    positions: 'Gure postuak gehien errepikatzen direnen artean.',
     editions: '{count} edizio',
     myYears:
       '{count, plural, one {{years} urtean atera nintzen} other {{years} urteetan atera nintzen}}',
@@ -161,19 +188,26 @@ export default {
     positionIn: 'Postua ({year})',
     mySchool: 'Nire ikastetxea {position}. postuan dago {name} izenean',
     mySchoolFirst: 'Ez dago nireak baino {name} gehiago izan duen ikastetxerik',
-    schoolsNote: 'Danbor bakoitzean, {name} zenbat aldiz atera den ikastetxe horrekin.',
     inMySchool: '{name} nire ikastetxean',
     mySchoolEdition:
       '{count, plural, one {{yearOf} edizioan {total, number, grouped} atera ginen {school} ikastetxearekin, eta ez zegoen beste {name} bat} other {{yearOf} edizioan {total, number, grouped} atera ginen {school} ikastetxearekin, eta {count, number, grouped} {name} ginen}}',
-    editionNote:
-      'Puntu bakoitza parte-hartzaile bat da. Zuriz, nire ikastetxea. Horiz, bertako {name} guztiak.',
     iAm: '{name} {surname} naiz',
-    iAmBoth: '{name} naiz, {first} eta {second}',
-    barsNote: 'Barra bakoitza edizio bat da. Horiz, nire urteak.',
+    iAmBoth: '{name} {first} {second} naiz',
     soundedMine:
       '{count, number, grouped} aldiz entzun da {name}, eta {mine, plural, one {bat nirea da} other {# nireak dira}}',
     onlyMine:
       '{count, plural, one {Behin entzun da {name}, eta nirea da} other {# aldiz entzun da {name}, eta guztiak nireak dira}}',
-    drumNote: 'Makila bakoitza edizio bat da. Horiak nireak dira.',
+    participants: 'Parte-hartzaileak, {year}',
+    positionOf: 'Postua, {name}',
+    positionInMySchool: '{name}, postua nire ikastetxean',
+    editionsInMySchool: '{name} izandako urteak nire ikastetxean',
+    inMyEdition: '{yearOf} edizioan {count, number, grouped}',
+    inMyEditions: '{count, number, grouped} aldiz nire {editions} edizioetan',
+    fromMySchool: 'Nire ikastetxekoak',
+    mySchoolIn: 'Nire ikastetxearekin, {year}',
+    distinctNames: 'Izen desberdinak guztira',
+    weWere:
+      '{count, plural, one {{yearOf} edizioan ez zegoen beste {name} bat} other {{yearOf} edizioan {count, number, grouped} {name} ginen}}',
+    iWasThere: '{yearOf} edizioan {total, number, grouped} atera ginen, eta ni han nengoen',
   },
 } satisfies StoryMessages;

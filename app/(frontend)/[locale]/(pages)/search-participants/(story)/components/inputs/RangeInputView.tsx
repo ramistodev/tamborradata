@@ -23,8 +23,8 @@ export function RangeInputView({ input, solution, answer, onAnswer }: InputProps
   };
 
   return (
-    <div className="mx-auto flex max-w-lg flex-col items-center gap-6 [@media(max-height:700px)]:gap-2">
-      <output className="story-display text-8xl [@media(max-height:700px)]:text-6xl tabular-nums">
+    <div className="mx-auto flex max-w-lg flex-col items-center gap-6 [@media(max-height:780px)]:gap-2">
+      <output className="story-display text-8xl [@media(max-height:780px)]:text-6xl [@media(max-height:600px)]:text-4xl! tabular-nums">
         {formatNumber(value)}
       </output>
       <div className="relative w-full pb-10">

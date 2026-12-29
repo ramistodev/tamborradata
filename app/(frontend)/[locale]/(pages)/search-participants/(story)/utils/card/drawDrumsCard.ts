@@ -1,23 +1,30 @@
 import type { DrumsArt } from '@/app/types/api/story.types';
-import { CARD_HEIGHT, CARD_WIDTH, cardColors, CONTENT_WIDTH, MARGIN } from './constants';
-import { drawFacts } from './drawFacts';
+import {
+  ART_TOP,
+  CARD_HEIGHT,
+  CARD_WIDTH,
+  cardColors,
+  CONTENT_WIDTH,
+  TITLE_GAP,
+  MARGIN,
+} from './constants';
+import { drawFacts, getFactsTop } from './drawFacts';
 import { drawSignature } from './drawSignature';
 import { fillCircle } from './shapes';
-import { drawNote, drawTitle, fitTitle, revealLine } from './text';
-import { easeOut, phase, spring, staggered } from './timing';
+import { drawTitle, fitTitle, revealLine } from './text';
+import { phase, spring, staggered } from './timing';
 import type { CardPainting } from './types';
 
-const TOP = 262;
-const ROW_HEIGHT = 158;
-const SMALLEST = 46;
-const BIGGEST = 76;
+const ROW_HEIGHT = 138;
+const SMALLEST = 42;
+const BIGGEST = 66;
 /** From the last one up: the list goes on, but they still have to be read. */
 const LAST_ALPHAS = [0.4, 0.75];
 const TEXT_X = MARGIN + 2 * BIGGEST + 36;
 
 /** The person's school among the rest, each one with a drum as big as its figure. */
 export function drawDrumsCard({ context, content, art, frame }: CardPainting<DrumsArt>) {
-  const { signature, headline, note, facts, fonts } = content;
+  const { signature, headline, facts, fonts } = content;
   const { progress, beat } = frame;
   const { rows, hasAfter } = art;
   const max = Math.max(1, ...rows.map(({ value }) => value));
@@ -32,7 +39,7 @@ export function drawDrumsCard({ context, content, art, frame }: CardPainting<Dru
       spring(ratio) *
       (1 + (isMine ? beat * 0.08 : 0));
     const x = MARGIN + BIGGEST;
-    const y = TOP + ROW_HEIGHT * (index + 0.5);
+    const y = ART_TOP + ROW_HEIGHT * (index + 0.5);
 
     context.save();
     context.globalAlpha = hasAfter && !isMine ? (LAST_ALPHAS[rows.length - 1 - index] ?? 1) : 1;
@@ -60,25 +67,16 @@ export function drawDrumsCard({ context, content, art, frame }: CardPainting<Dru
   drawSignature(context, signature, { fonts, color: cardColors.navy, progress });
 
   context.fillStyle = cardColors.blue;
-  const end = drawTitle(context, {
+  drawTitle(context, {
     text: headline,
     x: MARGIN,
-    y: 1090,
+    y: 1118,
     width: CONTENT_WIDTH,
+    bottom: getFactsTop(facts) - TITLE_GAP,
     size: 112,
     maxLines: 3,
     family: fonts.title,
     ratio: phase(progress, 0.45, 0.85),
   });
-  context.fillStyle = cardColors.navy;
-  if (note) {
-    drawNote(context, note, {
-      x: MARGIN,
-      y: end + 20,
-      width: CONTENT_WIDTH,
-      family: fonts.text,
-      ratio: easeOut(phase(progress, 0.75, 1)),
-    });
-  }
   drawFacts(context, facts, { fonts, color: cardColors.navy, progress });
 }

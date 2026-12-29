@@ -40,12 +40,12 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: () =>
-        'The first obstacle is that the data do not cover every year. Tamborradata has sixteen editions, those of 2008, 2011 to 2020 and 2022 to 2026, and there are no records for 2009, 2010 or 2021. That is why Nora’s first jump appears so suddenly: in 2008 it was number 73, with 14 participants, and by 2011 it was already number 25, with 30. In three years, more than double.',
+        'The first obstacle is that the data do not cover every year. Tamborradata has sixteen editions, those of 2008, 2011 to 2020 and 2022 to 2026, and there are no records for 2009, 2010 or 2021. That is why Nora’s first jump appears so suddenly: in 2008 it was number 73, with 14 participants, and by 2011 it was already number 25, with 41. In three years, almost triple.',
     },
     {
       kind: 'text',
       text: () =>
-        `After that the climb becomes more gradual. In 2013 Nora was 16th, with 55 participants, and it repeated both position and figure in 2014. In ${figures.top10Year} it entered the top ten for the first time: ninth, with 65. Since 2008 it had climbed ${figures.placesClimbed2015} places.`,
+        `After that the climb becomes more gradual. In 2013 Nora was 14th, with 54 participants, and in 2014, 16th, with 55. In ${figures.top10Year} it entered the top ten for the first time: ninth, with 65. Since 2008 it had climbed ${figures.placesClimbed2015} places.`,
     },
 
     heading('A challenger to Ane and Jon'),
@@ -62,7 +62,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `After the gap of 2021 came a very different edition. The 2022 one was exceptional, with ${figures.y2022.companies} companies and ${f.int(figures.y2022.participants)} participants, compared with the ${figures.y2020.companies} companies and ${f.int(figures.y2020.participants)} participants of 2020. In it Nora was first for the first time, with ${figures.y2022.nora} participants against Ane’s ${figures.y2022.ane}. A difference of two participants is not enough to speak of a changing of the guard, and the data confirm it: in 2023 and 2024 Ane was ahead again, with 118 against 106 and with 114 against 103.`,
+        `After the gap of 2021 came a very different edition. The 2022 one was exceptional, with ${figures.y2022.companies} companies and ${f.int(figures.y2022.participants)} participants, compared with the ${figures.y2020.companies} companies and ${f.int(figures.y2020.participants)} participants of 2020. In it Nora was first for the first time, with ${figures.y2022.nora} participants against Ane’s ${figures.y2022.ane}. A difference of two participants is not enough to speak of a changing of the guard, and the data confirm it: in 2023 and 2024 Ane was ahead again, with 116 against 105 and with 114 against 103.`,
     },
     text(
       'Confirmation came in 2025. Nora was first with 101 participants and Ane second with 93. In 2026 first place was repeated with the highest figure in Nora’s whole series: 110 against 99. This time there was no reduced edition in between.'
@@ -115,7 +115,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `There is one more detail. Between 2008 and 2013 Nora went from 14 to 55 participants, but that increase coincides with its arrival in new companies rather than with more participants in each: the average barely changed, from ${f.decimal(figures.perCompany2008, 2)} per company to ${f.decimal(figures.perCompany2013, 2)}. In those years the name grew by moving from one company to another. From 2013 the opposite happened: it was already in almost all of them, and what grew was the number of Noras within each, up to ${f.decimal(figures.perCompany2020, 2)} in 2020 and ${f.decimal(figures.perCompany2026, 2)} in 2026.`,
+        `There is one more detail. Between 2008 and 2013 Nora went from 14 to 54 participants, but that increase coincides with its arrival in new companies rather than with more participants in each: the average barely changed, from ${f.decimal(figures.perCompany2008, 2)} per company to ${f.decimal(figures.perCompany2013, 2)}. In those years the name grew by moving from one company to another. From 2013 the opposite happened: it was already in almost all of them, and what grew was the number of Noras within each, up to ${f.decimal(figures.perCompany2020, 2)} in 2020 and ${f.decimal(figures.perCompany2026, 2)} in 2026.`,
     },
     highlight('First it spread; then it took root.'),
 
@@ -234,15 +234,15 @@ const copy: ArticleCopy = {
     heading: 'Data used',
     blocks: [
       (f) =>
-        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021), and aggregate counts over the participations of those editions. Queried on 9 November 2026, on the versions published on 18 October 2026.`,
+        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021), and aggregate counts over the participations of those editions. Queried on 29 December 2026, on the versions published on 13 December 2026 (the 2008 one, on 18 October).`,
       (f) =>
-        `**What each figure counts.** We count participations, not people: someone who marches several years appears several times. Each participant counts once by their main name, and compound names count by the first one. The data carry no accents or eñes (for example, “Inigo”). The rankings are the published ones. With the same number of participants, the order is set by the publication: in 2008 four names gathered 14 participants and Nora’s is the last in that group, number 73, with 69 names above it; something similar happens in 2013, 2015 and 2017. The published lists add up to ${f.int(4012)} identified names in 2008 and ${f.int(5276)} in 2026, out of ${f.int(figures.y2008.participants)} and ${f.int(figures.y2026.participants)} participants.`,
+        `**What each figure counts.** We count participations, not people: someone who marches several years appears several times. Each participant counts once by their main name, and compound names count by the first one. The data carry no accents or eñes (for example, “Inigo”). The rankings are the published ones. With the same number of participants, the order is set by the publication: in 2008 four names gathered 14 participants and Nora’s is the last in that group, number 73, with 69 names above it; something similar happens in 2013, 2015 and 2017. The published lists add up to ${f.int(4012)} identified names in 2008 and ${f.int(5285)} in 2026, out of ${f.int(figures.y2008.participants)} and ${f.int(figures.y2026.participants)} participants.`,
       () =>
-        '**What a company is.** Each of the entities registered in Tamborradata: schools, ikastolas and other groups. In 2026 there are 43; the number varies by edition (45 in 2011, 2023 and 2024; 25 in 2012 and 26 in 2022). A name “heads” a company when it gathers more participants than any other; if there is a tie, we say so. Ane leads three companies outright and shares first place in two others; Nora leads four outright. Nora’s position within each company, in the chart, lets ties share a position.',
+        '**What a company is.** Each of the entities registered in Tamborradata: schools, ikastolas and other groups. In 2026 there are 43; the number varies by edition (45 in 2023 and 2024; 25 in 2012 and 26 in 2022). A name “heads” a company when it gathers more participants than any other; if there is a tie, we say so. Ane leads three companies outright and shares first place in two others; Nora leads four outright. Nora’s position within each company, in the chart, lets ties share a position.',
       () =>
-        '**How the companies’ favourites are compared.** We take the 41 companies present in all four editions from 2023 to 2026, add up the four editions and calculate the ten most repeated names of each (ties for tenth place are resolved alphabetically). We count the names shared by the 820 possible pairs of companies. For the random distribution, participants are reassigned among the same companies, respecting the size of each, and the calculation is repeated: three repetitions gave between 4.1 and 4.2 names in common.',
+        '**How the companies’ favourites are compared.** We take the 41 companies present in all four editions from 2023 to 2026, add up the four editions and calculate the ten most repeated names of each (ties for tenth place are resolved alphabetically). We count the names shared by the 820 possible pairs of companies. For the random distribution, participants are reassigned among the same companies, respecting the size of each, and the calculation is repeated: two hundred repetitions gave an average of 4.1 names in common (between 3.7 and 4.4).',
       () =>
-        '**Limits.** The data do not record participants’ age, gender or origin, nor each family’s reasons. The 2012 and 2022 editions are smaller (2,768 and 2,849 participants) and their comparisons less stable. The Eustat tables we have been able to check cover only those born from 2022 to 2025 and show rankings, not births by territory. We have not been able to check an entry from Euskaltzaindia on the name or an earlier series of births, so we do not measure time lags or explain causes.',
+        '**Limits.** The data do not record participants’ age, gender or origin, nor each family’s reasons. The 2012 edition is incomplete (2,768 participants) and the 2022 one was smaller (2,853), so their comparisons are less stable. The Eustat tables we have been able to check cover only those born from 2022 to 2025 and show rankings, not births by territory. We have not been able to check an entry from Euskaltzaindia on the name or an earlier series of births, so we do not measure time lags or explain causes.',
       (f) =>
         `**Privacy.** Only aggregates are published; no participant figure below 5 appears (the smallest is ${f.int(figures.smallestFigure)}). When a count by company and edition is lower, it is shown only as a tie or not shown at all.`,
     ],
