@@ -1,7 +1,7 @@
 import type { SourceItem } from '../../../types/article.types';
 
-// Every figure below comes from own aggregate queries over the runs published on 2026-10-18
-// (read-only, production database, queried on 2026-11-09) and from Eustat pages opened directly.
+// Every figure below comes from own aggregate queries over the runs published on 2026-12-13
+// (2008: 2026-10-18; read-only, production database, queried on 2026-12-29) and from Eustat pages opened directly.
 // Participations are counted by primary name; they reconcile with the published `topNames`
 // statistic of each edition (e.g. Nora 14 in 2008, 110 in 2026). Copy values; do not recompute them.
 // Editions with data: 2008, 2011-2020 and 2022-2026 (no 2009, 2010 or 2021).
@@ -26,22 +26,22 @@ export const editions = [
 ] as const;
 
 // Published `topNames` (rank and participations) and aggregate over participations (companies).
-export const noraCount = [14, 30, 31, 55, 55, 65, 78, 75, 81, 82, 93, 60, 106, 103, 101, 110] as const;
-export const aneCount = [114, 77, 55, 87, 89, 95, 108, 102, 104, 110, 113, 58, 118, 114, 93, 99] as const;
-export const noraRank = [73, 25, 17, 16, 16, 9, 4, 5, 4, 5, 2, 1, 2, 2, 1, 1] as const;
+export const noraCount = [14, 41, 31, 54, 55, 65, 78, 75, 81, 82, 93, 60, 105, 103, 101, 110] as const;
+export const aneCount = [114, 102, 55, 82, 89, 95, 108, 102, 104, 110, 113, 58, 116, 114, 93, 99] as const;
+export const noraRank = [73, 25, 17, 14, 16, 9, 4, 5, 4, 5, 2, 1, 2, 2, 1, 1] as const;
 
 // Companies (distinct `school_id`) with at least one participant named Nora, and companies registered.
-export const noraCompanies = [8, 19, 16, 30, 32, 33, 33, 32, 33, 33, 34, 23, 42, 36, 32, 35] as const;
-export const companiesRegistered = [43, 45, 25, 43, 43, 42, 42, 42, 41, 41, 40, 26, 45, 45, 42, 43] as const;
+export const noraCompanies = [8, 23, 16, 29, 32, 33, 33, 32, 33, 33, 34, 23, 41, 36, 32, 35] as const;
+export const companiesRegistered = [43, 44, 25, 42, 43, 42, 42, 42, 41, 41, 40, 26, 45, 45, 42, 43] as const;
 
 // Participations of Nora divided by companies with Nora (rounded to two decimals).
 export const noraPerCompany = [
-  1.75, 1.58, 1.94, 1.83, 1.72, 1.97, 2.36, 2.34, 2.45, 2.48, 2.74, 2.61, 2.52, 2.86, 3.16, 3.14,
+  1.75, 1.78, 1.94, 1.86, 1.72, 1.97, 2.36, 2.34, 2.45, 2.48, 2.74, 2.61, 2.56, 2.86, 3.16, 3.14,
 ] as const;
 
 // Total participations per edition (published `totalParticipants`).
 export const participants = [
-  4040, 3310, 2768, 4647, 4589, 4508, 4691, 4807, 4850, 4896, 4683, 2849, 5219, 5320, 5149, 5298,
+  4040, 4521, 2768, 4452, 4589, 4513, 4696, 4814, 4854, 4903, 4689, 2853, 5132, 5326, 5155, 5307,
 ] as const;
 
 const at = <T>(values: readonly T[], edition: (typeof editions)[number]): T =>
@@ -92,9 +92,9 @@ export const figures = {
     companies: 43,
     companiesWithoutNora: 8,
   },
-  // 2022: reduced edition
-  y2022: { participants: 2849, companies: 26, nora: 60, ane: 58 },
-  y2020: { participants: 4683, companies: 40 },
+  // 2022: complete but smaller edition
+  y2022: { participants: 2853, companies: 26, nora: 60, ane: 58 },
+  y2020: { participants: 4689, companies: 40 },
   // Gap between Ane and Nora (participations) in 2008 and 2020
   gap2008: 100,
   gap2020: 20,
@@ -102,13 +102,13 @@ export const figures = {
   top10Year: 2015,
   placesClimbed2015: 64,
   // Companies and averages in the spread story
-  companies2011: 19,
-  companies2013: 30,
-  companies2013Rank: 16,
-  companies2023: 42,
+  companies2011: 23,
+  companies2013: 29,
+  companies2013Rank: 14,
+  companies2023: 41,
   registered2023: 45,
   perCompany2008: 1.75,
-  perCompany2013: 1.83,
+  perCompany2013: 1.86,
   perCompany2020: 2.74,
   perCompany2026: 3.14,
   // Leaders in 2026: sole leaders among the 43 companies
@@ -120,11 +120,11 @@ export const figures = {
   // Nora's rank inside each company in 2026 (competition ranking, ties share a position)
   noraRankBuckets: { first: 4, second3: 10, fourTo10: 12, eleven: 9, none: 8 },
   // Top 10 overlap between companies present in the four editions 2023-2026 (pooled Top 10 per company)
-  top10Overlap: { companies: 41, pairs: 820, real: 1.99, shuffled: 4.1 },
+  top10Overlap: { companies: 41, pairs: 820, real: 1.97, shuffled: 4.1 },
   // Share of Nora's participations in her biggest company in 2026 (10 of 110, rounded)
   biggestCompanySharePct: 9,
   // Amara Berri 2026: participants and Anes
-  amaraBerri2026: 249,
+  amaraBerri2026: 250,
   // Companies with no Nora across all their editions
   sanJoseEditions: 14,
   deutscheEditions: 16,
@@ -133,7 +133,7 @@ export const figures = {
   smallestFigure: 6,
 } as const;
 
-// Q: number of participants per Nora, as "one in N" (4040/14 and 5298/110, rounded for 2008).
+// Q: number of participants per Nora, as "one in N" (4040/14 and 5307/110, rounded for 2008).
 export const oneIn = {
   y2008: Math.round(figures.y2008.participants / figures.y2008.nora / 10) * 10,
   y2026: Math.round(figures.y2026.participants / figures.y2026.nora),
@@ -147,9 +147,11 @@ export const companyLeaders2026 = [
   { company: 'Ekintza', name: 'Martín', value: 10, nora: false },
   { company: 'Kresala Txiki', name: 'Nora', value: 9, nora: true },
   { company: 'Amaratarra Txiki', name: 'Sara', value: 7, nora: false },
+  { company: 'Euskal Billera', name: 'Jon', value: 7, nora: false },
   { company: 'Sagrado Corazón Mundaiz', name: 'Nora', value: 7, nora: true },
   { company: 'Deutsche Schule', name: 'Martina', value: 6, nora: false },
   { company: 'Ikasbide', name: 'June', value: 6, nora: false },
+  { company: 'Unión Artesana', name: 'Jon', value: 6, nora: false },
   { company: 'Zurriola Ikastola', name: 'Nora', value: 6, nora: true },
 ] as const;
 

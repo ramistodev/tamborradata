@@ -226,7 +226,7 @@ const copy: ArticleCopy = {
     limits:
       'Conviene saber qué se comprueba y qué no. El sistema verifica que el texto no repita el año donde no toca, que cada referencia apunte a un colegio que existe y que las traducciones mantengan las mismas referencias. No verifica que cada cifra del texto coincida con los datos, ni que el formato sea correcto, ni que la traducción respete los nombres propios. Tampoco hay un paso de revisión humana antes de publicarlos.',
     glitches:
-      'Hay ejemplos reales de lo que esa falta de control deja pasar: un resumen de 2026 tiene un énfasis sin cerrar (el mismo en los tres idiomas), y en una traducción «Inigo» se convirtió en «Íñigo».',
+      'Hay ejemplos reales de lo que esa falta de control deja pasar: un resumen de 2026 presenta como nombre nuevo «Lrati», que probablemente es una errata de «Irati», y en una traducción «Inigo» se convirtió en «Íñigo».',
     failure:
       'Si la generación de un resumen falla, no bloquea la publicación de las estadísticas: la página sale sin ese texto, y al inicio de cada ejecución un proceso de reparación vuelve a intentar los que fallaron.',
     figures: (f) =>
@@ -256,9 +256,11 @@ const copy: ArticleCopy = {
     confusion:
       'Conviene no confundirlos. Que un registro figure como «resuelto» significa que el sistema encontró una separación posible, no que alguien haya comprobado que sea la correcta. Y la «confianza» que guarda el sistema mide cuánto se inclina cada palabra hacia un lado, no la probabilidad de acierto.',
     coverage: (f) =>
-      `La cobertura también tiene huecos. No hay datos de 2009 ni de 2010, y en 2021 no hubo Tamborrada. Las listas de 2012 y 2022 incluyen unos ${f.int(figures.partialEditionSchools)} colegios, frente a entre ${f.int(figures.regularSchoolsMin)} y ${f.int(figures.regularSchoolsMax)} en las ediciones vecinas: son ediciones incompletas.`,
+      `La cobertura también tiene huecos. No hay datos de 2009 ni de 2010, y en 2021 no hubo Tamborrada. La única edición incompleta es la de 2012: solo tenemos las listas de ${f.int(figures.partialEditionSchools)} colegios, frente a los ${f.int(figures.regularSchoolsMin)} a ${f.int(figures.regularSchoolsMax)} habituales, porque no hemos podido recuperar todas sus páginas. La de 2022 también es pequeña, con ${f.int(figures.smallerEditionSchools)} colegios, pero no le faltan listas: por la covid, hubo colegios que no salieron.`,
+    ownMistake: (f) =>
+      `Y a veces el fallo es nuestro. Las páginas de 2011 usan una codificación de texto antigua que el sistema leía mal, y por eso descartaba casi todos los nombres con tildes o eñes. Lo corregimos en diciembre de 2026: aquella edición pasó de ${f.int(figures.recovered2011Before)} a ${f.int(figures.recovered2011After)} participantes.`,
     dirty:
-      'Y no todos los datos públicos están limpios. Hay cosas que no se pueden calcular porque vienen así del origen, y no existe un algoritmo que las detecte por sí solo. En los listados de 2026 hay palabras como «Lbai» o «Lrati», que probablemente son erratas de «Ibai» e «Irati». Para el sistema son nombres poco vistos, y los cuenta como tales.',
+      'Tampoco todos los datos públicos están limpios. Hay cosas que no se pueden calcular porque vienen así del origen, y no existe un algoritmo que las detecte por sí solo. En los listados de 2026 hay palabras como «Lbai» o «Lrati», que probablemente son erratas de «Ibai» e «Irati». Para el sistema son nombres poco vistos, y los cuenta como tales.',
     duplicates: (f) =>
       `Hay ${f.int(figures.repeatedNameKeys)} nombres completos repetidos dentro de una misma edición, siempre en colegios distintos: un ${f.percent(figures.repeatedExtraRowsShare, 2)} de filas de más. No sabemos si son homónimos, niños apuntados en dos listas o duplicados de la fuente.`,
     integrity:

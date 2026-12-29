@@ -1,13 +1,13 @@
 import type { SourceItem } from '../../../types/article.types';
 
 // Every figure below comes from the approved v3 draft and its evidence ledger.
-// Queries of 2026-11-09 over the runs published on 2026-10-18. Copy values; do not recompute them.
+// Queries of 2026-12-29 over the runs published on 2026-12-13 (2008: 2026-10-18). Copy values; do not recompute them.
 // Q = own database queries; E-INE / E-Eustat / E-BOE = external sources verified directly.
 
 // Q1: published periods. No data for 2009, 2010 and 2021.
 export const figures = {
   editions: 16,
-  smallestFigure: 17, // smallest figure cited in the article (Ramos, 2008)
+  smallestFigure: 10, // smallest figure cited in the article (Andrea, 2026)
   // Q6/Q9: first names of Basque form in the Top 30 (strict criterion)
   basqueTop30: { y2008: 18, peakLow: 22, peakHigh: 23, y2026: 16 },
   // Q2/Q7: Top 10 of Basque form (first names) and Basque origin (surnames)
@@ -50,9 +50,9 @@ export const topNames2026 = [
 export const highlightedNames = ['Ane', 'Jon'] as const;
 
 // Q4 (supporting, not shown): Top 10 first-name overlap with the previous published edition,
-// 2011...2026 = 8, 7, 9, 7, 8, 8, 8, 9, 9, 8, 8, 9, 8, 9, 7 of 10, i.e. 1 to 3 changes per edition.
+// 2011...2026 = 9, 7, 9, 7, 8, 8, 8, 8, 9, 8, 8, 9, 8, 9, 7 of 10, i.e. 1 to 3 changes per edition.
 // Q2 (supporting, not shown): Iñigo 94 -> 35 and Leire 89 -> 37 appearances (2008 -> 2026), a loss of more than half.
-// Q3 (supporting, not shown): surname Top 10 shares nine or ten with 2008 in 14 of the other 15 editions.
+// Q3 (supporting, not shown): surname Top 10 shares nine or ten with 2008 in all the other 15 editions.
 
 // Q2, Q3: editions with data (2008 is the baseline) and Top 10 overlap with 2008 (out of 10).
 export const editions = [
@@ -74,8 +74,8 @@ export const editions = [
   '2026',
 ] as const;
 
-export const overlapNames = [10, 8, 7, 7, 5, 6, 7, 5, 5, 4, 4, 4, 4, 3, 3, 2] as const;
-export const overlapSurnames = [10, 7, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9, 9, 10, 10, 10] as const;
+export const overlapNames = [10, 9, 7, 7, 5, 6, 7, 5, 5, 4, 4, 4, 4, 3, 3, 2] as const;
+export const overlapSurnames = [10, 10, 10, 10, 10, 10, 10, 10, 10, 10, 9, 9, 9, 10, 10, 10] as const;
 
 // Q2 + E-INE (Excel INE, first surname by province of residence, 1 Jan 2025):
 // rank of each surname in the Tamborrada (2008, 2026) and among Gipuzkoa residents. Rows ordered by 2026 rank.
@@ -94,10 +94,10 @@ export const surnameRanks = [
 
 // Q10: appearances per thousand first-name records, by edition (same order as `editions`).
 export const perThousand = {
-  nora: [3.5, 9.1, 11.2, 11.9, 12.0, 14.5, 16.7, 15.6, 16.7, 16.8, 19.9, 21.2, 20.4, 19.5, 19.7, 20.8],
-  telmo: [5.0, 6.4, 7.6, 5.8, 5.5, 6.5, 6.8, 7.5, 8.7, 9.4, 8.6, 9.5, 10.4, 11.1, 12.9, 13.3],
-  maria: [21.2, 14.9, 31.2, 20.9, 20.6, 16.7, 14.1, 13.1, 11.2, 9.2, 7.7, 5.3, 7.3, 7.9, 5.9, 4.9],
-  ane: [28.4, 23.3, 20.0, 18.8, 19.5, 21.1, 23.1, 21.3, 21.5, 22.5, 24.2, 20.5, 22.7, 21.5, 18.1, 18.8],
+  nora: [3.5, 9.1, 11.2, 12.2, 12.0, 14.4, 16.7, 15.6, 16.7, 16.8, 19.9, 21.1, 20.6, 19.4, 19.7, 20.8],
+  telmo: [5.0, 5.5, 7.6, 5.9, 5.5, 6.4, 6.8, 7.5, 8.7, 9.4, 8.6, 9.5, 10.2, 11.1, 12.9, 13.2],
+  maria: [21.2, 27.3, 31.2, 21.4, 20.6, 16.9, 14.5, 13.9, 11.8, 9.6, 7.9, 5.3, 7.4, 7.9, 6.0, 4.9],
+  ane: [28.4, 22.6, 20.0, 18.5, 19.5, 21.1, 23.1, 21.2, 21.5, 22.5, 24.2, 20.4, 22.7, 21.5, 18.1, 18.7],
 } as const;
 
 // Q10 + Q2: appearances (participations) quoted in the story
@@ -111,7 +111,7 @@ export const trajectories = {
 // Names: share of first-name appearances. Surnames: share of surname appearances (first and second).
 export const concentration = {
   y2008: { topNames: 839, nameAppearances: 4012, topSurnames: 759, surnameAppearances: 6648 },
-  y2026: { topNames: 766, nameAppearances: 5276, topSurnames: 1098, surnameAppearances: 8695 },
+  y2026: { topNames: 766, nameAppearances: 5285, topSurnames: 1099, surnameAppearances: 8713 },
 } as const;
 
 export const share = (part: number, whole: number) => (part / whole) * 100;
@@ -154,9 +154,9 @@ export const basqueNamesStrict = [
 
 // Q9: share (%) of the appearances of the Top 30 first names that are of Basque form, by edition.
 export const basqueShare = {
-  strict: [67.0, 76.0, 61.9, 73.3, 74.8, 75.7, 75.3, 75.1, 73.1, 74.1, 70.8, 68.5, 62.8, 59.4, 56.1, 51.9],
-  restrictive: [47.7, 60.9, 45.2, 58.6, 61.4, 63.3, 63.1, 68.0, 63.7, 64.1, 61.0, 60.7, 57.7, 54.7, 52.2, 48.4],
-  broad: [67.0, 78.2, 64.7, 79.0, 80.1, 82.3, 83.0, 82.6, 83.5, 84.7, 83.9, 80.8, 78.4, 77.8, 75.0, 71.4],
+  strict: [67.0, 70.6, 61.9, 74.9, 74.8, 75.6, 75.1, 74.9, 72.9, 74.0, 70.8, 68.5, 62.9, 59.4, 56.1, 51.8],
+  restrictive: [47.7, 52.7, 45.2, 58.2, 61.4, 63.2, 63.0, 67.8, 63.5, 64.0, 60.9, 60.7, 57.8, 54.7, 52.1, 48.3],
+  broad: [67.0, 72.8, 64.7, 80.8, 80.1, 82.2, 83.0, 82.4, 83.3, 84.6, 81.7, 80.8, 78.4, 77.8, 74.9, 71.4],
 } as const;
 
 // E-BOE, E-INE, E-Eustat and the rest: sources verified directly. Cited in the original language.

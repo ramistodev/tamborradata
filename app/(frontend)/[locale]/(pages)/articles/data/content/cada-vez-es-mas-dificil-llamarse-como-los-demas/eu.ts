@@ -79,7 +79,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Ez dirudi, ezta ere, zein ikastetxek parte hartzen duten kontua soilik denik. Edizio oso guztietan egon diren ${f.int(figures.panelSchools)} ikastetxeetan ${f.int(figures.panel2023.participants)} parte-hartzaile zeuden 2023an eta ${f.int(figures.panel2026.participants)} 2026an: ia haur-kopuru bera. Haien izen desberdinak ${f.int(figures.panel2023.distinctNames)}tik ${f.int(figures.panel2026.distinctNames)}ra igaro ziren.`,
+        `Ez dirudi, ezta ere, zein ikastetxek parte hartzen duten kontua soilik denik. 2013tik 2020ra eta 2023tik 2026ra bitarteko hamabi edizioetan egon diren ${f.int(figures.panelSchools)} ikastetxeetan ${f.int(figures.panel2023.participants)} parte-hartzaile zeuden 2023an eta ${f.int(figures.panel2026.participants)} 2026an: ${pct(f, derived.panelParticipantsPercent, 0)} gehiago. Haien izen desberdinak askoz gehiago hazi ziren: ${f.int(figures.panel2023.distinctNames)}tik ${f.int(figures.panel2026.distinctNames)}ra, ${pct(f, derived.panelNamesPercent, 0)}.`,
     },
     text(
       'Hainbeste izen artean banatzeko, izen bera izatea zailagoa da. Imajinatu edizio berberetik bi parte-hartzaile ausaz aukeratzen direla eta izen bera izateko probabilitatea zein den galdetzen dela.'
@@ -92,7 +92,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Aldea bereziki nabaritzen da zerrendaren isatsean. Gaur parte-hartzaile lauren artean ia batek (${pct(f, figures.uncommon2026.share, 0)}) ohikoa ez den izena darama, edizioan bost parte-hartzaile ere ez dituen izena; 2008an bostetik batek (${pct(f, figures.uncommon2008.share, 0)}). Eta parte-hartzaile bakar batek daraman izenak ${f.int(figures.uncommon2008.singleBearerNames)}etik ${f.int(figures.uncommon2026.singleBearerNames)}ra igaro dira.`,
+        `Aldea bereziki nabaritzen da zerrendaren isatsean. Gaur parte-hartzaile lauren artean ia batek (${pct(f, figures.uncommon2026.share, 0)}) ohikoa ez den izena darama, edizioan bost parte-hartzaile ere ez dituen izena; 2008an bostetik batek (${pct(f, figures.uncommon2008.share, 0)}). Eta parte-hartzaile bakar batek daraman izenak ${f.int(figures.uncommon2008.singleBearerNames)}etik ${f.int(figures.uncommon2026.singleBearerNames)}era igaro dira.`,
     },
 
     heading('Zer gertatu da lehengo gogokoenekin?'),
@@ -169,7 +169,7 @@ const copy: ArticleCopy = {
         `**Parte-hartzaile kopuru berarekin, gaur izen desberdin gehiago daude.** Edizio bakoitzeko ${f.int(sampleSize)} parte-hartzaile ausaz aukeratzean espero daitezkeen izen desberdinak ${noData}.`,
       seriesLabel: 'Espero daitezkeen izen desberdinak',
       compareCaption: (f) =>
-        `Ikastetxe berberetan (${f.int(figures.panelSchools)}) eta ia haur-kopuru berarekin, ${f.int(derived.panelExtraNames)} izen gehiago daude.`,
+        `Ikastetxe berberetan (${f.int(figures.panelSchools)}), ${pct(f, derived.panelParticipantsPercent, 0)} haur gehiagorekin, ${f.int(derived.panelExtraNames)} izen gehiago daude.`,
       left: {
         value: (f) => `${f.int(figures.panel2023.distinctNames)} izen desberdin`,
         description: (f) =>
@@ -211,11 +211,11 @@ const copy: ArticleCopy = {
     heading: 'Erabilitako datuak',
     blocks: [
       (f) =>
-        `**Zer datu.** Tamborradatak argitaratutako estatistikak, Haurren Danborradaren ${f.int(figures.editions)} edizioari buruzkoak: 2008, 2011tik 2020ra eta 2022tik 2026ra (2009an, 2010ean eta 2021ean ez dago daturik). 2026ko azaroaren 9ko kontsulta, 2026ko urriaren 18an argitaratutako bertsioen gainean. Bilakaeraren grafikoek 14 edizio erabiltzen dituzte: 2012 eta 2022 ez dira sartzen, 25 ikastetxe inguru dituztelako, gainerakoetan 40 edo gehiago dauden bitartean. 2008ko eta 2011ko edizioak apur bat osatugabeak izan daitezke.`,
+        `**Zer datu.** Tamborradatak argitaratutako estatistikak, Haurren Danborradaren ${f.int(figures.editions)} edizioari buruzkoak: 2008, 2011tik 2020ra eta 2022tik 2026ra (2009an, 2010ean eta 2021ean ez dago daturik). 2026ko abenduaren 29ko kontsulta, 2026ko abenduaren 13an argitaratutako bertsioen gainean (2008koa, urriaren 18an). Bilakaeraren grafikoek 14 edizio erabiltzen dituzte: ez dira sartzen 2012, osatu gabe dagoelako, eta 2022, edizio txikiagoa izan zelako. 25 eta 26 ikastetxe dituzte, eta gainerakoek 40 edo gehiago.`,
       (f) =>
         `**Zer zenbatzen duen zifra bakoitzak.** «Parte-hartzaileak» lehen izena zalantzarik gabe identifikatuta duten parte-hartzeak dira: ${f.int(participants.y2008)} 2008an eta ${f.int(participants.y2026)} 2026an, guztira ${f.int(totalParticipations.y2008)} eta ${f.int(totalParticipations.y2026)} parte-hartze direnetik (gainerakoak zenbatzen ez diren izen anbiguoak dira). Parte-hartzeak zenbatzen ditugu, ez pertsonak: urte batzuetan desfilatzen duen haur bat edizio bakoitzean agertzen da. Lehen izena bakarrik zenbatzen da (Jon Ander Jon gisa zenbatzen da), jatorrizko datuetan azenturik eta tildeik gabe, eta aldaerak (Xabier eta Javier, Ane eta Ana) izen desberdintzat zenbatzen dira.`,
       (f) =>
-        `**Neurriak nola kalkulatzen diren.** Izena partekatzeko probabilitatea edizio bateko parte-hartzaile-bikoteen artean lehen izen bera dutenen proportzioa da. «Espero daitezkeen» izen desberdinak edizio bakoitzetik ausaz ${f.int(sampleSize)} parte-hartzaile aukeratzean ateratzen den batez besteko balioa dira (zerrenda txikienaren tamaina), zehatz kalkulatua. Panelak 12 edizio osoetan (2013tik 2020ra eta 2023tik 2026ra) parte-hartzaileak izan dituzten ${f.int(figures.panelSchools)} ikastetxeak biltzen ditu. «Ohikoak ez diren» izenak edizio horretan bost parte-hartzaile baino gutxik dituztenak dira.`,
+        `**Neurriak nola kalkulatzen diren.** Izena partekatzeko probabilitatea edizio bateko parte-hartzaile-bikoteen artean lehen izen bera dutenen proportzioa da. «Espero daitezkeen» izen desberdinak edizio bakoitzetik ausaz ${f.int(sampleSize)} parte-hartzaile aukeratzean ateratzen den batez besteko balioa dira (zerrenda txikienaren tamaina), zehatz kalkulatua. Panelak 2013tik 2020ra eta 2023tik 2026ra bitarteko 12 edizioetan parte-hartzaileak izan dituzten ${f.int(figures.panelSchools)} ikastetxeak biltzen ditu. «Ohikoak ez diren» izenak edizio horretan bost parte-hartzaile baino gutxik dituztenak dira.`,
       () =>
         '**Mugak.** Zerrendek ez dute adinik edo jaiotze-urterik jasotzen; ondorioz, aldaketak ezin zaizkio inongo kausari egotzi eta ezin da belaunaldiez hitz egin. Zerrenda bakoitza adin desberdinetako haurren argazkia da.',
       () =>

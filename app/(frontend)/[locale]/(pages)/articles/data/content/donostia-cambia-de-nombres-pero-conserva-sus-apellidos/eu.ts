@@ -31,7 +31,7 @@ const copy: ArticleCopy = {
 
     heading('Apurka-apurka berritzen den zerrenda'),
     text(
-      'Tarteko edizioek lehenik erakusten dutena da izenen txandakatzea ez zela kolpe batean gertatu. Edizio batetik bestera, lehen hamar izenetatik bat eta hiru artean aldatu ohi dira. Aldaketa txikiak dira, baina ia bi hamarkadatan batuta, zerrenda ezagutezin utzi dute. Abizenekin kontrakoa gertatzen da: beste hamabost edizioetatik hamalautan, Top 10ak bederatzi edo hamar abizen partekatzen ditu 2008koarekin.'
+      'Tarteko edizioek lehenik erakusten dutena da izenen txandakatzea ez zela kolpe batean gertatu. Edizio batetik bestera, lehen hamar izenetatik bat eta hiru artean aldatu ohi dira. Aldaketa txikiak dira, baina ia bi hamarkadatan batuta, zerrenda ezagutezin utzi dute. Abizenekin kontrakoa gertatzen da: beste hamabost edizio guztietan, Top 10ak bederatzi edo hamar abizen partekatzen ditu 2008koarekin.'
     ),
     {
       kind: 'text',
@@ -170,13 +170,13 @@ const copy: ArticleCopy = {
     heading: 'Erabilitako datuak',
     blocks: [
       (f) =>
-        `**Zer datu.** Tamborradataren argitaratutako estatistikak Haurren Danborradaren ${f.int(figures.editions)} edizioz: 2008, 2011tik 2020ra eta 2022tik 2026ra (ez dago 2009ko, 2010eko eta 2021eko daturik). Kontsulta 2026ko azaroaren 9koa da, 2026ko urriaren 18an argitaratutako bertsioen gainean.`,
+        `**Zer datu.** Tamborradataren argitaratutako estatistikak Haurren Danborradaren ${f.int(figures.editions)} edizioz: 2008, 2011tik 2020ra eta 2022tik 2026ra (ez dago 2009ko, 2010eko eta 2021eko daturik). Kontsulta 2026ko abenduaren 29koa da, 2026ko abenduaren 13an argitaratutako bertsioen gainean (2008koa, urriaren 18an).`,
       () =>
         '**Zer zenbatzen duen zifra bakoitzak.** Parte-hartzeak zenbatzen dira, ez pertsonak: urte batzuetan desfilatzen duena hainbat aldiz agertzen da. Abizenetan lehena eta bigarrena zenbatzen dira, horregatik izenak baino gehiago batzen dute. «Milako» edizio horretan erregistratutako mila izeneko agerraldiak dira. Datuek ez dute azentu-markarik ez eñerik (adibidez, «Inigo») eta abizen baten grafia bakoitza abizen desberdintzat hartzen da (adibidez, Etxeberria eta Echeverria).',
       () =>
         '**Zer da euskal formako izen bat.** Sailkapen propioa da, datu-baseak ez baitu jasotzen, edizio bakoitzeko hogeita hamar izen errepikatuenen gainean. Irizpide zorrotzak berezko forma euskalduna duten izenak zenbatzen ditu; murriztaileak Nerea, Ainhoa, Iñigo, Aitor, Ander eta Alain uzten ditu kanpoan; zabalak Nora, June, Aitana, Alain, Laia, Luka eta Telmo gehitzen ditu. 2019tik aurrerako beheraldia hiruretan ageri da; 2008rekiko alderaketa, ez.',
       () =>
-        '**Mugak.** Datuek ez dute esaten familia bakoitza nondik datorren, ezta izen bat zergatik aukeratzen den ere. 2011ko, 2012ko eta 2022ko edizioak txikiagoak dira (2.800 eta 3.300 parte-hartzaile artean) eta haien alderaketak ez dira hain egonkorrak. INEk lehen abizena bakarrik zenbatzen du, eta 1998ko erroldaren zifra Euskadi osokoa eta bigarren eskukoa da.',
+        '**Mugak.** Datuek ez dute esaten familia bakoitza nondik datorren, ezta izen bat zergatik aukeratzen den ere. 2012ko edizioa osatu gabe dago eta 2022koa txikiagoa izan zen (2.700 eta 2.900 parte-hartzaile artean bakoitza); beraz, haien alderaketak ez dira hain egonkorrak. INEk lehen abizena bakarrik zenbatzen du, eta 1998ko erroldaren zifra Euskadi osokoa eta bigarren eskukoa da.',
       (f) =>
         `**Pribatutasuna.** Agregatuak bakarrik argitaratzen dira; ez dago 5 baino txikiagoko zifrarik (agertzen den txikiena ${f.int(figures.smallestFigure)} da).`,
     ],

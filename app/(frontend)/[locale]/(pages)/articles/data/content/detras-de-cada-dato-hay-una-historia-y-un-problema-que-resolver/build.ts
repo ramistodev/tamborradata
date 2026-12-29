@@ -203,6 +203,7 @@ export function buildArticleContent(locale: Locale, copy: ArticleCopy): ArticleC
     },
     { blockType: blockType.text, content: copy.quality.confusion },
     { blockType: blockType.text, content: copy.quality.coverage(f) },
+    { blockType: blockType.text, content: copy.quality.ownMistake(f) },
     { blockType: blockType.text, content: copy.quality.dirty },
     { blockType: blockType.text, content: copy.quality.duplicates(f) },
     { blockType: blockType.text, content: copy.quality.integrity },

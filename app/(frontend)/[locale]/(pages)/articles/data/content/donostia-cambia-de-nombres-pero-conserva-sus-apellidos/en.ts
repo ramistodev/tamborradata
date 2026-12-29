@@ -29,7 +29,7 @@ const copy: ArticleCopy = {
 
     heading('A list that renews itself little by little'),
     text(
-      'The first thing the intermediate editions reveal is that the turnover of first names was no sudden stroke. From one edition to the next, between one and three of the first ten names usually change. They are small changes which, added up over almost two decades, leave an unrecognisable list. With surnames the opposite happens: in fourteen of the other fifteen editions, the top 10 shares nine or ten surnames with the 2008 one.'
+      'The first thing the intermediate editions reveal is that the turnover of first names was no sudden stroke. From one edition to the next, between one and three of the first ten names usually change. They are small changes which, added up over almost two decades, leave an unrecognisable list. With surnames the opposite happens: in all of the other fifteen editions, the top 10 shares nine or ten surnames with the 2008 one.'
     ),
     {
       kind: 'text',
@@ -170,13 +170,13 @@ const copy: ArticleCopy = {
     heading: 'Data used',
     blocks: [
       (f) =>
-        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021). Queried on 9 November 2026, on the versions published on 18 October 2026.`,
+        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021). Queried on 29 December 2026, on the versions published on 13 December 2026 (the 2008 one, on 18 October).`,
       () =>
         '**What each figure counts.** We count participations, not people: someone who marches several years appears several times. For surnames, both the first and the second are counted, which is why they add up to more than first names. “Per thousand” means appearances per thousand first names recorded in that edition. The data carry no accents or eñes (for example, “Inigo”) and each spelling of a surname counts as a different surname (Etxeberria and Echeverria, for example).',
       () =>
         '**What a first name of Basque form is.** It is our own classification, because the database does not record it, applied to the thirty most repeated first names of each edition. The strict criterion counts names whose own form is Basque; the restrictive one leaves out Nerea, Ainhoa, Iñigo, Aitor, Ander and Alain; the broad one adds Nora, June, Aitana, Alain, Laia, Luka and Telmo. The decline since 2019 appears under all three; the comparison with 2008 does not.',
       () =>
-        '**Limits.** The data do not say where each family comes from or why a name is chosen. The 2011, 2012 and 2022 editions are smaller (between 2,800 and 3,300 participants) and their comparisons less stable. The INE counts only the first surname, and the 1998 census figure covers the whole of Euskadi and is second-hand.',
+        '**Limits.** The data do not say where each family comes from or why a name is chosen. The 2012 edition is incomplete and the 2022 one was smaller (between 2,700 and 2,900 participants each), so their comparisons are less stable. The INE counts only the first surname, and the 1998 census figure covers the whole of Euskadi and is second-hand.',
       (f) =>
         `**Privacy.** Only aggregates are published; no figure below 5 appears (the smallest is ${f.int(figures.smallestFigure)}).`,
     ],

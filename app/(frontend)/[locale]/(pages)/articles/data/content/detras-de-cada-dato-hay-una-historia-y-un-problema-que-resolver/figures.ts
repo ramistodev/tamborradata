@@ -1,11 +1,13 @@
+// Aggregates of the production database, queried (read-only) on 2026-12-29 over the runs published
+// on 2026-12-13 (2008: 2026-10-18). Copy values; do not recompute them.
 export const figures = {
-  participants: 71624,
-  resolved: 71345,
-  ambiguous: 279,
-  distinctWords: 12466,
-  bothRoleWords: 1611,
+  participants: 72612,
+  resolved: 72332,
+  ambiguous: 280,
+  distinctWords: 12547,
+  bothRoleWords: 1618,
   schools: 53,
-  schoolAliases: 251,
+  schoolAliases: 269,
   schoolsWithManyAliases: 49,
   maxAliases: 14,
   editions: 16,
@@ -20,12 +22,15 @@ export const figures = {
   yearPeriods: 16,
   summaries: 390,
   summariesPerLanguage: 130,
-  summariesWithSchoolRefs: 28,
-  schoolRefsPerLanguage: 66,
-  schoolsReferenced: 18,
-  repeatedNameKeys: 578,
-  repeatedExtraRowsShare: 0.82,
-  partialEditionSchools: 25,
+  summariesWithSchoolRefs: 30,
+  schoolRefsPerLanguage: 71,
+  schoolsReferenced: 20,
+  repeatedNameKeys: 199,
+  repeatedExtraRowsShare: 0.28,
+  partialEditionSchools: 25, // 2012, the only incomplete edition
+  smallerEditionSchools: 26, // 2022, complete but smaller
+  recovered2011Before: 3310,
+  recovered2011After: 4521,
   regularSchoolsMin: 40,
   regularSchoolsMax: 45,
   firstPositionWeight: 3,
@@ -47,8 +52,8 @@ export const ambiguousShare = (figures.ambiguous / figures.participants) * 100;
 export const bothRoleShare = (figures.bothRoleWords / figures.distinctWords) * 100;
 
 export const tokenEvidence = {
-  aitor: { word: 'Aitor', asName: 1674, asSurname: 29, first: 558, middle: 3, last: 26, total: 587 },
-  jose: { word: 'José', asName: 306, asSurname: 35, first: 102, middle: 33, last: 2, total: 137 },
+  aitor: { word: 'Aitor', asName: 1719, asSurname: 29, first: 573, middle: 3, last: 26, total: 602 },
+  jose: { word: 'José', asName: 336, asSurname: 36, first: 112, middle: 34, last: 2, total: 148 },
   goikoetxea: {
     word: 'Goikoetxea',
     asName: 0,
@@ -58,15 +63,15 @@ export const tokenEvidence = {
     last: 131,
     total: 258,
   },
-  lasa: { word: 'Lasa', asName: 6, asSurname: 270, first: 2, middle: 122, last: 148, total: 272 },
+  lasa: { word: 'Lasa', asName: 6, asSurname: 272, first: 2, middle: 123, last: 149, total: 274 },
   martin: {
     word: 'Martin',
-    asName: 1611,
-    asSurname: 1020,
-    first: 537,
-    middle: 407,
-    last: 613,
-    total: 1557,
+    asName: 1659,
+    asSurname: 1063,
+    first: 553,
+    middle: 432,
+    last: 631,
+    total: 1616,
   },
 } as const;
 
@@ -110,7 +115,7 @@ export const exampleRecord = {
   surnames: ['Goikoetxea', 'Lasa'],
 } as const;
 
-export const compoundNames = { two: 2291, three: 24 } as const;
+export const compoundNames = { two: 2430, three: 27 } as const;
 
 export const variantGroups = [
   {
@@ -134,6 +139,7 @@ export const variantGroups = [
     name: 'Karmelo',
     variants: [
       'Carmelo',
+      'Carmelo.htm',
       'Colegio Carmelo Ikastetxea',
       'Colegio Nino Jesus',
       'El Carmelo',

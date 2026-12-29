@@ -31,7 +31,7 @@ const copy: ArticleCopy = {
 
     heading('Una lista que se renueva poco a poco'),
     text(
-      'Lo primero que revelan las ediciones intermedias es que el relevo de los nombres no fue un golpe de efecto. De una edición a la siguiente suelen cambiar entre uno y tres de los diez primeros nombres. Son cambios pequeños que, sumados durante casi dos décadas, dejan una lista irreconocible. Con los apellidos ocurre lo contrario: en catorce de las otras quince ediciones, el Top 10 comparte nueve o diez apellidos con el de 2008.'
+      'Lo primero que revelan las ediciones intermedias es que el relevo de los nombres no fue un golpe de efecto. De una edición a la siguiente suelen cambiar entre uno y tres de los diez primeros nombres. Son cambios pequeños que, sumados durante casi dos décadas, dejan una lista irreconocible. Con los apellidos ocurre lo contrario: en las otras quince ediciones, sin excepción, el Top 10 comparte nueve o diez apellidos con el de 2008.'
     ),
     {
       kind: 'text',
@@ -172,13 +172,13 @@ const copy: ArticleCopy = {
     heading: 'Datos utilizados',
     blocks: [
       (f) =>
-        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021). Consulta del 9 de noviembre de 2026, sobre las versiones publicadas el 18 de octubre de 2026.`,
+        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021). Consulta del 29 de diciembre de 2026, sobre las versiones publicadas el 13 de diciembre de 2026 (la de 2008, el 18 de octubre).`,
       () =>
         '**Qué cuenta cada cifra.** Se cuentan participaciones, no personas: quien desfila varios años aparece varias veces. En los apellidos se cuentan el primero y el segundo, por eso suman más que los nombres. «De cada mil» son apariciones por cada mil nombres registrados en esa edición. Los datos no llevan tildes ni eñes (por ejemplo, «Inigo») y cada grafía de un apellido cuenta como un apellido distinto (Etxeberria y Echeverria, por ejemplo).',
       () =>
         '**Qué es un nombre de forma vasca.** Es una clasificación propia, porque la base no lo registra, sobre los treinta nombres más repetidos de cada edición. El criterio estricto cuenta los nombres cuya forma propia es vasca; el restrictivo deja fuera Nerea, Ainhoa, Iñigo, Aitor, Ander y Alain; el amplio añade Nora, June, Aitana, Alain, Laia, Luka y Telmo. El descenso desde 2019 aparece con los tres; la comparación con 2008 no.',
       () =>
-        '**Límites.** Los datos no dicen de dónde procede cada familia ni por qué se elige un nombre. Las ediciones de 2011, 2012 y 2022 son más pequeñas (entre 2.800 y 3.300 participantes) y sus comparaciones, más inestables. El INE cuenta solo el primer apellido, y la cifra del censo de 1998 es de toda Euskadi y de segunda mano.',
+        '**Límites.** Los datos no dicen de dónde procede cada familia ni por qué se elige un nombre. La edición de 2012 está incompleta y la de 2022 fue más pequeña (entre 2.700 y 2.900 participantes cada una), así que sus comparaciones son más inestables. El INE cuenta solo el primer apellido, y la cifra del censo de 1998 es de toda Euskadi y de segunda mano.',
       (f) =>
         `**Privacidad.** Solo se publican agregados; no hay ninguna cifra inferior a 5 (la menor que aparece es ${f.int(figures.smallestFigure)}).`,
     ],

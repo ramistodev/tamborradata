@@ -228,7 +228,7 @@ const copy: ArticleCopy = {
     limits:
       'It is worth knowing what is checked and what is not. The system verifies that the text does not repeat the year where it should not, that each reference points to a school that exists and that the translations keep the same references. It does not verify that each figure in the text matches the data, nor that the format is correct, nor that the translation respects proper names. Nor is there a human review step before they are published.',
     glitches:
-      'There are real examples of what that lack of control lets through: a summary from 2026 has an unclosed emphasis (the same in all three languages), and in one translation “Inigo” became “Íñigo”.',
+      'There are real examples of what that lack of control lets through: a summary from 2026 presents “Lrati”, probably a typo of “Irati”, as a new name, and in one translation “Inigo” became “Íñigo”.',
     failure:
       'If the generation of a summary fails, it does not block the publication of the statistics: the page comes out without that text, and at the start of each run a repair process tries again those that failed.',
     figures: (f) =>
@@ -258,9 +258,11 @@ const copy: ArticleCopy = {
     confusion:
       'It is best not to confuse them. A record being listed as “resolved” means the system found a possible separation, not that anyone has checked that it is the right one. And the “confidence” the system stores measures how far each word leans to one side, not the probability of being right.',
     coverage: (f) =>
-      `The coverage has gaps too. There is no data for 2009 or 2010, and in 2021 there was no Tamborrada. The 2012 and 2022 lists include about ${f.int(figures.partialEditionSchools)} schools, compared with between ${f.int(figures.regularSchoolsMin)} and ${f.int(figures.regularSchoolsMax)} in the neighbouring editions: they are incomplete editions.`,
+      `The coverage has gaps too. There is no data for 2009 or 2010, and in 2021 there was no Tamborrada. The only incomplete edition is 2012: we have the lists of just ${f.int(figures.partialEditionSchools)} schools, compared with the usual ${f.int(figures.regularSchoolsMin)} to ${f.int(figures.regularSchoolsMax)}, because we have not been able to recover all its pages. The 2022 one is small too, with ${f.int(figures.smallerEditionSchools)} schools, but no lists are missing: because of covid, some schools did not take part.`,
+    ownMistake: (f) =>
+      `And sometimes the mistake is ours. The 2011 pages use an old text encoding that the system misread, so it discarded almost every name with an accent or an ñ. We fixed it in December 2026: that edition went from ${f.int(figures.recovered2011Before)} to ${f.int(figures.recovered2011After)} participants.`,
     dirty:
-      'And not all public data is clean. Some things cannot be calculated because they come that way from the source, and there is no algorithm that detects them on its own. In the 2026 lists there are words such as “Lbai” or “Lrati”, which are probably typos of “Ibai” and “Irati”. To the system they are little-seen names, and it counts them as such.',
+      'Nor is all public data clean. Some things cannot be calculated because they come that way from the source, and there is no algorithm that detects them on its own. In the 2026 lists there are words such as “Lbai” or “Lrati”, which are probably typos of “Ibai” and “Irati”. To the system they are little-seen names, and it counts them as such.',
     duplicates: (f) =>
       `There are ${f.int(figures.repeatedNameKeys)} full names repeated within the same edition, always in different schools: ${f.percent(figures.repeatedExtraRowsShare, 2)} extra rows. We do not know whether they are namesakes, children signed up on two lists or duplicates from the source.`,
     integrity:

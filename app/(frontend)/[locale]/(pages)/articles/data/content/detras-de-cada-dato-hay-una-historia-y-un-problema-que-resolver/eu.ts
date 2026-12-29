@@ -228,7 +228,7 @@ const copy: ArticleCopy = {
     limits:
       'Zer egiaztatzen den eta zer ez jakitea komeni da. Sistemak egiaztatzen du testuak ez duela urtea errepikatzen behar ez denean, erreferentzia bakoitzak existitzen den ikastetxe bati seinalatzen diola eta itzulpenek erreferentzia berberak mantentzen dituztela. Ez du egiaztatzen testuko zifra bakoitza datuekin bat datorrenik, ez formatua zuzena denik, ez itzulpenak izen propioak errespetatzen dituenik. Ezta argitaratu aurretik giza berrikuspen-urratsik ere.',
     glitches:
-      'Kontrol faltak zer uzten duen igarotzen erakusten duten adibide errealak daude: 2026ko laburpen batek itxi gabeko enfasi bat dauka (hiru hizkuntzetan berbera), eta itzulpen batean «Inigo» «Íñigo» bihurtu zen.',
+      'Kontrol faltak zer uzten duen igarotzen erakusten duten adibide errealak daude: 2026ko laburpen batek izen berri gisa aurkezten du «Lrati», ziurrenik «Irati» izenaren akatsa dena, eta itzulpen batean «Inigo» «Íñigo» bihurtu zen.',
     failure:
       'Laburpen baten sorrerak huts egiten badu, ez du estatistiken argitalpena blokeatzen: orria testu hori gabe ateratzen da, eta exekuzio bakoitzaren hasieran konponketa-prozesu batek huts egin zutenak berriro saiatzen ditu.',
     figures: (f) =>
@@ -258,9 +258,11 @@ const copy: ArticleCopy = {
     confusion:
       'Komeni da ez nahastea. Erregistro bat «ebatzita» agertzeak sistemak bereizketa posible bat aurkitu duela esan nahi du, ez inork zuzena dela egiaztatu duenik. Eta sistemak gordetzen duen «konfiantzak» hitz bakoitza alde batera zenbat makurtzen den neurtzen du, ez asmatzeko probabilitatea.',
     coverage: (f) =>
-      `Estaldurak hutsuneak ere baditu. 2009ko eta 2010eko daturik ez dago, eta 2021ean ez zen Danborradarik egon. 2012ko eta 2022ko zerrendek ${f.int(figures.partialEditionSchools)} ikastetxe inguru biltzen dituzte, ondoko edizioetako ${f.int(figures.regularSchoolsMin)} eta ${f.int(figures.regularSchoolsMax)} artekoen aldean: edizio osatu gabeak dira.`,
+      `Estaldurak hutsuneak ere baditu. 2009ko eta 2010eko daturik ez dago, eta 2021ean ez zen Danborradarik egon. Osatu gabe dagoen edizio bakarra 2012koa da: ${f.int(figures.partialEditionSchools)} ikastetxeren zerrendak baino ez ditugu, ohikoak ${f.int(figures.regularSchoolsMin)} eta ${f.int(figures.regularSchoolsMax)} artean diren bitartean, ezin izan ditugulako orri guztiak berreskuratu. 2022koa ere txikia da, ${f.int(figures.smallerEditionSchools)} ikastetxerekin, baina ez zaio zerrendarik falta: covidagatik, ikastetxe batzuk ez ziren atera.`,
+    ownMistake: (f) =>
+      `Eta batzuetan akatsa gurea da. 2011ko orriek testu-kodeketa zahar bat erabiltzen dute, sistemak gaizki irakurtzen zuena, eta horregatik azentu-marka edo eñea zuten ia izen guztiak baztertzen zituen. 2026ko abenduan zuzendu genuen: edizio hark ${f.int(figures.recovered2011Before)} parte-hartzaile zituen, eta ${f.int(figures.recovered2011After)} ditu orain.`,
     dirty:
-      'Eta datu publiko guztiak ez daude garbi. Zenbait gauza ezin dira kalkulatu jatorritik horrela datozelako, eta ez dago bere kabuz antzematen dituen algoritmorik. 2026ko zerrendetan «Lbai» edo «Lrati» bezalako hitzak daude, ziurrenik «Ibai» eta «Irati» izenen akatsak. Sistemarentzat gutxi ikusitako izenak dira, eta halaxe zenbatzen ditu.',
+      'Datu publiko guztiak ere ez daude garbi. Zenbait gauza ezin dira kalkulatu jatorritik horrela datozelako, eta ez dago bere kabuz antzematen dituen algoritmorik. 2026ko zerrendetan «Lbai» edo «Lrati» bezalako hitzak daude, ziurrenik «Ibai» eta «Irati» izenen akatsak. Sistemarentzat gutxi ikusitako izenak dira, eta halaxe zenbatzen ditu.',
     duplicates: (f) =>
       `Edizio berean ${f.int(figures.repeatedNameKeys)} izen oso errepikatu daude, beti ikastetxe desberdinetan: soberako errenkaden ${f.percent(figures.repeatedExtraRowsShare, 2)}. Ez dakigu omonimoak diren, bi zerrendatan apuntatutako haurrak diren ala iturriko bikoizketak.`,
     integrity:

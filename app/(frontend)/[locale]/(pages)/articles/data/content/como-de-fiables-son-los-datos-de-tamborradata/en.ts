@@ -29,7 +29,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Donostia Kultura, which organises the Tamborrada, publishes every year how many children march in the Children’s Tamborrada and how many schools and other centres they come from. At first sight, Tamborradata’s figures do not match, and the difference goes in two directions. Up to 2020 they are somewhat lower: ${f.int(4807)} participants in 2017 against ${f.int(4977)}, and ${f.int(4683)} in 2020 against ${f.int(4828)}. From 2023 they are between 10% and 12% higher: ${f.int(5219)} against ${f.int(4731)} in 2023, ${f.int(5320)} against ${f.int(4732)} in 2024 and ${f.int(5149)} against ${f.int(4625)} in 2025.`,
+        `Donostia Kultura, which organises the Tamborrada, publishes every year how many children march in the Children’s Tamborrada and how many schools and other centres they come from. At first sight, Tamborradata’s figures do not match, and the difference goes in two directions. Up to 2020 they are somewhat lower: ${f.int(4814)} participants in 2017 against ${f.int(4977)}, and ${f.int(4689)} in 2020 against ${f.int(4828)}. From 2023 they are between 8% and 13% higher: ${f.int(5132)} against ${f.int(4731)} in 2023, ${f.int(5326)} against ${f.int(4732)} in 2024 and ${f.int(5155)} against ${f.int(4625)} in 2025.`,
     },
     text(
       'The explanation seems to lie in four companies. Since 2022, Tamborradata’s data include the children’s parades of three societies, Amaratarra Txiki, Kresala Txiki and Gaztelubide Txiki, and that of the Unión Artesana. The organisers list them separately in their annual reports, and the Unión Artesana’s parade took place on 19 January 2023, a day before the main parade.'
@@ -37,10 +37,10 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `If those four are subtracted, the figures almost meet: ${f.int(4672)} against ${f.int(4731)} in 2023, ${f.int(4710)} against ${f.int(4732)} in 2024 and ${f.int(4506)} against ${f.int(4625)} in 2025, between 0.5% and 2.6% lower. The companies match too: the organisers speak of 41 centres in 2023 and 2024 and of 38 in 2025, and without those four Tamborradata counts 41, 41 and 38. In 2017 both give 42. Without those companies, moreover, the 2023 total (${f.int(4672)}) is somewhat lower than that of 2020 (${f.int(4683)}): a good part of the apparent jump is due to the database adding new companies, not to more children marching.`,
+        `If those four are subtracted, the figures almost meet: ${f.int(4585)} against ${f.int(4731)} in 2023, ${f.int(4716)} against ${f.int(4732)} in 2024 and ${f.int(4512)} against ${f.int(4625)} in 2025, between 0.3% and 3.1% lower. The companies match too: the organisers speak of 41 centres in 2023 and 2024 and of 38 in 2025, and without those four Tamborradata counts 41, 41 and 38. In 2017 both give 42. Without those companies, moreover, the 2023 total (${f.int(4585)}) is somewhat lower than that of 2020 (${f.int(4689)}): a good part of the apparent jump is due to the database adding new companies, not to more children marching.`,
     },
     text(
-      'It is an explanation that fits the numbers, but it is not confirmed: the organisers do not say exactly what their count includes. And a remainder is left. Tamborradata has between 0.5% and 3.4% fewer participants than the organisers in every year compared, and in 2020 one company fewer (40 against 41). It may be due to incomplete lists at the source or to other differences in counting; the data do not allow us to say.'
+      'It is an explanation that fits the numbers, but it is not confirmed: the organisers do not say exactly what their count includes. And a remainder is left. Tamborradata has between 0.3% and 3.3% fewer participants than the organisers in every year compared, and in 2020 one company fewer (40 against 41). It may be due to incomplete lists at the source or to other differences in counting; the data do not allow us to say.'
     ),
     highlight('Without the Txiki companies, Tamborradata’s 2023 data are somewhat lower than those of 2020.'),
 
@@ -92,22 +92,31 @@ const copy: ArticleCopy = {
         `There is more noise at the source in what looks simplest. The ${figures.companiesRegistered} companies in the database appear written in ${figures.companyAliases} different ways, up to ${figures.maxAliases} for a single one, and they are unified with an equivalence table. And the data carry no accents or eñes, so Iñigo appears as “Inigo”, and Ane and Ana count as different names.`,
     },
 
-    heading('Three incomplete editions'),
+    heading('One incomplete edition and a mistake of ours'),
     {
       kind: 'text',
       text: (f) =>
-        `The most serious limitation lies not in the rows, but in the editions. In 2012 and 2022 whole companies are missing: there are data for only ${figures.partial2012.companies} and ${figures.partial2022.companies}, against the 40 to 45 of the other editions. Those that do appear have their usual size: the ${figures.partial2012.sizeVs2013.common} companies from 2012 that are also in 2013 add up to ${f.int(figures.partial2012.sizeVs2013.edition)} participants against ${f.int(figures.partial2012.sizeVs2013.reference)} the following year, and the ${figures.partial2022.sizeVs2020.common} from 2022 that were in 2020 add up to ${f.int(figures.partial2022.sizeVs2020.edition)} against ${f.int(figures.partial2022.sizeVs2020.reference)}. The gap is in companies, not in participants within each one.`,
+        `The most serious limitation lies not in the rows, but in one edition. In 2012 whole companies are missing: there are data for only ${figures.partial2012.companies}, against the usual 40 to 45, because we have not been able to recover all the pages with that year’s lists. Those that do appear have their usual size: the ${figures.partial2012.sizeVs2013.common} that are also in 2013 add up to ${f.int(figures.partial2012.sizeVs2013.edition)} participants, against ${f.int(figures.partial2012.sizeVs2013.reference)} the following year. The gap is in companies, not in participants within each one.`,
     },
-    text(
-      'In 2011 the opposite happens: almost all the companies are there, 45, but many with half-complete lists. Of the 42 that also appear in 2013, 15 have fewer than 60% of the participants they register two years later, and 21 have fewer than 80%.'
-    ),
-    text(
-      'We do not know whether they are missing because they did not march or because the source did not publish them. The data only allow us to say that they are not there, and that is why comparisons between editions are better made with proportions than with absolute figures.'
-    ),
+    {
+      kind: 'text',
+      text: (f) =>
+        `The 2022 edition is small too, with ${figures.smaller2022.companies} companies, but it is not incomplete: because of covid, that year the Children’s Tamborrada was organised as five neighbourhood parades and some schools did not take part. The ${figures.smaller2022.sizeVs2020.common} companies that were already there in 2020 add up to almost the same number of participants, ${f.int(figures.smaller2022.sizeVs2020.edition)} against ${f.int(figures.smaller2022.sizeVs2020.reference)}.`,
+    },
+    {
+      kind: 'text',
+      text: (f) =>
+        `With 2011 the mistake was ours. The first version of this article said that many of its lists were half-complete at the source, and that was not true. Those pages use an old text encoding that our program misread, and along the way it discarded almost every name with an accent or an ñ. We fixed it in December 2026, and the edition went from ${f.int(figures.recovered2011.before)} to ${f.int(figures.recovered2011.after)} participants.`,
+    },
+    {
+      kind: 'text',
+      text: () =>
+        `In the same review we found ${figures.duplicatedLists.pages} pages where the source showed, in full or in part, another school’s list. We removed ${figures.duplicatedLists.rows} repeated rows. The trade-off is that one school has no list in 2011 and another has none in 2013: their own lists are not published.`,
+    },
 
     heading('What they are good for and what they are not'),
     text(
-      'The honest answer has three parts. Within a complete edition, the rankings of names and surnames are reliable: the numbers add up and the surnames match those of Gipuzkoa. Between editions, proportions hold up better than absolute figures, especially with 2011, 2012 and 2022. And in fine detail, a specific company in a specific year, a single badly resolved case can move a name up or down a place.'
+      'The honest answer has three parts. Within an edition, the rankings of names and surnames are reliable: the numbers add up and the surnames match those of Gipuzkoa. Between editions, proportions hold up better than absolute figures, especially with 2012, which is incomplete, and 2022, which was smaller. And in fine detail, a specific company in a specific year, a single badly resolved case can move a name up or down a place.'
     ),
     {
       kind: 'text',
@@ -126,7 +135,7 @@ const copy: ArticleCopy = {
       caption: 'Names in common',
     },
     official: {
-      lede: '**Without the four Txiki companies, Tamborradata is between 0.5% and 3.4% below the organisers’ figures.** Participants and centres according to Donostia Kultura (the 2025 figure, according to Orain) and according to Tamborradata, excluding Unión Artesana, Amaratarra Txiki, Kresala Txiki and Gaztelubide Txiki. There is no comparable figure for the other editions.',
+      lede: '**Without the four Txiki companies, Tamborradata is between 0.3% and 3.3% below the organisers’ figures.** Participants and centres according to Donostia Kultura (the 2025 figure, according to Orain) and according to Tamborradata, excluding Unión Artesana, Amaratarra Txiki, Kresala Txiki and Gaztelubide Txiki. There is no comparable figure for the other editions.',
       columns: [
         'Edition',
         'Participants (organisers)',
@@ -160,21 +169,21 @@ const copy: ArticleCopy = {
       label: 'Low confidence (%)',
     },
     coverage: {
-      lede: '**Three editions are incomplete, for different reasons.** Companies with data in each one and what is missing.',
+      lede: '**Only the 2012 edition is incomplete.** Companies with data in the three editions that need a clarification, and what happens in each.',
       columns: ['Edition', 'Companies', 'What happens'],
       rows: [
         {
           edition: '2011',
-          detail: () =>
-            `Almost all, but ${figures.partial2011.under60} of ${figures.partial2011.common} with fewer than 60% of their 2013 participants`,
+          detail: (f) =>
+            `Corrected: from ${f.int(figures.recovered2011.before)} to ${f.int(figures.recovered2011.after)} participants once its pages were read properly`,
         },
         {
           edition: '2012',
-          detail: () => 'Whole companies are missing; those present have their usual size',
+          detail: () => 'Incomplete: whole companies are missing; those present have their usual size',
         },
         {
           edition: '2022',
-          detail: () => 'Whole companies are missing; those present have their usual size',
+          detail: () => 'Complete, but smaller: it was organised as five neighbourhood parades',
         },
       ],
     },
@@ -183,15 +192,15 @@ const copy: ArticleCopy = {
     heading: 'Data used',
     blocks: [
       (f) =>
-        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021), and aggregate counts over the participations of those editions. Queried on 9 November 2026, on the versions published on 18 October 2026.`,
+        `**What data.** Tamborradata’s published statistics on ${f.int(figures.editions)} editions of the Children’s Tamborrada: 2008, 2011 to 2020 and 2022 to 2026 (there are no data for 2009, 2010 or 2021), and aggregate counts over the participations of those editions. Queried on 29 December 2026, on the versions published on 13 December 2026 (the 2008 one, on 18 October).`,
       () =>
         '**What each figure counts.** We count participations, not people. “Ambiguous” is a participation whose name the program could not separate from the surnames with certainty; it does not enter the rankings of names. “Low confidence” is a resolution assigned with a program confidence below 0.8 out of 1; it does enter the rankings. The categories in the table of what could not be cleaned may overlap.',
       () =>
         '**How external sources are compared.** The INE gives the most frequent first surname by province of residence on 1 January 2025, for residents of all ages. Eustat gives the most frequent names of newborns in Gipuzkoa between 2022 and 2025. These are different populations from that of the Tamborrada: the comparison indicates resemblance, not exactness. Donostia Kultura gives participants and centres for the Children’s Tamborrada parade; the 2025 figure comes from Orain, which cites 4,625 participants in the text and “5000” in the headline, and the 2024 press release gives 4,732 and 4,731. The type of entity counted as a “centre” varies between releases (schools, entities, associations). The 2022 edition was organised as five neighbourhood parades and has no comparable figure.',
       () =>
-        '**Incomplete editions.** The size of each company is compared with its size in a nearby complete edition (2013 for 2011 and 2012; 2020 for 2022). A list is considered half-complete if it holds fewer than 60% of the participants of that reference.',
+        '**Size of the editions.** The 2012 companies are compared with the same companies in 2013, and those of 2022 with the same ones in 2020. Only those present in both editions are counted.',
       () =>
-        '**Limits.** The data carry no accents or eñes, and each spelling of a surname counts as a different surname. We do not know why companies are missing in 2012 and 2022, nor why the share of doubtful resolutions has risen. We have not been able to check official figures for 2008, 2011 to 2016, 2018, 2019 or 2026. That the four Txiki companies explain the difference with the organisers is an explanation that fits the numbers, not a confirmed fact.',
+        '**Limits.** The data carry no accents or eñes, and each spelling of a surname counts as a different surname. We have not been able to recover the missing 2012 lists, and we do not know why the share of doubtful resolutions has risen. We have not been able to check official figures for 2008, 2011 to 2016, 2018, 2019 or 2026. That the four Txiki companies explain the difference with the organisers is an explanation that fits the numbers, not a confirmed fact.',
       (f) =>
         `**Privacy.** Only aggregates are published; no figure below 5 appears (the smallest is ${f.int(figures.smallestFigure)}).`,
     ],
@@ -202,7 +211,7 @@ const copy: ArticleCopy = {
 const texts: ArticleTexts = {
   title: 'How reliable is Tamborradata’s data?',
   description:
-    'We compare Tamborradata’s data with the organisers’ figures, the INE and Eustat, check that the numbers add up and show what could not be cleaned: ambiguities, source formats and three incomplete editions.',
+    'We compare Tamborradata’s data with the organisers’ figures, the INE and Eustat, check that the numbers add up and show what could not be cleaned: ambiguities, source formats and one incomplete edition.',
   category: 'Data',
   readTime: '9 min',
   articleContent: buildArticleContent('en', copy),

@@ -72,7 +72,7 @@ const copy: ArticleCopy = {
     {
       kind: 'text',
       text: (f) =>
-        `Tampoco parece deberse solo a qué colegios participan. En los ${f.int(figures.panelSchools)} colegios que han estado en todas las ediciones completas había ${f.int(figures.panel2023.participants)} participantes en 2023 y ${f.int(figures.panel2026.participants)} en 2026: casi el mismo número de niños. Sus nombres distintos pasaron de ${f.int(figures.panel2023.distinctNames)} a ${f.int(figures.panel2026.distinctNames)}.`,
+        `Tampoco parece deberse solo a qué colegios participan. En los ${f.int(figures.panelSchools)} colegios que han estado en las doce ediciones de 2013 a 2020 y de 2023 a 2026 había ${f.int(figures.panel2023.participants)} participantes en 2023 y ${f.int(figures.panel2026.participants)} en 2026: un ${f.int(derived.panelParticipantsPercent)} % más. Sus nombres distintos crecieron bastante más: de ${f.int(figures.panel2023.distinctNames)} a ${f.int(figures.panel2026.distinctNames)}, un ${f.int(derived.panelNamesPercent)} %.`,
     },
     text(
       'Con tantos nombres entre los que repartirse, coincidir es más difícil. Basta imaginar que se elige a dos participantes al azar de una misma edición y se pregunta cuál es la probabilidad de que se llamen igual.'
@@ -153,7 +153,7 @@ const copy: ArticleCopy = {
         `**Con el mismo número de participantes, hoy hay más nombres distintos.** Nombres distintos que cabe esperar al elegir al azar a ${f.int(sampleSize)} participantes de cada edición ${noData}.`,
       seriesLabel: 'Nombres distintos esperables',
       compareCaption: (f) =>
-        `En los mismos ${f.int(figures.panelSchools)} colegios y con casi el mismo número de niños, hay ${f.int(derived.panelExtraNames)} nombres más.`,
+        `En los mismos ${f.int(figures.panelSchools)} colegios, con un ${f.int(derived.panelParticipantsPercent)} % más de niños, hay ${f.int(derived.panelExtraNames)} nombres más.`,
       left: {
         value: (f) => `${f.int(figures.panel2023.distinctNames)} nombres distintos`,
         description: (f) =>
@@ -195,11 +195,11 @@ const copy: ArticleCopy = {
     heading: 'Datos utilizados',
     blocks: [
       (f) =>
-        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021). Consulta del 9 de noviembre de 2026, sobre las versiones publicadas el 18 de octubre de 2026. Los gráficos de evolución usan 14 ediciones: no incluyen 2012 ni 2022, porque tienen unos 25 colegios, frente a 40 o más en las demás. Las de 2008 y 2011 pueden estar algo incompletas.`,
+        `**Qué datos.** Estadísticas publicadas de Tamborradata sobre ${f.int(figures.editions)} ediciones de la Tamborrada Infantil: 2008, 2011 a 2020 y 2022 a 2026 (no hay datos de 2009, 2010 ni 2021). Consulta del 29 de diciembre de 2026, sobre las versiones publicadas el 13 de diciembre de 2026 (la de 2008, el 18 de octubre). Los gráficos de evolución usan 14 ediciones: no incluyen 2012, que está incompleta, ni 2022, una edición más pequeña. Tienen 25 y 26 colegios, frente a 40 o más en las demás.`,
       (f) =>
         `**Qué cuenta cada cifra.** «Participantes» son participaciones con el primer nombre identificado sin ambigüedad: ${f.int(participants.y2008)} en 2008 y ${f.int(participants.y2026)} en 2026, de ${f.int(totalParticipations.y2008)} y ${f.int(totalParticipations.y2026)} participaciones totales (el resto son nombres ambiguos que no se cuentan). Contamos participaciones, no personas: quien desfila varios años aparece en cada edición. Solo se cuenta el primer nombre (Jon Ander cuenta como Jon), sin tildes ni eñes en el dato original, y las variantes (Xabier y Javier, Ane y Ana) cuentan como nombres distintos.`,
       (f) =>
-        `**Cómo se calculan las medidas.** La probabilidad de coincidir es la proporción de parejas de participantes de una edición con el mismo primer nombre. Los nombres distintos «esperables» son el valor medio que resulta de elegir al azar ${f.int(sampleSize)} participantes de cada edición (el tamaño de la lista más pequeña), calculado de forma exacta. El panel reúne los ${f.int(figures.panelSchools)} colegios con participantes en las 12 ediciones completas (2013 a 2020 y 2023 a 2026). Los nombres «poco habituales» son los que llevan menos de cinco participantes en esa edición.`,
+        `**Cómo se calculan las medidas.** La probabilidad de coincidir es la proporción de parejas de participantes de una edición con el mismo primer nombre. Los nombres distintos «esperables» son el valor medio que resulta de elegir al azar ${f.int(sampleSize)} participantes de cada edición (el tamaño de la lista más pequeña), calculado de forma exacta. El panel reúne los ${f.int(figures.panelSchools)} colegios con participantes en las 12 ediciones de 2013 a 2020 y de 2023 a 2026. Los nombres «poco habituales» son los que llevan menos de cinco participantes en esa edición.`,
       () =>
         '**Límites.** Las listas no incluyen la edad ni el año de nacimiento, así que no se pueden atribuir los cambios a ninguna causa ni hablar de generaciones. Cada lista es una instantánea de niños de edades distintas.',
       () =>
