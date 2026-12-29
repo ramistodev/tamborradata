@@ -44,9 +44,13 @@ export function SearchResults({
   const participations = records.reduce((total, record) => total + record.participations.length, 0);
 
   // Two records can be the same person with their name written in two ways, with a single story
-  const stories = records.filter(
+  const people = records.filter(
     ({ nameKey }, index) =>
       !records.slice(0, index).some(({ story }) => story.nameKeys.includes(nameKey))
+  );
+  // The story of the whole name already asks whether the one without the second surname is theirs
+  const stories = people.filter(
+    ({ nameKey }) => !people.some(({ story }) => story.possible?.nameKey === nameKey)
   );
 
   return (

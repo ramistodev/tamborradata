@@ -38,6 +38,7 @@ export interface StoryLink {
 /** Editions without the second surname that may be of the same person. Only they can know. */
 export interface PossibleMatch {
   name: string;
+  nameKey: string;
   years: number[];
 }
 

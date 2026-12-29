@@ -64,7 +64,7 @@ describe('linkRecord', () => {
     expect(linkRecord(KEY, candidates)).toEqual({
       nameKeys: [KEY],
       years: [2018, 2019],
-      possible: { name: 'julen ramos', years: [2022, 2023] },
+      possible: { name: 'julen ramos', nameKey: 'julen ramos', years: [2022, 2023] },
     });
     // Whoever looks for the short name does not say which second surname is theirs
     expect(linkRecord('julen ramos', candidates)?.possible).toBeNull();
