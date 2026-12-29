@@ -217,7 +217,7 @@ export default {
       story: {
         question: 'Ba al dago Haur Danborradaren Spotify Wrapped bat?',
         answer:
-          'Bai, Tamborradata Story du izena. Pertsona batek Donostiako Haur Danborradan egindako bidea kontatzen duen doako laburpen interaktiboa da, atera zen urteekin, ikastetxearekin eta izena eta abizenak zenbat errepikatzen diren azalduta. Ikusteko, bilatu pertsona parte-hartzaileen bilatzailean eta sakatu “Ikusi zure historia”. Amaieran irudi bat gorde edo parteka dezakezu. Ez du Spotifyrekin zerikusirik.',
+          'Tamborradata Story formatu horretan inspiratutako esperientzia independentea da. Pertsona batek Donostiako Haur Danborradan egindako bidea kontatzen duen doako laburpen interaktiboa da: zein urtetan atera zen, zein den bere ikastetxea eta zenbat errepikatzen diren bere izena eta abizenak.\n\nIkusteko, bilatu pertsona parte-hartzaileen bilatzailean eta sakatu “Ikusi zure historia”. Amaieran haren datuak dituen irudi bat gorde edo parteka dezakezu. Tamborradatak ez du Spotifyrekin zerikusirik.',
       },
       years: {
         question: 'Zein urtetako datuak daude Haur Danborradaz?',
@@ -235,6 +235,11 @@ export default {
         question: 'Nondik datoz datuak, eta ofizialak al dira?',
         answer:
           'Izenak Diario Vascok Danborradako haur konpainiei eskainitako orrietatik datoz; edizio zaharrenetarako, orri horien Internet Archive-ko kopia artxibatuak irakurtzen dira. Ez da erregistro ofiziala: zerrendak bilaketa egiteko prozesatzen dira eta akatsak izan ditzakete; horregatik bilaketa-emaitza bakoitzak bere iturrira esteka du.',
+      },
+      thanks: {
+        question: 'Nork egiten du posible Tamborradata?',
+        answer:
+          'Proiektu hau El Diario Vascoren lanari esker da posible: urtero, urtarrilean, Haur Danborradako parte-hartzaileen zerrendak argitaratzen ditu bere egunkari digitalean. Hortik datoz hemen kontsulta daitezkeen izenak, eta bilaketa-emaitza bakoitzak argitaratu zen orrira esteka du.\n\nTamborradata proiektu independentea da eta ez da El Diario Vascoren parte.',
       },
       updates: {
         question: 'Zenbatero eguneratzen dira datuak?',

@@ -8,7 +8,7 @@ describe('DataSourcesSection', () => {
     it('renders the expected number of paragraphs and list items', () => {
       const { container } = renderWithIntl(<DataSourcesSection />, { locale });
 
-      expect(container.querySelectorAll('p')).toHaveLength(3);
+      expect(container.querySelectorAll('p')).toHaveLength(4);
       expect(container.querySelectorAll('li')).toHaveLength(2);
     });
 

@@ -8,7 +8,7 @@ type FaqFormatter = ReturnType<typeof useFormatter>;
 
 /** Questions whose answer is the same text for everybody. */
 type StaticFaqKey =
-  'when' | 'find' | 'story' | 'notFound' | 'sources' | 'participation' | 'openSource';
+  'when' | 'find' | 'story' | 'notFound' | 'sources' | 'thanks' | 'participation' | 'openSource';
 
 /**
  * The landing FAQs, translated and written as the questions people type into a search engine. Every
@@ -88,6 +88,7 @@ export function buildLandingFaqs(
     },
     fixed('notFound'),
     fixed('sources'),
+    fixed('thanks'),
     {
       question: t('updates.question'),
       answer: t('updates.answer', {

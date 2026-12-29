@@ -217,7 +217,7 @@ const landing = {
       story: {
         question: '¿Hay un Spotify Wrapped de la Tamborrada Infantil?',
         answer:
-          'Sí, se llama Tamborradata Story. Es un resumen interactivo y gratuito que cuenta el paso de una persona por la Tamborrada Infantil de Donostia, con los años en los que salió, su colegio y cuánto se repiten su nombre y sus apellidos. Para verlo, busca a la persona en el buscador de participantes y pulsa “Ver tu historia”. Al final puedes guardar o compartir una tarjeta. No tiene relación con Spotify.',
+          'Tamborradata Story es una experiencia independiente inspirada en ese formato. Es un resumen interactivo y gratuito que cuenta el paso de una persona por la Tamborrada Infantil de Donostia, así mismo muestra los años en los que salió, su colegio y cuánto se repiten su nombre y sus apellidos.\n\nPara verlo, busca a la persona en el buscador de participantes y pulsa «Ver tu historia». Al final puedes guardar o compartir una tarjeta con sus datos. Tamborradata no tiene relación con Spotify.',
       },
       years: {
         question: '¿De qué años hay datos de la Tamborrada Infantil?',
@@ -235,6 +235,11 @@ const landing = {
         question: '¿De dónde salen los datos y son oficiales?',
         answer:
           'Los nombres proceden de las páginas que Diario Vasco dedica a las compañías infantiles de la Tamborrada; para las ediciones más antiguas se leen copias archivadas de esas páginas en Internet Archive. No es un registro oficial: los listados se procesan para poder buscarlos y pueden contener erratas, por eso cada resultado del buscador enlaza a su fuente.',
+      },
+      thanks: {
+        question: '¿Quién hace posible Tamborradata?',
+        answer:
+          'Este proyecto es posible gracias al trabajo de El Diario Vasco, que cada enero publica en su periódico digital los listados de participantes de la Tamborrada Infantil. De ahí proceden los nombres que se consultan aquí, y cada resultado del buscador enlaza a la página donde se publicó.\n\nTamborradata es un proyecto independiente y no forma parte de El Diario Vasco.',
       },
       updates: {
         question: '¿Cada cuánto se actualizan los datos?',

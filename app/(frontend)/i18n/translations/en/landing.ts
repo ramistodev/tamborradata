@@ -219,7 +219,7 @@ export default {
       story: {
         question: "Is there a Spotify Wrapped for the Children's Tamborrada?",
         answer:
-          "Yes, it is called Tamborradata Story. It is a free interactive recap of a person's time in Donostia's Children's Tamborrada, with the years they took part, their school and how often their first name and surnames are repeated. To see it, look for the person in the participant search and press “See your story”. At the end you can save or share a card. It is not related to Spotify.",
+          "Tamborradata Story is an independent experience inspired by that format. It is a free interactive recap of a person's time in Donostia's Children's Tamborrada: the years they took part, their school and how often their first name and surnames are repeated.\n\nTo see it, look for the person in the participant search and press “See your story”. At the end you can save or share a card with their data. Tamborradata is not related to Spotify.",
       },
       years: {
         question: "Which years does the Children's Tamborrada data cover?",
@@ -237,6 +237,11 @@ export default {
         question: 'Where does the data come from, and is it official?',
         answer:
           "The names come from the pages Diario Vasco dedicates to the children's companies of the Tamborrada; for the oldest editions, archived copies of those pages on the Internet Archive are read. It is not an official register: the lists are processed so they can be searched and may contain typos, which is why every search result links to its source.",
+      },
+      thanks: {
+        question: 'Who makes Tamborradata possible?',
+        answer:
+          "This project is possible thanks to the work of El Diario Vasco, which every January publishes the participant lists of the Children's Tamborrada in its digital newspaper. The names you can look up here come from those lists, and every search result links to the page where it was published.\n\nTamborradata is an independent project and is not part of El Diario Vasco.",
       },
       updates: {
         question: 'How often is the data updated?',

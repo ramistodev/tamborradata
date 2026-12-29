@@ -66,7 +66,7 @@ function FAQEntry({ item, headingLevel }: { item: FAQItem; headingLevel: Heading
         className={`grid transition-[grid-template-rows,visibility] duration-300 ease-out motion-reduce:transition-none ${isOpen ? 'visible grid-rows-[1fr]' : 'invisible grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
-          <p className="px-5 pb-5 font-sans text-sm leading-relaxed text-text-secondary sm:text-base">
+          <p className="px-5 pb-5 font-sans text-sm leading-relaxed whitespace-pre-line text-text-secondary sm:text-base">
             {item.answer}
           </p>
         </div>

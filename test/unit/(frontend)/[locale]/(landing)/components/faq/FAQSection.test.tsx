@@ -16,12 +16,12 @@ describe('FAQSection', () => {
     expect(screen.getByRole('heading', { level: 2, name: m.Landing.faq.title })).toBeInTheDocument();
   });
 
-  it('lists 15 closed questions', () => {
+  it('lists 16 closed questions', () => {
     renderWithIntl(<FAQSection overview={makeOverviewResponse()} />);
 
     const buttons = screen.getAllByRole('button');
 
-    expect(buttons).toHaveLength(15);
+    expect(buttons).toHaveLength(16);
     buttons.forEach((button) => expect(button).toHaveAttribute('aria-expanded', 'false'));
   });
 
@@ -47,7 +47,7 @@ describe('FAQSection', () => {
   it('answers with the fallback texts when there is no overview', () => {
     renderWithIntl(<FAQSection overview={null} />);
 
-    expect(screen.getAllByRole('button')).toHaveLength(15);
+    expect(screen.getAllByRole('button')).toHaveLength(16);
     expect(screen.getByText(m.Landing.faq.items.topName.fallback)).toBeInTheDocument();
   });
 

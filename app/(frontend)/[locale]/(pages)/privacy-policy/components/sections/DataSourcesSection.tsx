@@ -13,6 +13,7 @@ export function DataSourcesSection() {
         <li>{t.rich('i2', rich)}</li>
       </Ul>
       <P>{t('p3')}</P>
+      <P>{t('p4')}</P>
     </>
   );
 }
