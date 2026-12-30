@@ -364,7 +364,7 @@ El proyecto usa Supabase (PostgreSQL) con **Row Level Security** como capa de pr
 - El archivo es `server-only`: la clave no llega al navegador.
 - Todos los repositories solo hacen `select`; no hay escrituras en la web.
 
-**Lo que no se puede verificar desde aquí:** las políticas SQL concretas. Viven en Supabase, no en este repositorio, por lo que este documento ya no las reproduce.
+**Lo que no se puede verificar desde aquí:** las políticas SQL de producción, que viven en Supabase. `db-setup/schema.sql` tiene las equivalentes para la [base de datos de ejemplo](./db-setup.md).
 
 ### **Por qué RLS en vez de solo middleware API**
 

@@ -95,6 +95,7 @@ tamborradata/
 │   │   ├── core/            # Configuración de entorno, cliente Supabase y logger
 │   │   └── lib/             # Errores, respuestas, caché y límite de peticiones
 │   └── types/               # Tipos compartidos entre frontend y backend
+├── db-setup/                # Esquema y datos de ejemplo para un Supabase vacío
 ├── docs/                    # Documentación extendida
 ├── public/                  # Recursos estáticos
 ├── test/                    # Tests unitarios (unit), end-to-end (e2e) y sus utilidades
@@ -175,7 +176,7 @@ La web está disponible en **español (`es`, idioma por defecto), inglés (`en`)
 
 - Node.js 20.9 o superior (requisito de Next.js 16)
 - pnpm
-- Un proyecto de Supabase con el esquema y los datos publicados de Tamborradata
+- Un proyecto vacío de Supabase. `pnpm db-setup` crea el esquema y carga datos de ejemplo
 
 ### **Instalación**
 
@@ -186,10 +187,15 @@ pnpm install
 # 2. Configurar las variables de entorno
 # Copia .env.example a .env.local y completa los valores
 
-# 3. Iniciar el servidor de desarrollo
+# 3. Crear las tablas y cargar los datos de ejemplo (solo la primera vez)
+pnpm db-setup
+
+# 4. Iniciar el servidor de desarrollo
 pnpm dev
 # La app estará en http://localhost:3000
 ```
+
+📘 **Qué datos incluye y qué personas buscar:** [docs/db-setup.md](docs/db-setup.md)
 
 ### **Variables de entorno**
 
@@ -202,10 +208,14 @@ Las lee `app/(backend)/core/config/env.ts`:
 | `NEXT_PUBLIC_BASE_URL` | URL pública del sitio                                              |
 | `SIGNATURE_SECRET`     | Clave con la que se cifran los cursores de paginación              |
 | `HASH_SECRET`          | Clave del hash con el que el limitador de peticiones enmascara IPs |
+| `DATABASE_URL`         | Conexión a Postgres. Solo la usa `pnpm db-setup`, nunca la web     |
+
+La `DATABASE_URL` está en [el panel Connect de Supabase](https://supabase.com/dashboard/project/_?showConnect=true&method=session), que te pide elegir tu proyecto. Copia la de **Session pooler** y pon la contraseña de tu base de datos.
 
 ### **Comandos disponibles**
 
 ```bash
+pnpm db-setup       # Crea las tablas y carga los datos de ejemplo en un Supabase vacío
 pnpm dev            # Desarrollo
 pnpm build          # Build de producción
 pnpm start          # Servidor de producción
@@ -223,10 +233,10 @@ pnpm test:e2e       # Tests end-to-end (Playwright)
 
 El proyecto tiene **tests unitarios** (Vitest + Testing Library) y **tests end-to-end** (Playwright). Viven en `test/`, y los unitarios reflejan la estructura de `app/`.
 
-| Capa       | Comando              | Qué comprueba                                                          |
-| ---------- | -------------------- | ---------------------------------------------------------------------- |
-| Unitarios  | `pnpm test:unit`     | Lógica, servicios, repositorios (Supabase simulado), rutas API, hooks y componentes |
-| Cobertura  | `pnpm test:coverage` | Lo anterior con umbrales: global ≥ 95 % y backend entre 98 % y 100 %   |
+| Capa       | Comando              | Qué comprueba                                                                         |
+| ---------- | -------------------- | ------------------------------------------------------------------------------------- |
+| Unitarios  | `pnpm test:unit`     | Lógica, servicios, repositorios (Supabase simulado), rutas API, hooks y componentes   |
+| Cobertura  | `pnpm test:coverage` | Lo anterior con umbrales: global ≥ 95 % y backend entre 98 % y 100 %                  |
 | End-to-end | `pnpm test:e2e`      | La web de producción real: API, páginas, navegación, i18n, SEO y límite de peticiones |
 
 Los unitarios no necesitan red ni base de datos. Los e2e construyen y arrancan la app en el puerto 3100, usan las variables de `.env` y requieren instalar el navegador una vez:
@@ -252,6 +262,7 @@ Para información detallada sobre arquitectura, decisiones técnicas y funcionam
 - 🌍 **[Internacionalización](docs/i18n.md)** → Idiomas, rutas y traducciones
 - 📗 **[SEO Técnico](docs/seo.md)** → Metadatos, datos estructurados, sitemap y robots
 - 📙 **[Publicación de datos](docs/publishing.md)** → Cómo llegan los datos nuevos cada año
+- 🗄️ **[Base de datos de ejemplo](docs/db-setup.md)** → Crear un Supabase propio con datos para probar la web
 - 🧪 **[Tests](docs/testing.md)** → Tests unitarios y end-to-end, cobertura y cómo escribir tests
 - 📕 **[Decisiones de Diseño](docs/design-decisions.md)** → Arquitectura y patrones
 
