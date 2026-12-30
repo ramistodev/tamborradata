@@ -61,6 +61,7 @@ El proyecto usa **pnpm** (versión fijada en `packageManager` de `package.json`)
 
 ```bash
 pnpm install
+pnpm db-setup   # Solo la primera vez, con un proyecto vacío de Supabase
 pnpm dev
 ```
 
